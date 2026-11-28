@@ -1880,7 +1880,7 @@ function build(sp){
  function bkLabel(){var en=(document.querySelector('.bd-lang.bd-on')||{}).textContent==='English';bk.textContent=en?'Lobby':'\u0627\u0644\u0644\u0648\u0628\u064A';}
  bk.onclick=function(){var m=document.querySelector('.bd-wrap.bd-new');if(m&&m.offsetHeight>0)m.style.display='none';sp.style.display='';window.scrollTo(0,0)};
  setInterval(function(){var m=document.querySelector('.bd-wrap.bd-new'),show=sp.style.display==='none'&&m&&m.offsetHeight>0&&!document.querySelector('.bd-pick');if(show){bkLabel();if(bk.style.display==='none')bk.style.display='block'}else if(bk.style.display!=='none')bk.style.display='none'},500);
- var bl=document.createElement('div');bl.textContent='build 236';bl.style.cssText='position:fixed;right:10px;bottom:6px;font-size:10px;opacity:.28;color:#b8c4e0;z-index:1;pointer-events:none;background:none';document.body.appendChild(bl);bl.style.zIndex='2147483000';
+ var bl=document.createElement('div');bl.textContent='build 237';bl.style.cssText='position:fixed;right:10px;bottom:6px;font-size:10px;opacity:.28;color:#b8c4e0;z-index:1;pointer-events:none;background:none';document.body.appendChild(bl);bl.style.zIndex='2147483000';
  var st2=document.createElement('style');st2.textContent='.bd-splash.nl .bd-topbar{display:none!important}.bd-splash.nl .frp-bar{padding-top:10px!important}body.nl-lobby .bd-modal .bd-setrow:has(#bd-t-dark),body.nl-lobby .bd-modal .bd-setrow:has(.bd-langbar){display:none!important}';document.head.appendChild(st2);
  var inL=false,enterT=0;
  function enBtn(w){return [].slice.call(document.querySelectorAll('.bd-lang')).filter(function(x){return (w==='en')===/English/.test(x.textContent)})[0]}
@@ -3749,13 +3749,14 @@ var NETPFX='shr1-';
 function netPage(kind,msg){
  var o=sh.getElementById('ov');o.className='on';UI.mode='menu';
  var inp='background:#17110e;color:#e8dfc4;border:2px solid #6f2a1f;border-radius:8px;padding:10px;font:800 24px system-ui;letter-spacing:6px;text-align:center;width:180px;text-transform:uppercase';
- if(kind==='menu')o.innerHTML='<h2>ONLINE 1V1</h2><p>Play a friend on another device. One creates a room and shares the 5 letter code. The other joins with it.</p><div class="row"><button data-o="ncreate">Create room</button><button data-o="njoin">Join room</button></div><button data-o="menu">Back</button>';
+ if(kind==='menu')o.innerHTML='<h2>ONLINE 1V1</h2><p>Play a friend on another device. One creates a room and shares the 5 letter code. The other joins with it.</p><div class="row"><button data-o="ncreate">Create room</button><button data-o="njoin">Join room</button></div><button data-o="fr_open">Friends</button><button data-o="menu">Back</button>';
  else if(kind==='create')o.innerHTML='<h2>ROOM CODE</h2><div style="font:900 46px system-ui;letter-spacing:8px;color:#fde047;direction:ltr">'+msg+'</div><p>Waiting for your friend to join. Keep this screen open.</p><button data-o="nback">Cancel</button>';
  else if(kind==='join')o.innerHTML='<h2>JOIN ROOM</h2><input id="ncode" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" style="'+inp+'" placeholder="CODE"><div class="row"><button data-o="ngo">Join</button><button data-o="nback">Back</button></div><p id="nmsg">'+(msg||'')+'</p>';
  else if(kind==='wait')o.innerHTML='<h2>JOINING</h2><p>'+msg+'</p><button data-o="nback">Cancel</button>';
  else if(kind==='fail')o.innerHTML='<h2>Online</h2><p>'+msg+'</p><div class="row"><button data-o="ncreate">Create room</button><button data-o="njoin">Join room</button></div><button data-o="nback">Back</button>';
 }
 function netCreate(){
+ if(!FR.inv&&0){}
  var P=window.__GHPeer;if(!P){netPage('fail','Online play is not available here.');return}
  if(typeof navigator!=='undefined'&&navigator.onLine===false){netPage('fail','You are offline. Online play needs internet. Play vs the AI instead.');return}
  var tries=0;
@@ -3764,7 +3765,7 @@ function netCreate(){
   try{peer=new P(NETPFX+code)}catch(e){netPage('fail','Could not start online play.');return}
   NET={host:true,peer:peer,q:[],w:null,conn:null,code:code,last:Date.now()};
   var me=NET;
-  peer.on('open',function(){if(NET===me)netPage('create',code)});
+  peer.on('open',function(){if(NET===me){netPage('create',code);if(FR.inv)frSendInvite(code)}});
   peer.on('error',function(e){if(NET!==me)return;if(e&&e.type==='unavailable-id'&&tries++<6){try{peer.destroy()}catch(x){}NET=null;go()}else{netClose();netPage('fail','Could not reach the online service. Check your internet and try again.')}});
   peer.on('connection',function(c){
    if(NET!==me||me.conn){try{c.close()}catch(e){}return}
@@ -3795,7 +3796,9 @@ function netJoin(code){
  })
 }
 function netStart(){
+ FR.inv=null;frPopHide();
  if(LB.ph==='wait'){lbResume('net');return}
+ if(LB.on&&LB.ph==='menu')frHideLobby();
  var o=sh.getElementById('ov');o.className='';UI.mode='busy';runGame();
 }
 
@@ -4268,7 +4271,7 @@ function lbCineDraw(X,C){
 }
 function lbView(v){
  var h='<h1>SHELL<br>ROULETTE</h1>',d=DIFF;LB.note='';
- if(v==='main')h+='<button data-l="play">Play</button><button data-l="shop">Shop</button><button data-l="settings">Settings</button>';
+ if(v==='main')h+='<button data-l="play">Play</button><button data-l="shop">Shop</button><button data-l="settings">Settings</button><button data-l="friends">Friends</button>';
  else if(v==='shop'){
   var it=[['gold','Golden heart',5000000,'Brings you back once when you lose a round. You keep playing. One use.'],['hh','Heart for heart',1000000,'When you lose a heart, the dealer loses one too. Never his last. Arm it from the button at the top left. One use.']];
   h+='<div class="lh">Shop</div>';
@@ -4288,7 +4291,7 @@ function lbInit(){
  LB.g=document.createElement('div');LB.g.id='lbg';cw.insertBefore(LB.g,ov);
  LB.ui=document.createElement('div');LB.ui.id='lbui';cw.insertBefore(LB.ui,ov);
  LB.ui.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-l]');if(!b)return;var l=b.getAttribute('data-l');
-  if(l==='play')lbPlay();else if(l==='main')lbView('main');else if(l==='settings')lbView('settings');
+  if(l==='friends'){frOpen();return}if(l==='play')lbPlay();else if(l==='main')lbView('main');else if(l==='settings')lbView('settings');
   else if(l==='ai')lbPlay();else if(l==='online'){netPage('menu')}
   else if(l==='shop')lbView('shop');else if(l.indexOf('buy_')===0){var kk=l.slice(4),pr=kk==='gold'?5000000:1000000;if(OWN[kk]){lbView('shop');return}if(MONEY<pr){lbView('shop');var nn=LB.ui.querySelector('#lbn');if(nn)nn.textContent='Not enough money.';return}MONEY-=pr;OWN[kk]=1;saveEco();snd('click');lbView('shop');var n2=LB.ui.querySelector('#lbn');if(n2)n2.textContent='Bought. It is yours until you use it.'}
   else if(l.indexOf('g_')===0){GFX=l.slice(2);try{localStorage.setItem('gh-buck-gfx',GFX)}catch(x){}fit();lbView('settings')}
@@ -4306,7 +4309,7 @@ function lbInit(){
 }
 function lbShow(){
  if(!LB.inited)lbInit();
- LB.on=1;LB.ph='menu';LB.fired=0;LB.sa=0;LB.steps=-1;LB.ao=0;LB.bo=0;LB.yaw=0;LB.spd=0;LB.hov=-1;sh.getElementById('ov').style.background='';lbResultHide();LB.c.style.display='block';LB.c.style.opacity=1;if(LB.cb)LB.cb.style.display='none';LB.ui.style.display='flex';LB.g.style.display='block';lbView('main');
+ LB.on=1;LB.ph='menu';LB.fired=0;LB.sa=0;LB.steps=-1;LB.ao=0;LB.bo=0;LB.yaw=0;LB.spd=0;LB.hov=-1;sh.getElementById('ov').style.background='';lbResultHide();LB.c.style.display='block';LB.c.style.opacity=1;if(LB.cb)LB.cb.style.display='none';LB.ui.style.display='flex';LB.g.style.display='block';lbView('main');frStart();if(FR.id)frPoll();
  if(!LB.raf)LB.raf=requestAnimationFrame(lbLoop);
 }
 function lbPlay(){if(LB.ph!=='menu')return;LB.ph='intro';LB.mode='ai';LB.yaw=0;LB.t0=performance.now();LB.ui.style.display='none';LB.g.style.display='none';lbMoney(0);UI.mode='busy';try{ac()}catch(e){}}
@@ -4415,6 +4418,85 @@ async function winCine(win){
  cnReset();await cnBlack(150);
  FX.dstate='dead';UI.mode='end';showResult(win);await cw(200);CN.skip=0;await cnClear(600);k.style.display='none';CN.on=0;
 }
+/* ---------- friends: anonymous ID, friends list, invites (small hosted backend) ---------- */
+var FRU='https://mypepvkxcbqsbwgbjwmf.supabase.co/rest/v1/rpc/',FRK='sb_publishable_ktTVvkPznVBhhTs9R5hX4g_CMu7mN4F';
+var FR={id:null,sec:null,data:null,page:0,busy:0,err:0,seen:{},nick:{},msg:'',pop:null,timer:0,inv:null};
+try{var _fj=JSON.parse(localStorage.getItem('gh-buck-fr')||'null');if(_fj&&_fj.id){FR.id=_fj.id;FR.sec=_fj.secret}FR.nick=JSON.parse(localStorage.getItem('gh-buck-frn')||'{}')||{}}catch(e){}
+function frCall(fn,args){return fetch(FRU+fn,{method:'POST',headers:{apikey:FRK,'Content-Type':'application/json'},body:JSON.stringify(args)}).then(function(r){if(!r.ok)throw new Error('http');return r.json()})}
+function frNick(id){return FR.nick[id]||id}
+async function frReg(){
+ if(FR.id)return true;
+ try{var r=await frCall('gh_register',{p_name:'Player'});if(!r||!r.id)return false;FR.id=r.id;FR.sec=r.secret;try{localStorage.setItem('gh-buck-fr',JSON.stringify({id:r.id,secret:r.secret}))}catch(e){}return true}catch(e){return false}
+}
+async function frPoll(){
+ if(!FR.id||FR.busy)return;FR.busy=1;
+ try{var d=await frCall('gh_poll',{p_id:FR.id,p_secret:FR.sec,p_name:'Player'});
+  if(d&&d.error){FR.id=null;FR.sec=null;FR.data=null;try{localStorage.removeItem('gh-buck-fr')}catch(e){}await frReg()}else{FR.data=d;FR.err=0}}
+ catch(e){FR.err=1}
+ FR.busy=0;if(FR.page)frRender();frInvCheck();
+}
+function frTick(){
+ if(!alive){clearInterval(FR.timer);FR.timer=0;return}
+ if(FR.id&&(FR.page||(LB.on&&(LB.ph==='menu'||LB.ph==='mid'||LB.ph==='wait'))||(NET&&NET.host&&!NET.started&&FR.inv)))frPoll()
+}
+function frStart(){if(!FR.timer)FR.timer=setInterval(frTick,5000)}
+function frOv(){var o=sh.getElementById('ov');o.className='on';UI.mode='menu';if(LB.on&&LB.ph==='menu'){o.style.background='rgba(0,0,0,.75)';if(LB.ui)LB.ui.style.display='none'}return o}
+function frClose(){var o=sh.getElementById('ov');FR.page=0;o.className='';o.style.background='';if(LB.on&&LB.ph==='menu'&&LB.ui)LB.ui.style.display='flex'}
+function frEsc(s){return String(s).replace(/[^A-Za-z0-9 _-]/g,'')}
+async function frOpen(){
+ var o=frOv();FR.page=1;FR.msg='';frStart();
+ o.innerHTML='<h2>FRIENDS</h2><p>Connecting...</p>';
+ var ok=await frReg();
+ if(!FR.page)return;
+ if(!ok){o.innerHTML='<h2>FRIENDS</h2><p>Friends need internet. Could not reach the friends service. Try again later.</p><button data-o="fr_back">Back</button>';return}
+ var inp='background:#17110e;color:#e8dfc4;border:2px solid #6f2a1f;border-radius:8px;padding:8px;font:800 18px system-ui;letter-spacing:4px;text-align:center;width:130px;text-transform:uppercase';
+ o.innerHTML='<style>.fr{display:flex;align-items:center;justify-content:space-between;gap:8px;width:min(92%,380px);margin:4px 0;padding:6px 8px;border:1px solid #3a2a22;border-radius:8px;font:700 14px system-ui;color:#e4dac0;direction:ltr;text-align:left}.fr i{font-style:normal;font-size:11px;letter-spacing:1px;margin-left:6px}.fr .on{color:#6fcf6f}.fr .off{color:#8f8672}.fr button{padding:6px 10px;font-size:12px}#frl{max-height:36vh;overflow:auto;width:100%;display:flex;flex-direction:column;align-items:center}</style><h2>FRIENDS</h2><p>Your ID</p><div style="font:900 34px system-ui;letter-spacing:6px;color:#fde047;direction:ltr">'+FR.id+'</div><div class="row"><input id="frin" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" style="'+inp+'" placeholder="ID"><button data-o="fr_add">Add</button></div><p id="frm" style="min-height:1.3em"></p><div id="frl"></div><button data-o="fr_back">Back</button>';
+ frRender();frPoll();
+}
+function frRender(){
+ var l=sh.getElementById('frl');if(!l||!FR.page)return;var d=FR.data,h='';
+ var m=sh.getElementById('frm');if(m)m.textContent=FR.msg||(FR.err?'No connection. Retrying...':'');
+ if(!d){l.innerHTML='<p>Loading...</p>';return}
+ (d.requests||[]).forEach(function(r){h+='<div class="fr"><span>'+r.id+' wants to be your friend</span><span><button data-o="fr_yes:'+r.id+'">Accept</button> <button data-o="fr_no:'+r.id+'">Decline</button></span></div>'});
+ (d.friends||[]).forEach(function(f){h+='<div class="fr"><span>'+frEsc(frNick(f.id))+'<i class="'+(f.online?'on':'off')+'">'+(f.online?'ONLINE':'OFFLINE')+'</i></span><span><button data-o="fr_inv:'+f.id+'">Invite</button> <button data-o="fr_del:'+f.id+'">Remove</button></span></div>'});
+ (d.sent||[]).forEach(function(r){h+='<div class="fr"><span>'+r.id+'<i class="off">REQUEST SENT</i></span><span><button data-o="fr_del:'+r.id+'">Cancel</button></span></div>'});
+ if(!h)h='<p>No friends yet. Share your ID or add a friend by their ID.</p>';
+ l.innerHTML=h;
+}
+async function frAct(o){
+ var p=o.split(':'),k=p[0],id=p[1];
+ if(k==='fr_back'){if(LB.ph==='wait'){netPage('menu');FR.page=0}else frClose();return}
+ if(k==='fr_add'){var i=sh.getElementById('frin'),v=i?i.value.trim().toUpperCase():'';if(v.length<6){FR.msg='Type the 6 character ID.';frRender();return}
+  try{var r=await frCall('gh_add',{p_id:FR.id,p_secret:FR.sec,p_friend:v});FR.msg={sent:'Request sent.',exists:'Already added.',self:'That is your own ID.',notfound:'No player with that ID.',full:'Friends list is full.',auth:'Try again.'}[r]||'Done.';if(r==='sent'||r==='exists'){if(i)i.value=''}}catch(e){FR.msg='No connection.'}
+  frRender();frPoll();return}
+ if(k==='fr_yes'||k==='fr_no'){try{await frCall('gh_answer',{p_id:FR.id,p_secret:FR.sec,p_other:id,p_ok:k==='fr_yes'})}catch(e){FR.msg='No connection.'}frPoll();return}
+ if(k==='fr_del'){try{await frCall('gh_remove',{p_id:FR.id,p_secret:FR.sec,p_other:id})}catch(e){FR.msg='No connection.'}frPoll();return}
+ if(k==='fr_inv'){FR.inv=id;FR.page=0;netClose();netCreate();return}
+}
+/* called from netCreate when the room is ready */
+async function frSendInvite(code){
+ var id=FR.inv;if(!id)return;var o=sh.getElementById('ov');
+ try{var r=await frCall('gh_invite',{p_id:FR.id,p_secret:FR.sec,p_to:id,p_room:code});
+  var t=o.querySelector('p');if(t)t.textContent=(r==='sent'?'Invite sent to '+frNick(id)+'. It stays waiting for 10 minutes. Keep this screen open.':'Could not send the invite. Share the code instead.')}
+ catch(e){var t2=o.querySelector('p');if(t2)t2.textContent='Could not send the invite (no connection). Share the code instead.'}
+}
+function frHideLobby(){lbResultHide();if(LB.ui)LB.ui.style.display='none';if(LB.g)LB.g.style.display='none';lbMoney(0);LB.on=0;if(LB.c)LB.c.style.display='none';lbAmbStop();FR.page=0}
+/* incoming invite popup */
+function frInvCheck(){
+ var d=FR.data;if(!d||!d.invites||!alive)return;
+ if(!(LB.on&&(LB.ph==='menu'||LB.ph==='mid'||LB.ph==='wait'))){return}
+ if(NET)return;
+ var iv=null;for(var i=0;i<d.invites.length;i++){var x=d.invites[i];if(!FR.seen[x.id]&&x.age<600){iv=x;break}}
+ if(!iv){if(FR.pop&&!d.invites.some(function(x){return FR.pop.dataset.i==String(x.id)}))frPopHide();return}
+ if(FR.pop)return;
+ var cwr=sh.getElementById('cw'),p=document.createElement('div');p.dataset.i=iv.id;
+ p.style.cssText='position:absolute;left:50%;top:14%;transform:translateX(-50%);z-index:60;background:rgba(10,6,5,.95);border:2px solid #8a2a1f;border-radius:10px;padding:14px 16px;width:min(86%,340px);text-align:center;direction:ltr;font:700 15px system-ui;color:#e4dac0';
+ p.innerHTML='<div style="margin-bottom:10px">'+frEsc(frNick(iv.from))+' invites you to play online.</div><button id="fra" style="margin-right:8px">Accept</button><button id="frd">Decline</button>';
+ cwr.appendChild(p);FR.pop=p;try{snd('click')}catch(e){}
+ p.querySelector('#fra').onclick=function(){FR.seen[iv.id]=1;frPopHide();frCall('gh_invite_done',{p_id:FR.id,p_secret:FR.sec,p_invite:iv.id}).catch(function(){});if(LB.ph==='mid'){LB.ph='wait';LB.hov=-1}var o=frOv();if(LB.ph!=='menu')o.style.background='rgba(0,0,0,.45)';netJoin(iv.room)};
+ p.querySelector('#frd').onclick=function(){FR.seen[iv.id]=1;frPopHide();frCall('gh_invite_done',{p_id:FR.id,p_secret:FR.sec,p_invite:iv.id}).catch(function(){})};
+}
+function frPopHide(){if(FR.pop){try{FR.pop.remove()}catch(e){}FR.pop=null}}
 /* ===== layout + render ===== */
 var SLX=[110,235,360,485],SLY={d:[112,186],p:[560,642]},SW=104,SH=66,SX=300;
 var LAY={},SLXB=[[0,0],[0,0]];
@@ -4723,10 +4805,12 @@ function build(){
   else if(o==='menu'){netClose();if(LB.ph==='wait')lbMid();else showMenu()}
   else if(o==='nrm'){netRematchAsk()}
   else if(o==='online'){netPage('menu')}
-  else if(o==='ncreate'){netClose();netCreate()}
+  else if(o==='ncreate'){netClose();FR.inv=null;netCreate()}
   else if(o==='njoin'){netClose();netPage('join','')}
   else if(o==='ngo'){var ci=sh.getElementById('ncode');netJoin(ci&&ci.value)}
-  else if(o==='nback'){netClose();if(LB.ph==='wait')lbMid();else showMenu()}
+  else if(o==='nback'){netClose();FR.inv=null;if(LB.ph==='wait')lbMid();else if(LB.on&&LB.ph==='menu')frClose();else showMenu()}
+  else if(o==='fr_open'){frOpen()}
+  else if(o.indexOf('fr_')===0){frAct(o)}
   else if(o==='exit'){close()}});
 }
 function fit(){if(!sh)return;var cw=sh.getElementById('cw');var r=cw.getBoundingClientRect();if(!r.width||!r.height)return;var a=Math.max(.55,Math.min(2,r.width/r.height)),B=GFX==='low'?400:600;if(a>=1){H=B;W=Math.round(B*a)}else{W=B;H=Math.round(B/a)}cv.width=W;cv.height=H;FB=null;layout();mkTab();mkWarp();if(!GLTRY){GLTRY=1;try{GL=glInit()}catch(e){console.error(e);GL=null}}if(GL)glFit()}
