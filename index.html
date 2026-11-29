@@ -1861,7 +1861,7 @@ function build(sp){
  var h='<div class="nl-bg"></div><div class="nl-aur"><i></i><i></i><i></i></div><canvas class="nl-fx"></canvas>';
  h+='<header class="nl-hero"><h1 class="nl-word"><span>Game</span><span class="h">HUB</span></h1><p class="nl-tag" data-ar="كل ألعابنا في مكان واحد" data-en="All our games in one place"></p></header>';
  h+='<div class="nl-top"><div class="nl-player"></div></div><section class="nl-cards">';
- GAMES.forEach(function(g){h+='<button type="button" class="nl-card" data-g="'+g[0]+'" style="--c1:'+g[5]+';--c2:'+g[6]+'"><span class="nl-art">'+ART[g[0]]+'</span><span class="nl-name" data-ar="'+g[1]+'" data-en="'+g[2]+'"></span><span class="nl-desc" data-ar="'+g[3]+'" data-en="'+g[4]+'"></span><span class="nl-play" data-ar="العب" data-en="Play"></span></button>'});
+ GAMES.forEach(function(g){if(g[0]==='rope'||g[0]==='bus')return;h+='<button type="button" class="nl-card" data-g="'+g[0]+'" style="--c1:'+g[5]+';--c2:'+g[6]+'"><span class="nl-art">'+ART[g[0]]+'</span><span class="nl-name" data-ar="'+g[1]+'" data-en="'+g[2]+'"></span><span class="nl-desc" data-ar="'+g[3]+'" data-en="'+g[4]+'"></span><span class="nl-play" data-ar="العب" data-en="Play"></span></button>'});
  h+='</section><div class="nl-mid">';
  h+='<nav class="nl-dock">';
  DOCK.forEach(function(d){h+='<button type="button" class="nl-d '+d[0]+'" data-t="'+d[1]+'">'+ICON[d[0]]+'<b data-ar="'+d[2]+'" data-en="'+d[3]+'"></b></button>'});
