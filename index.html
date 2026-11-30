@@ -1882,7 +1882,7 @@ function build(sp){
  function bkLabel(){var en=(document.querySelector('.bd-lang.bd-on')||{}).textContent==='English';bk.textContent=en?'Lobby':'\u0627\u0644\u0644\u0648\u0628\u064A';}
  bk.onclick=function(){var m=document.querySelector('.bd-wrap.bd-new');if(m&&m.offsetHeight>0)m.style.display='none';sp.style.display='';window.scrollTo(0,0)};
  setInterval(function(){var m=document.querySelector('.bd-wrap.bd-new'),show=sp.style.display==='none'&&m&&m.offsetHeight>0&&!document.querySelector('.bd-pick');if(show){bkLabel();if(bk.style.display==='none')bk.style.display='block'}else if(bk.style.display!=='none')bk.style.display='none'},500);
- var bl=document.createElement('div');bl.textContent='build 240';bl.style.cssText='position:fixed;right:10px;bottom:6px;font-size:10px;opacity:.28;color:#b8c4e0;z-index:1;pointer-events:none;background:none';document.body.appendChild(bl);bl.style.zIndex='2147483000';
+ var bl=document.createElement('div');bl.textContent='build 246';bl.style.cssText='position:fixed;right:10px;bottom:6px;font-size:10px;opacity:.28;color:#b8c4e0;z-index:1;pointer-events:none;background:none';document.body.appendChild(bl);bl.style.zIndex='2147483000';
  var st2=document.createElement('style');st2.textContent='.bd-splash.nl .bd-topbar{display:none!important}.bd-splash.nl .frp-bar{padding-top:10px!important}body.nl-lobby .bd-modal .bd-setrow:has(#bd-t-dark),body.nl-lobby .bd-modal .bd-setrow:has(.bd-langbar){display:none!important}';document.head.appendChild(st2);
  var inL=false,enterT=0;
  function enBtn(w){return [].slice.call(document.querySelectorAll('.bd-lang')).filter(function(x){return (w==='en')===/English/.test(x.textContent)})[0]}
@@ -1904,7 +1904,7 @@ function build(sp){
  function hold(ms){window.__nlUntil=Math.max(window.__nlUntil||0,Date.now()+ms);document.body.classList.add('nl-launch')}
  setInterval(function(){if(Date.now()>(window.__nlUntil||0))document.body.classList.remove('nl-launch')},150);
  setInterval(function(){if(!pend)return;var d=Date.now()-pend;if(sp.style.display!=='none'&&d>300){pend=0;return}if(d>7000){pend=0;return}if(d<150)return;var kx=document.getElementById('kt-x');if(kx&&kx.offsetHeight>0&&d<1500){kx.click();return}var g=document.getElementById('gp-back');if(g&&g.offsetHeight>0&&sp.style.display==='none'&&(d>1200||(!document.getElementById('rg-desk')&&!document.getElementById('kt-cv')))){(window.__ls=window.__ls||{}).click=performance.now();g.click();if(d>1200)return;pend=0}},80);
- window.__ghLaunch=function(g){return launch(g)};window.__ghOpenBuck=function(){return openBuck()};function openGwho(jn){if(document.getElementById('gw-ov'))return;window.__ghG='gwho';var ov=document.createElement('div');ov.id='gw-ov';ov.style.cssText='position:fixed;inset:0;z-index:2147482000;background:#0f1330';var fr=document.createElement('iframe');fr.src='guesswho.html?hub=1&v=2'+(jn?'&join='+encodeURIComponent(String(jn).toUpperCase()):'');fr.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;background:#0f1330';fr.setAttribute('allow','autoplay');ov.appendChild(fr);document.body.appendChild(ov);sp.style.display='none';var h=function(e){if(e.data==='gw-close'){window.removeEventListener('message',h);ov.remove();sp.style.display='';window.scrollTo(0,0)}};window.addEventListener('message',h)}
+ window.__ghLaunch=function(g){return launch(g)};window.__ghOpenBuck=function(){return openBuck()};window.__ghGwho=function(j){return openGwho(j)};function openGwho(jn){if(document.getElementById('gw-ov'))return;window.__ghG='gwho';var ov=document.createElement('div');ov.id='gw-ov';ov.style.cssText='position:fixed;inset:0;z-index:2147482000;background:#0f1330';var fr=document.createElement('iframe');fr.src='guesswho.html?hub=1&v=2'+(jn?'&join='+encodeURIComponent(String(jn).toUpperCase()):'');fr.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;background:#0f1330';fr.setAttribute('allow','autoplay');ov.appendChild(fr);document.body.appendChild(ov);sp.style.display='none';var h=function(e){if(e.data==='gw-close'){window.removeEventListener('message',h);ov.remove();sp.style.display='';window.scrollTo(0,0)}};window.addEventListener('message',h)}
 function openBuck(){window.__ghG='buck';sp.style.display='none';var done=function(){try{window.GHBuck.open({onclose:function(){sp.style.display=''}})}catch(e){console.error(e);sp.style.display=''}};if(!window.THREE){var u3=document.getElementById('gh-three');if(u3){try{var s3=document.createElement('script');s3.text=u3.textContent;document.head.appendChild(s3)}catch(e){console.error(e)}}}if(window.GHBuck)return done();var u=document.getElementById('gh-buck');if(u){var s2=document.createElement('script');s2.text=u.textContent;document.head.appendChild(s2)}done()}
  function openRope(){window.__ghG='rope';try{var m=gmap();m.rope='ar';localStorage.setItem('gh-glangs',JSON.stringify(m))}catch(e){}document.body.classList.add('rp-on');setLang('ar');sp.style.display='none';var done=function(){try{window.GHRope.onclose=function(){document.body.classList.remove('rp-on');sp.style.display=''};window.GHRope.open()}catch(e){console.error(e);document.body.classList.remove('rp-on');sp.style.display=''}};if(window.GHRope)return done();var u=document.getElementById('gh-rope');if(u){var s2=document.createElement('script');s2.text=u.textContent;document.head.appendChild(s2)}done()}
  function openTrain(){var done=function(){try{window.GHTrain.open()}catch(e){console.error(e)}};if(window.THREE&&window.GHTrain)return done();var t=document.getElementById('gh-three');if(t&&!window.THREE){var sc=document.createElement('script');sc.text=t.textContent;document.head.appendChild(sc)}var u=document.getElementById('gh-train');if(u&&!window.GHTrain){var s2=document.createElement('script');s2.text=u.textContent;document.head.appendChild(s2)}done()}
@@ -3299,7 +3299,7 @@ panel.addEventListener('click',function(e){
 function popHide(){if(FR.pop){try{FR.pop.remove()}catch(e){}FR.pop=null}}
 function invCheck(){
  var d=FR.data;if(!d||!d.invites||!lobbyOn())return;
- var iv=null;for(var i=0;i<d.invites.length;i++){var x=d.invites[i];if(!FR.seen[x.id]&&x.age<600){iv=x;break}}
+ var iv=null;for(var i=0;i<d.invites.length;i++){var x=d.invites[i];if(!FR.seen[x.id]&&x.age<600){iv=x;break}}if(iv&&/^GW[A-Z0-9]{5}$/.test(iv.room||'')){iv=Object.assign({},iv,{game:'gwho',room:iv.room.slice(2)})}
  if(!iv){if(FR.pop&&!d.invites.some(function(x){return FR.pop.dataset.i==String(x.id)}))popHide();return}
  if(FR.pop)return;
  var p=document.createElement('div');p.id='ghfr-pop';p.dataset.i=iv.id;
@@ -3315,7 +3315,7 @@ function waitFor(f,ms){return new Promise(function(res){var t0=Date.now();(funct
 function vis(sel){var e=document.querySelector(sel);return e&&e.offsetParent!==null?e:null}
 function setv(e,v){e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}
 function joinGame(g,room){
- if(g==='gwho'){openGwho(room);return}
+ if(g==='gwho'){if(window.__ghGwho)window.__ghGwho(room);return}
  if(!g||g==='buck'){window.__ghJoin=room;if(window.__ghOpenBuck)window.__ghOpenBuck();return}
  if(!window.__ghLaunch)return;window.__ghG=(g==='registry'?'registry':'blockade');window.__ghLaunch(window.__ghG);
  if(g==='blockade'){waitFor(function(){return vis('#bd-onlinebtn')},6000).then(function(b){if(!b)return;b.click();return waitFor(function(){return vis('#bd-ojoin')},4000)}).then(function(i){if(!i)return;setv(i,room);var j=document.getElementById('bd-ojoinbtn');j&&j.click()})}
@@ -3347,7 +3347,7 @@ setInterval(tick,5000);setInterval(pillDraw,1000);
 setTimeout(tick,1500);
 /* used by the Shell Roulette online screen */
 window.__ghFR={get id(){return FR.id},get friends(){return FR.data&&FR.data.friends||[]},poll:poll,
- invite:function(to,code,game){return call('gh_invite',{p_id:FR.id,p_secret:FR.sec,p_to:to,p_room:code,p_game:game||'buck'}).then(function(r){return r==='sent'}).catch(function(){return false})}};
+ invite:function(to,code,game){if(game==='gwho'){game='blockade';code='GW'+code}return call('gh_invite',{p_id:FR.id,p_secret:FR.sec,p_to:to,p_room:code,p_game:game||'buck'}).then(function(r){return r==='sent'}).catch(function(){return false})}};
 })();
 </script><script type="text/plain" id="gh-buck">(function(){'use strict';var x,W=720,H=720;
 function rnd(s){return function(){s=(s*16807)%2147483647;return s/2147483647}}
