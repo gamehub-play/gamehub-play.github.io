@@ -1883,7 +1883,7 @@ function build(sp){
  function bkLabel(){var en=(document.querySelector('.bd-lang.bd-on')||{}).textContent==='English';bk.textContent=en?'Lobby':'\u0627\u0644\u0644\u0648\u0628\u064A';}
  bk.onclick=function(){var m=document.querySelector('.bd-wrap.bd-new');if(m&&m.offsetHeight>0)m.style.display='none';sp.style.display='';window.scrollTo(0,0)};
  setInterval(function(){var m=document.querySelector('.bd-wrap.bd-new'),show=sp.style.display==='none'&&m&&m.offsetHeight>0&&!document.querySelector('.bd-pick');if(show){bkLabel();if(bk.style.display==='none')bk.style.display='block'}else if(bk.style.display!=='none')bk.style.display='none'},500);
- var bl=document.createElement('div');bl.textContent='build 253';bl.style.cssText='position:fixed;right:10px;bottom:6px;font-size:10px;opacity:.28;color:#b8c4e0;z-index:1;pointer-events:none;background:none';document.body.appendChild(bl);bl.style.zIndex='2147483000';
+ var bl=document.createElement('div');bl.textContent='build 254';bl.style.cssText='position:fixed;right:10px;bottom:6px;font-size:10px;opacity:.28;color:#b8c4e0;z-index:1;pointer-events:none;background:none';document.body.appendChild(bl);bl.style.zIndex='2147483000';
  var st2=document.createElement('style');st2.textContent='.bd-splash.nl .bd-topbar{display:none!important}.bd-splash.nl .frp-bar{padding-top:10px!important}body.nl-lobby .bd-modal .bd-setrow:has(#bd-t-dark),body.nl-lobby .bd-modal .bd-setrow:has(.bd-langbar){display:none!important}';document.head.appendChild(st2);
  var inL=false,enterT=0;
  function enBtn(w){return [].slice.call(document.querySelectorAll('.bd-lang')).filter(function(x){return (w==='en')===/English/.test(x.textContent)})[0]}
@@ -3556,7 +3556,7 @@ function itemCount(w){var n=0;for(var i=0;i<8;i++)if(G.items[w][i])n++;return n}
 function newGame(){
  G={open:{p:[],d:[]},round:0,hp:{p:0,d:0},max:0,shells:[],idx:0,items:{p:[],d:[]},cuff:{p:0,d:0},sawn:false,know:{p:{},d:{}},ai:{cl:0,cb:0,dirty:false},over:false,res:null,score:{p:0,d:0}};
  for(var i=0;i<8;i++){G.items.p[i]=null;G.items.d[i]=null}
- FX.sawn=false;FX.saw=null;FX.dstate='alive';FX.dAlpha=1;FX.dTilt=0;FX.dev=null;FX.tip=null;FX.hit=0;UI.zoom=UI.zoomT=1;UI.dim=UI.dimT=0;
+ FX.sawn=false;FX.saw=null;FX.dstate='alive';FX.dAlpha=1;FX.dTilt=0;FX.dev=null;FX.tip=null;FX.hit=0;UI.zoom=UI.zoomT=1;UI.dim=UI.dimT=0;FX.fall=0;FX.lids=0;
 }
 async function runGame(){
  newGame();G.st={shots:0,live:0,blank:0,items:0,dealt:0,taken:0,t0:Date.now(),hh:0,gold:0};ARM=false;
@@ -3573,7 +3573,7 @@ async function runGame(){
    turn=res.turn;
    if(G.hp.p<=0)winner='d';else if(G.hp.d<=0)winner='p';
   }
-  if(winner==='d'){G.score.d++;setMsg(T_('rl'));await sleep(1500);if(!alive)return;if(G.score.d>=3){showEnd(false);return}if(UI.cam>.01)await setCam(0);continue}
+  if(winner==='d'){G.score.d++;setMsg(T_('rl'));await sleep(1500);if(!alive)return;await playerDown();if(!alive)return;if(G.score.d>=3){showEnd(false);return}if(UI.cam>.01)await setCam(0);continue}
   G.score.p++;setMsg(T_('rw'));await sleep(1400);if(!alive)return;
   if(G.score.p>=3){showEnd(true);return}
   if(NET&&NET.bye)return;await reviveDealer();if(!alive)return
@@ -3663,6 +3663,22 @@ async function shoot(shooter,target,pt){
  if(G.idx>=G.shells.length){await setCam(0);await sleep(300);await loadShells()}
  else await setCam(0);
  return{turn:next};
+}
+async function playerDown(){
+ /* the player lost the round: he drops to the floor, eyes close, then blinks back awake */
+ snd('whoosh');var t0=performance.now();
+ while(alive){var p=(performance.now()-t0)/1300;if(p>=1){FX.fall=1;break}FX.fall=p*p;await sleep(50)}
+ if(!alive)return;
+ snd('hit');FX.shake=1.1;FX.flash=.5;FX.flashCol='#7a1010';FX.shotT=performance.now();FX.lids=1;await sleep(400);if(!alive)return;
+ snd('beat');await sleep(900);if(!alive)return;
+ snd('beat');await sleep(900);if(!alive)return;
+ FX.fall=.55;FX.lids=0;snd('click');await sleep(380);if(!alive)return;
+ FX.lids=.7;await sleep(260);if(!alive)return;
+ FX.lids=0;snd('click');await sleep(420);if(!alive)return;
+ FX.lids=.45;await sleep(200);if(!alive)return;
+ FX.lids=0;var t1=performance.now();
+ while(alive){var p2=(performance.now()-t1)/900;if(p2>=1)break;FX.fall=.55*(1-p2);await sleep(50)}
+ FX.fall=0;FX.lids=0;await sleep(300);
 }
 async function reviveDealer(){
  /* dealer is dead in his chair. the device slides in from the side, shocks him, he flickers back */
@@ -4192,6 +4208,7 @@ function draw3d(t,now){
  /* machine bulbs */
  ['d','p'].forEach(function(who){var hp=G?G.hp[who]:0,mx=G?G.max:0;for(var i=0;i<5;i++){var bm=g.bulbs[who][i];if(i>=Math.max(mx,0)){bm.visible=false}else{bm.visible=true;bm.material.map=(i<hp)?g.hOn:g.hOff}}});
  g.eyeM.color.setHex(.5+.5*Math.sin(t*3)>.5?0xe23a2a:0xa42a1f);
+ if(FX.fall>0){g.cam.position.y=Math.max(.3,g.cam.position.y-FX.fall*2.6);g.cam.rotation.z+=FX.fall*.55;g.cam.rotation.x+=FX.fall*.18}
  g.R.render(S,g.cam);
 }
 
@@ -4783,7 +4800,7 @@ function render(){
  if(UI.cam<.6)reactDraw(X,performance.now());
 drawBox(performance.now());drawDrop(performance.now());
  if(FX.banner){var ba=(performance.now()-FX.banner.t0)/1000;if(ba<2){var inn=Math.min(1,ba/.45),out=Math.min(1,(2-ba)/.4),al=Math.max(0,Math.min(inn,out)),ee=1-Math.pow(1-inn,3);X.save();X.globalAlpha=al*.9;X.fillStyle='#000';X.fillRect(0,H*.4,W,H*.2);X.globalAlpha=al;X.fillStyle='#a8321f';X.fillRect(0,H*.4,W*ee,3);X.fillRect(W*(1-ee),H*.6-3,W*ee,3);X.translate(W/2,H*.5);var sc=1.5-.5*ee;X.scale(sc,sc);X.fillStyle='#f0e6c8';X.textAlign='center';X.textBaseline='middle';X.font='900 '+Math.round(W*.13)+'px Impact,"Arial Black",Arial,sans-serif';X.fillText(FX.banner.text,0,0);X.restore()}}
- if(UI.dim>.01){X.fillStyle='rgba(0,0,0,'+Math.min(.8,UI.dim)+')';X.fillRect(0,0,W,H)}
+ if(UI.dim>.01){X.fillStyle='rgba(0,0,0,'+Math.min(.8,UI.dim)+')';X.fillRect(0,0,W,H)}if(FX.lids>0){X.fillStyle='#000';var lh=H*.5*Math.min(1,FX.lids);X.fillRect(0,0,W,lh);X.fillRect(0,H-lh,W,lh)}
  var pu=(performance.now()-(FX.pulse||0))/1000;if(pu<.3){var pg=X.createRadialGradient(W/2,H/2,200,W/2,H/2,Math.max(W,H)*.75);pg.addColorStop(0,'rgba(120,0,0,0)');pg.addColorStop(1,'rgba(150,0,0,'+(.45*(1-pu/.3))+')');X.fillStyle=pg;X.fillRect(0,0,W,H)}
  /* flash */
  var age=(performance.now()-(FX.shotT||0))/1000;if(FX.flash&&age<.35){X.fillStyle=FX.flashCol;X.globalAlpha=Math.max(0,.55*(1-age/.35))*FX.flash;X.fillRect(0,0,W,H);X.globalAlpha=1}
