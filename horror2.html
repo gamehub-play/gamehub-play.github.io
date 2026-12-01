@@ -45,7 +45,7 @@ const ceilMat=new THREE.MeshStandardMaterial({color:0x232426,roughness:0.95});
 const doorMat=new THREE.MeshStandardMaterial({color:0x5a3d1e,roughness:0.8});
 const glassMat=new THREE.MeshStandardMaterial({color:0x0b1220,roughness:0.15,metalness:0.6,emissive:0x0a1626,emissiveIntensity:0.5,side:THREE.DoubleSide});
 const walls=[];
-let floorGroup=null,ceilMesh=null,stairsDoor=null,stairsZone=null,curFloor=0;
+let floorGroup=null,ceilMesh=null,stairsDoor=null,stairsZone=null,curFloor=0,winPts=[];
 function wall(x1,z1,x2,z2,mat){
   const w=Math.max(Math.abs(x2-x1),WT),d=Math.max(Math.abs(z2-z1),WT);
   const m=new THREE.Mesh(new THREE.BoxGeometry(w,WALL_H,d),mat||wallMat);
@@ -105,6 +105,7 @@ const DM={
   screen:new THREE.MeshStandardMaterial({color:0x11151c,roughness:0.25,metalness:0.4}),
   rug:new THREE.MeshStandardMaterial({color:0x5e2a24,roughness:0.98}),
   rug2:new THREE.MeshStandardMaterial({color:0x33415e,roughness:0.98}),
+  flame:new THREE.MeshStandardMaterial({color:0xffcc66,emissive:0xffaa33,emissiveIntensity:1.6}),
 };
 const BOOKCOLS=[0x7a3b2e,0x2e4a7a,0x3a6b35,0x8a7327,0x5a3a6b,0x8a8a80,0x402828,0x2a4040];
 const bookMats=BOOKCOLS.map(c=>new THREE.MeshStandardMaterial({color:c,roughness:0.9}));
@@ -123,13 +124,13 @@ function booksRow(g,y,len){
 }
 const FURN={
   shelf(x,z,ry){const g=grp(x,z,ry);lbx(g,1.8,2.2,0.36,DM.wood,0,0,0);for(let i=0;i<4;i++){const y=0.35+i*0.48;lbx(g,1.68,0.03,0.3,DM.wood2,0,y,0.02);booksRow(g,y+0.02,1.6);}},
-  sofa(x,z,ry){const g=grp(x,z,ry);lbx(g,1.9,0.45,0.85,DM.fabric,0,0.12,0);lbx(g,1.9,0.75,0.22,DM.fabric,0,0.12,-0.315);lbx(g,0.22,0.62,0.85,DM.fabric,-0.84,0.12,0);lbx(g,0.22,0.62,0.85,DM.fabric,0.84,0.12,0);lbx(g,0.8,0.18,0.6,DM.fabric3,-0.45,0.57,0.06);lbx(g,0.8,0.18,0.6,DM.fabric3,0.45,0.57,0.06);},
-  armchair(x,z,ry){const g=grp(x,z,ry);lbx(g,0.85,0.42,0.8,DM.fabric2,0,0.12,0);lbx(g,0.85,0.7,0.2,DM.fabric2,0,0.12,-0.3);lbx(g,0.18,0.55,0.8,DM.fabric2,-0.33,0.12,0);lbx(g,0.18,0.55,0.8,DM.fabric2,0.33,0.12,0);},
+  sofa(x,z,ry){const g=grp(x,z,ry);lbx(g,1.9,0.55,0.85,DM.fabric,0,0.02,0);lbx(g,1.9,0.77,0.22,DM.fabric,0,0.02,-0.315);lbx(g,0.22,0.72,0.85,DM.fabric,-0.84,0.02,0);lbx(g,0.22,0.72,0.85,DM.fabric,0.84,0.02,0);lbx(g,0.8,0.18,0.6,DM.fabric3,-0.45,0.57,0.06);lbx(g,0.8,0.18,0.6,DM.fabric3,0.45,0.57,0.06);},
+  armchair(x,z,ry){const g=grp(x,z,ry);lbx(g,0.85,0.52,0.8,DM.fabric2,0,0.02,0);lbx(g,0.85,0.8,0.2,DM.fabric2,0,0.02,-0.3);lbx(g,0.18,0.65,0.8,DM.fabric2,-0.33,0.02,0);lbx(g,0.18,0.65,0.8,DM.fabric2,0.33,0.02,0);},
   table(x,z,ry){const g=grp(x,z,ry);lbx(g,1.5,0.06,0.9,DM.wood2,0,0.72,0);for(const [ox,oz] of [[-0.65,-0.35],[0.65,-0.35],[-0.65,0.35],[0.65,0.35]])lbx(g,0.07,0.72,0.07,DM.wood,ox,0,oz);},
   bigtable(x,z,ry){const g=grp(x,z,ry);lbx(g,2.6,0.07,1.3,DM.wood2,0,0.72,0);for(const [ox,oz] of [[-1.15,-0.5],[1.15,-0.5],[-1.15,0.5],[1.15,0.5]])lbx(g,0.09,0.72,0.09,DM.wood,ox,0,oz);},
   chair(x,z,ry){const g=grp(x,z,ry);lbx(g,0.44,0.05,0.44,DM.wood,0,0.44,0);lbx(g,0.44,0.55,0.05,DM.wood,0,0.44,-0.2);for(const [ox,oz] of [[-0.18,-0.18],[0.18,-0.18],[-0.18,0.18],[0.18,0.18]])lbx(g,0.05,0.44,0.05,DM.wood,ox,0,oz);},
-  bed(x,z,ry){const g=grp(x,z,ry);lbx(g,1.7,0.3,2.2,DM.wood,0,0.1,0);lbx(g,1.6,0.22,2.05,DM.white,0,0.4,0);lbx(g,1.5,0.12,1.2,DM.fabric2,0,0.6,0.4);lbx(g,0.7,0.12,0.4,DM.paper,0,0.62,-0.75);lbx(g,1.7,0.9,0.08,DM.wood,0,0.1,-1.06);},
-  crib(x,z,ry){const g=grp(x,z,ry);lbx(g,0.9,0.5,1.3,DM.white,0,0.25,0);for(const o of [-0.55,-0.18,0.18,0.55])lbx(g,0.04,0.45,0.04,DM.white,o,0.75,0.6);for(const o of [-0.55,-0.18,0.18,0.55])lbx(g,0.04,0.45,0.04,DM.white,o,0.75,-0.6);lbx(g,0.98,0.05,0.06,DM.white,0,1.15,0.6);lbx(g,0.98,0.05,0.06,DM.white,0,1.15,-0.6);},
+  bed(x,z,ry){const g=grp(x,z,ry);lbx(g,1.7,0.38,2.2,DM.wood,0,0.02,0);lbx(g,1.6,0.22,2.05,DM.white,0,0.4,0);lbx(g,1.5,0.12,1.2,DM.fabric2,0,0.6,0.4);lbx(g,0.7,0.12,0.4,DM.paper,0,0.62,-0.75);lbx(g,1.7,1.06,0.08,DM.wood,0,0.02,-1.06);},
+  crib(x,z,ry){const g=grp(x,z,ry);lbx(g,0.9,0.7,1.3,DM.white,0,0.05,0);for(const o of [-0.55,-0.18,0.18,0.55])lbx(g,0.04,0.45,0.04,DM.white,o,0.75,0.6);for(const o of [-0.55,-0.18,0.18,0.55])lbx(g,0.04,0.45,0.04,DM.white,o,0.75,-0.6);lbx(g,0.98,0.05,0.06,DM.white,0,1.15,0.6);lbx(g,0.98,0.05,0.06,DM.white,0,1.15,-0.6);},
   nightstand(x,z,ry){const g=grp(x,z,ry);lbx(g,0.5,0.55,0.4,DM.wood,0,0,0);lbx(g,0.18,0.22,0.12,DM.dark,0,0.55,0);},
   wardrobe(x,z,ry){const g=grp(x,z,ry);lbx(g,1.4,2.1,0.6,DM.wood,0,0,0);lbx(g,0.04,0.3,0.05,DM.metal,-0.08,1.0,0.31);lbx(g,0.04,0.3,0.05,DM.metal,0.08,1.0,0.31);},
   dresser(x,z,ry){const g=grp(x,z,ry);lbx(g,1.2,0.9,0.5,DM.wood,0,0,0);for(const o of [0.15,0.45,0.72])lbx(g,1.05,0.03,0.03,DM.wood2,0,o,0.26);},
@@ -140,14 +141,14 @@ const FURN={
   toilet(x,z,ry){const g=grp(x,z,ry);lbx(g,0.45,0.4,0.6,DM.white,0,0,0);lbx(g,0.5,0.5,0.18,DM.white,0,0.4,-0.28);},
   crate(x,z,ry){const g=grp(x,z,ry);lbx(g,0.7,0.7,0.7,DM.wood2,0,0,0);lbx(g,0.74,0.08,0.74,DM.wood,0,0.31,0);},
   crateStack(x,z,ry){const g=grp(x,z,ry);lbx(g,0.7,0.7,0.7,DM.wood2,0,0,0);lbx(g,0.7,0.7,0.7,DM.wood2,0.75,0,0.15);lbx(g,0.6,0.6,0.6,DM.wood,0.3,0.7,0.05);},
-  plant(x,z){const g=grp(x,z,0);lcyl(g,0.16,0.35,DM.fabric3,0,0,0);const c=new THREE.Mesh(new THREE.ConeGeometry(0.32,0.8,8),DM.green);c.position.set(0,0.75,0);c.castShadow=true;g.add(c);},
+  plant(x,z){const g=grp(x,z,0);lcyl(g,0.15,0.4,DM.fabric3,0,0,0);lcyl(g,0.03,0.42,DM.wood,0,0.38,0);const f1=new THREE.Mesh(new THREE.IcosahedronGeometry(0.3,1),DM.green);f1.position.set(0,0.95,0);f1.castShadow=true;g.add(f1);const f2=new THREE.Mesh(new THREE.IcosahedronGeometry(0.19,1),DM.green);f2.position.set(0.14,1.18,0.04);f2.castShadow=true;g.add(f2);const f3=new THREE.Mesh(new THREE.IcosahedronGeometry(0.15,1),DM.green);f3.position.set(-0.14,1.12,-0.05);f3.castShadow=true;g.add(f3);},
   lamp(x,z){const g=grp(x,z,0);lcyl(g,0.14,0.04,DM.metal,0,0,0);lcyl(g,0.025,1.35,DM.metal,0,0.04,0);lbx(g,0.34,0.3,0.34,DM.paper,0,1.42,0);},
   rug(x,z,ry,w,d){bx(w||2.2,0.02,d||1.5,floorRng()>0.5?DM.rug:DM.rug2,x,0,z,ry);},
   tv(x,z,ry){const g=grp(x,z,ry);lbx(g,1.1,0.75,0.5,DM.wood,0,0,0);lbx(g,0.9,0.6,0.6,DM.dark,0,0.75,0);lbx(g,0.7,0.45,0.05,DM.screen,0,0.85,0.29);lcyl(g,0.015,0.5,DM.metal,-0.15,1.35,0);},
   telescope(x,z,ry){const g=grp(x,z,ry);lcyl(g,0.05,1.1,DM.metal,0,0,0);const t=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.12,1.3,10),DM.metal);t.position.set(0,1.45,0);t.rotation.x=0.7;t.castShadow=true;g.add(t);lcyl(g,0.02,0.9,DM.metal,0.25,0,0.2);lcyl(g,0.02,0.9,DM.metal,-0.25,0,0.2);},
   desk(x,z,ry){const g=grp(x,z,ry);lbx(g,1.5,0.06,0.9,DM.wood2,0,0.72,0);for(const [ox,oz] of [[-0.65,-0.35],[0.65,-0.35],[-0.65,0.35],[0.65,0.35]])lbx(g,0.07,0.72,0.07,DM.wood,ox,0,oz);lbx(g,0.4,0.02,0.3,DM.paper,0.25,0.78,0.1);lbx(g,0.45,0.3,0.03,DM.dark,-0.25,0.78,-0.25);lbx(g,0.3,0.02,0.12,DM.dark,-0.25,0.78,0.05);},
   mirror(x,z,ry){const g=grp(x,z,ry);lbx(g,1.2,0.9,0.5,DM.wood,0,0,0);lbx(g,0.9,1.1,0.06,DM.screen,0,0.9,-0.18);},
-  candle(x,z){const g=grp(x,z,0);lcyl(g,0.03,0.22,DM.white,0,0,0);},
+  candle(x,z,ry,y){const g=grp(x,z,0);g.position.y=y||0;lcyl(g,0.035,0.05,DM.metal,0,0,0);lcyl(g,0.03,0.22,DM.white,0,0.05,0);lbx(g,0.025,0.06,0.025,DM.flame,0,0.27,0);},
   sheetBox(x,z,ry){const g=grp(x,z,ry);lbx(g,1.4,1.1,1.0,DM.paper,0,0,0);lbx(g,1.5,0.08,1.1,DM.white,0,1.02,0);},
   toybox(x,z,ry){const g=grp(x,z,ry);lbx(g,0.7,0.45,0.45,DM.fabric3,0,0,0);lbx(g,0.2,0.2,0.2,DM.fabric2,0.5,0,0.3);lbx(g,0.15,0.15,0.15,bookMats[2],-0.5,0,0.25);},
   painting(x,y,z,ry,big){const w=big?1.3:0.8,h=big?0.9:0.6;const g=grp(x,z,ry);g.position.y=y;lbx(g,w,h,0.06,DM.wood2,0,-h/2,0);lbx(g,w-0.14,h-0.14,0.03,bookMats[(floorRng()*bookMats.length)|0],0,-h/2,0.035);},
@@ -180,31 +181,32 @@ function decorateFloor(plan,doorPts){
   decorStats.count=0;decorStats.perRoom={};
   const solids=[];
   const spawns=[0,1,2].map(sl=>spawnFor(curFloor,sl));
-  const clear=(ax0,az0,ax1,az1)=>{
+  const clear=(ax0,az0,ax1,az1,relax)=>{
     for(const w of walls)if(ax0<w.x1+0.05&&ax1>w.x0-0.05&&az0<w.z1+0.05&&az1>w.z0-0.05)return false;
     for(const b of solids)if(ax0<b.x1&&ax1>b.x0&&az0<b.z1&&az1>b.z0)return false;
     for(const dp of doorPts)if(ax0<dp[0]+0.75&&ax1>dp[0]-0.75&&az0<dp[1]+0.75&&az1>dp[1]-0.75)return false;
-    for(const sp of spawns){const cx=(ax0+ax1)/2,cz=(az0+az1)/2;if(Math.hypot(cx-sp[0],cz-sp[1])<1.4)return false;}
-    if(stairsZone){const cx=(ax0+ax1)/2,cz=(az0+az1)/2;if(Math.hypot(cx-stairsZone.x,cz-stairsZone.z)<2.2)return false;}
+    if(!relax)for(const sp of spawns){const cx=(ax0+ax1)/2,cz=(az0+az1)/2;if(Math.hypot(cx-sp[0],cz-sp[1])<1.4)return false;}
+    if(!relax&&stairsZone){const cx=(ax0+ax1)/2,cz=(az0+az1)/2;if(Math.hypot(cx-stairsZone.x,cz-stairsZone.z)<2.2)return false;}
     return true;
   };
   for(const r of plan.rooms){
     const [n,x0,z0,x1,z1]=r;
     const rec=RECIPES[ROOM_KIND[n]]||[];
-    let placed=0;
+    let placed=0;let tblPos=null;
     for(const pc of rec){
       const [fn,side,t,w,d,solidFlag]=pc;
       const solid=solidFlag===undefined?true:!!solidFlag;
       let done=false;
-      for(let att=0;att<14&&!done;att++){
-        const j=(att===0?0:(floorRng()-0.5)*0.5);
+      for(let att=0;att<22&&!done;att++){
+        const j=(att===0?0:(floorRng()-0.5)*Math.min(1.4,0.5+att*0.06));
         let cx,cz,ww,dd,ry;
         if(side==='c'){
           const cc=roomCenter(r);
-          cx=cc[0]+(fn==='chair'||fn==='candle'?(t||0)*0.9:0)+j;
-          cz=cc[1]+(fn==='chair'?(((t||0)>0)?-0.75:0.75):0)+j*0.5;
-          if(fn==='chair'&&Math.abs(t)>1){cx=cc[0]+(t>0?t-1.05:t+1.05);cz=cc[1]+(att%2?0.9:-0.9);}
-          ww=w;dd=d;ry=floorRng()*0.6-0.3;
+          ry=floorRng()*0.6-0.3;
+          if(fn==='chair'&&Math.abs(t)>1){cx=cc[0]+(Math.abs(t)<2?-0.6:0.6);cz=cc[1]+(t>0?0.95:-0.95);}
+          else{cx=cc[0]+(fn==='chair'||fn==='candle'?(t||0)*0.9:0)+j;cz=cc[1]+(fn==='chair'?(((t||0)>0)?-0.75:0.75):0)+j*0.5;}
+          ww=w;dd=d;
+          if(fn==='chair'&&tblPos)ry=Math.atan2(tblPos.x-cx,tblPos.z-cz);
         }else{
           const tt=Math.min(0.92,Math.max(0.08,t+j));
           if(side===0){cx=x0+0.3+tt*(x1-x0-0.6);cz=z0+WT/2+d/2+0.08;ww=w;dd=d;ry=0;}
@@ -212,6 +214,7 @@ function decorateFloor(plan,doorPts){
           else if(side===2){cx=x0+WT/2+d/2+0.08;cz=z0+0.3+tt*(z1-z0-0.6);ww=d;dd=w;ry=Math.PI/2;}
           else{cx=x1-WT/2-d/2-0.08;cz=z0+0.3+tt*(z1-z0-0.6);ww=d;dd=w;ry=-Math.PI/2;}
         }
+        if(fn==='candle'){FURN.candle(cx,cz,ry,0.78);placed++;done=true;continue;}
         if(fn==='painting'){ // wall-mounted, no collision, always fits
           const py=1.55;
           let pxx,pzz,pry;
@@ -219,14 +222,17 @@ function decorateFloor(plan,doorPts){
           else if(side===1){pxx=cx;pzz=z1-WT/2-0.05;pry=Math.PI;}
           else if(side===2){pxx=x0+WT/2+0.05;pzz=cz;pry=Math.PI/2;}
           else{pxx=x1-WT/2-0.05;pzz=cz;pry=-Math.PI/2;}
+          let onWin=false;for(const wp of winPts)if(Math.abs(pxx-wp[0])<1.05&&Math.abs(pzz-wp[1])<1.05)onWin=true;
+          if(onWin)continue;
           FURN.painting(pxx,py,pzz,pry,pc[3]>1);
           placed++;done=true;continue;
         }
-        if(fn==='rug'){FURN.rug(cx,cz,ry,ww,dd);placed++;done=true;continue;}
+        if(fn==='rug'){FURN.rug(cx,cz,0,ww,dd);placed++;done=true;continue;}
         const a0=cx-ww/2,a1=cx+ww/2,b0=cz-dd/2,b1=cz+dd/2;
-        if(clear(a0,b0,a1,b1)){
+        if(clear(a0,b0,a1,b1,att>=15)){
           if(fn==='counter')FURN.counter(cx,cz,ry,Math.min(ww,(side===0||side===1)?(x1-x0-1):(z1-z0-1)));
           else FURN[fn](cx,cz,ry);
+          if(fn==='table'||fn==='bigtable'||fn==='desk')tblPos={x:cx,z:cz};
           if(fn==='tv')floorTVs.push({x:cx,z:cz});
           if(fn==='wardrobe')floorWardrobes.push({x:cx,z:cz,ry});
           if(solid)solids.push({x0:a0,z0:b0,x1:a1,z1:b1});
@@ -242,17 +248,17 @@ function buildFloor(fi){
   curFloor=fi;
   if(floorGroup){scene.remove(floorGroup);floorGroup.traverse(o=>{if(o.geometry)o.geometry.dispose();});}
   floorGroup=new THREE.Group();scene.add(floorGroup);walls.length=0;
-  stairsZone=null;stairsDoor=null;
+  stairsZone=null;stairsDoor=null;winPts=[];
   const plan=PLANS[fi];
   const fl=new THREE.Mesh(new THREE.BoxGeometry(FW,0.2,FD),floorMat);fl.position.y=-0.1;fl.receiveShadow=true;floorGroup.add(fl);
   ceilMesh=new THREE.Mesh(new THREE.BoxGeometry(FW,0.2,FD),ceilMat);ceilMesh.position.y=WALL_H+0.1;floorGroup.add(ceilMesh);
   wall(-FW/2,-FD/2,FW/2,-FD/2);wall(-FW/2,FD/2,FW/2,FD/2);wall(-FW/2,-FD/2,-FW/2,FD/2);wall(FW/2,-FD/2,FW/2,FD/2);
   for(const r of plan.rooms){
     const[n,x0,z0,x1,z1]=r;
-    if(z0===-FD/2&&x1-x0>3)windowFrame((x0+x1)/2+(floorRng()-0.5)*(x1-x0-3),-FD/2+WT/2+0.03,false);
-    if(z1===FD/2&&x1-x0>3)windowFrame((x0+x1)/2+(floorRng()-0.5)*(x1-x0-3),FD/2-WT/2-0.03,false);
-    if(x0===-FW/2&&z1-z0>3)windowFrame(-FW/2+WT/2+0.03,(z0+z1)/2+(floorRng()-0.5)*(z1-z0-3),true);
-    if(x1===FW/2&&z1-z0>3)windowFrame(FW/2-WT/2-0.03,(z0+z1)/2+(floorRng()-0.5)*(z1-z0-3),true);
+    if(z0===-FD/2&&x1-x0>3){const wx=(x0+x1)/2+(floorRng()-0.5)*(x1-x0-3);windowFrame(wx,-FD/2+WT/2+0.03,false);winPts.push([wx,-FD/2]);}
+    if(z1===FD/2&&x1-x0>3){const wx=(x0+x1)/2+(floorRng()-0.5)*(x1-x0-3);windowFrame(wx,FD/2-WT/2-0.03,false);winPts.push([wx,FD/2]);}
+    if(x0===-FW/2&&z1-z0>3){const wz=(z0+z1)/2+(floorRng()-0.5)*(z1-z0-3);windowFrame(-FW/2+WT/2+0.03,wz,true);winPts.push([-FW/2,wz]);}
+    if(x1===FW/2&&z1-z0>3){const wz=(z0+z1)/2+(floorRng()-0.5)*(z1-z0-3);windowFrame(FW/2-WT/2-0.03,wz,true);winPts.push([FW/2,wz]);}
   }
   const vs={},hs={};
   for(const [n,x0,z0,x1,z1] of plan.rooms){
