@@ -908,7 +908,7 @@ html.bd-lt .bd-host:has(>.bd-wrap.bd-new[style*="display: flex"]){filter:invert(
 .bd-wrap.bd-new .bd-row .bd-btn{font-family:"DejaVu Sans Mono",Menlo,monospace;text-transform:uppercase}
 .bd-wrap.bd-new #bd-onlinebtn{grid-column:1;grid-row:3;justify-self:center;align-self:center;background:#ffd6e0;color:#7a1d3a;border:none;border-radius:24px;padding:14px 26px;font-family:inherit;text-transform:none;font-size:20px;font-weight:800;box-shadow:0 8px 0 rgba(0,0,0,.4);transform:rotate(-5deg);min-height:0}
 .bd-wrap.bd-new #bd-dailybtn,.bd-wrap.bd-new #bd-shopbtn,.bd-wrap.bd-new #bd-progbtn,.bd-wrap.bd-new #bd-lootbtn,.bd-wrap.bd-new #bd-settingsbtn{position:absolute;left:46px;background:none;box-shadow:none;border:none;border-left:6px solid #2f3f35;border-radius:0;min-height:0;padding:0 0 0 16px;font-size:clamp(16px,2.1vw,30px);font-weight:700;letter-spacing:2px;white-space:nowrap;color:#2f3f35;filter:blur(2.2px);text-shadow:0 0 14px rgba(120,255,170,.25);text-align:start;width:auto;direction:ltr;transition:color .2s,filter .2s,border-color .2s}
-.bd-wrap.bd-new #bd-settingsbtn{top:130px}.bd-wrap.bd-new #bd-dailybtn{top:222px}.bd-wrap.bd-new #bd-shopbtn{top:314px}.bd-wrap.bd-new #bd-lootbtn{top:406px}.bd-wrap.bd-new #bd-progbtn{top:498px}
+.bd-wrap.bd-new #bd-settingsbtn{top:222px}.bd-wrap.bd-new #bd-dailybtn{top:314px}.bd-wrap.bd-new #bd-shopbtn{top:406px}.bd-wrap.bd-new #bd-lootbtn{top:498px}.bd-wrap.bd-new #bd-progbtn{top:130px}
 .bd-wrap.bd-new #bd-settingsbtn{color:#7a9a84;border-left-color:#7a9a84;filter:blur(1.2px);text-shadow:0 0 22px rgba(120,255,170,.55)}
 .bd-wrap.bd-new #bd-dailybtn:hover,.bd-wrap.bd-new #bd-shopbtn:hover,.bd-wrap.bd-new #bd-progbtn:hover,.bd-wrap.bd-new #bd-lootbtn:hover,.bd-wrap.bd-new #bd-settingsbtn:hover{color:#9bffbf;border-left-color:#9bffbf;filter:blur(.8px)}
 .bd-wrap.bd-new #bd-dailybtn:active,.bd-wrap.bd-new #bd-shopbtn:active,.bd-wrap.bd-new #bd-progbtn:active,.bd-wrap.bd-new #bd-lootbtn:active,.bd-wrap.bd-new #bd-settingsbtn:active{border-left-color:#fff;transform:none}
@@ -1132,10 +1132,10 @@ function L(S){if(S=Ua(S,200),!(!S||!t.up)){if(f(t.me,S),t.host)p({t:"chat",from:
 <div class="bd-section"><div class="bd-label">مستوى الكمبيوتر</div><div class="bd-grid bd-g3" id="bd-diffs"></div></div>
 <button class="bd-start" id="bd-startbtn" type="button">ابدأ</button>
 <div class="bd-row" style="margin-top:10px">
+<button class="bd-btn" id="bd-progbtn" type="button">\u{1F3C6} التقدم</button>
 <button class="bd-btn" id="bd-dailybtn" type="button">\u{1F4C5} تحدي اليوم</button>
 <button class="bd-btn" id="bd-onlinebtn" type="button">\u{1F310} العب أونلاين مع صاحبك</button>
 <button class="bd-btn" id="bd-shopbtn" type="button">\u{1F6CD}\uFE0F المتجر</button>
-<button class="bd-btn" id="bd-progbtn" type="button">\u{1F3C6} التقدم</button>
 <button class="bd-btn" id="bd-lootbtn" type="button">\u{1F381} الصناديق</button>
 <button class="bd-btn" id="bd-settingsbtn" type="button">\u2699\uFE0F الإعدادات</button>
 </div>
@@ -1883,7 +1883,7 @@ function build(sp){
  function bkLabel(){var en=(document.querySelector('.bd-lang.bd-on')||{}).textContent==='English';bk.textContent=en?'Lobby':'\u0627\u0644\u0644\u0648\u0628\u064A';}
  bk.onclick=function(){var m=document.querySelector('.bd-wrap.bd-new');if(m&&m.offsetHeight>0)m.style.display='none';sp.style.display='';window.scrollTo(0,0)};
  setInterval(function(){var m=document.querySelector('.bd-wrap.bd-new'),show=sp.style.display==='none'&&m&&m.offsetHeight>0&&!document.querySelector('.bd-pick');if(show){bkLabel();if(bk.style.display==='none')bk.style.display='block'}else if(bk.style.display!=='none')bk.style.display='none'},500);
- var bl=document.createElement('div');bl.textContent='build 250';bl.style.cssText='position:fixed;right:10px;bottom:6px;font-size:10px;opacity:.28;color:#b8c4e0;z-index:1;pointer-events:none;background:none';document.body.appendChild(bl);bl.style.zIndex='2147483000';
+ var bl=document.createElement('div');bl.textContent='build 251';bl.style.cssText='position:fixed;right:10px;bottom:6px;font-size:10px;opacity:.28;color:#b8c4e0;z-index:1;pointer-events:none;background:none';document.body.appendChild(bl);bl.style.zIndex='2147483000';
  var st2=document.createElement('style');st2.textContent='.bd-splash.nl .bd-topbar{display:none!important}.bd-splash.nl .frp-bar{padding-top:10px!important}body.nl-lobby .bd-modal .bd-setrow:has(#bd-t-dark),body.nl-lobby .bd-modal .bd-setrow:has(.bd-langbar){display:none!important}';document.head.appendChild(st2);
  var inL=false,enterT=0;
  function enBtn(w){return [].slice.call(document.querySelectorAll('.bd-lang')).filter(function(x){return (w==='en')===/English/.test(x.textContent)})[0]}
