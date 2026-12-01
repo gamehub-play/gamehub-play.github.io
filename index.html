@@ -1883,7 +1883,7 @@ function build(sp){
  function bkLabel(){var en=(document.querySelector('.bd-lang.bd-on')||{}).textContent==='English';bk.textContent=en?'Lobby':'\u0627\u0644\u0644\u0648\u0628\u064A';}
  bk.onclick=function(){var m=document.querySelector('.bd-wrap.bd-new');if(m&&m.offsetHeight>0)m.style.display='none';sp.style.display='';window.scrollTo(0,0)};
  setInterval(function(){var m=document.querySelector('.bd-wrap.bd-new'),show=sp.style.display==='none'&&m&&m.offsetHeight>0&&!document.querySelector('.bd-pick');if(show){bkLabel();if(bk.style.display==='none')bk.style.display='block'}else if(bk.style.display!=='none')bk.style.display='none'},500);
- var bl=document.createElement('div');bl.textContent='build 254';bl.style.cssText='position:fixed;right:10px;bottom:6px;font-size:10px;opacity:.28;color:#b8c4e0;z-index:1;pointer-events:none;background:none';document.body.appendChild(bl);bl.style.zIndex='2147483000';
+ var bl=document.createElement('div');bl.textContent='build 255';bl.style.cssText='position:fixed;right:10px;bottom:6px;font-size:10px;opacity:.28;color:#b8c4e0;z-index:1;pointer-events:none;background:none';document.body.appendChild(bl);bl.style.zIndex='2147483000';
  var st2=document.createElement('style');st2.textContent='.bd-splash.nl .bd-topbar{display:none!important}.bd-splash.nl .frp-bar{padding-top:10px!important}body.nl-lobby .bd-modal .bd-setrow:has(#bd-t-dark),body.nl-lobby .bd-modal .bd-setrow:has(.bd-langbar){display:none!important}';document.head.appendChild(st2);
  var inL=false,enterT=0;
  function enBtn(w){return [].slice.call(document.querySelectorAll('.bd-lang')).filter(function(x){return (w==='en')===/English/.test(x.textContent)})[0]}
@@ -3927,6 +3927,14 @@ function netJoin(code){
 function netStart(){
  FRI=null;
  if(LB.ph==='wait'){lbResume('net');return}
+ if(NET&&!NET.host&&LB.on&&LB.ph==='menu'){
+  /* invited friend: walk the hallway in like the host did, instead of popping into the table */
+  var o0=sh.getElementById('ov');o0.className='';o0.style.background='';
+  if(LB.ui)LB.ui.style.display='none';if(LB.g)LB.g.style.display='none';
+  lbMoney(0);UI.mode='busy';LB.mode='net';LB.auto=1;LB.ph='intro';LB.yaw=0;LB.t0=performance.now();
+  try{ac()}catch(e){}
+  return;
+ }
  if(LB.on&&LB.ph==='menu')ghHideLobby();
  var o=sh.getElementById('ov');o.className='';UI.mode='busy';runGame();
 }
@@ -4367,7 +4375,7 @@ function lbLoop(){
   var phs=LB.camz/1.5,sc=Math.min(1,LB.spd/2.2);LB.camy=-Math.abs(Math.sin(phs*Math.PI))*.04*sc;LB.camx=Math.sin(phs*Math.PI)*.02*sc;
   var si=Math.floor(phs);if(si!==LB.steps){if(LB.steps>=0&&LB.spd>.4)lbStep();LB.steps=si}
   lbAmbSet(Math.min(1,LB.camz/ENDZ));
-  if(stop-LB.camz<.04){LB.camz=stop;LB.camy=0;LB.camx=0;LB.spd=0;if(ph==='walk1')LB.ph='mid';else{LB.ph='dooropen';LB.t1=now;LB.fired=0}}
+  if(stop-LB.camz<.04){LB.camz=stop;LB.camy=0;LB.camx=0;LB.spd=0;if(ph==='walk1'&&!LB.auto)LB.ph='mid';else{LB.ph='dooropen';LB.t1=now;LB.fired=0}}
  }
  else if(ph==='cine'){var C=LB.cine,ct=(now-C.t0)/1000;C.t=ct;LB.yaw=0;
   var RUN=5.2,cp=Math.min(1,ct/RUN);LB.camz=-1.3+23.8*(.12*lbEase(cp)+.88*cp);
@@ -4439,7 +4447,7 @@ function lbInit(){
 }
 function lbShow(){
  if(!LB.inited)lbInit();
- LB.on=1;LB.ph='menu';LB.fired=0;LB.sa=0;LB.steps=-1;LB.ao=0;LB.bo=0;LB.yaw=0;LB.spd=0;LB.hov=-1;sh.getElementById('ov').style.background='';lbResultHide();LB.c.style.display='block';LB.c.style.opacity=1;if(LB.cb)LB.cb.style.display='none';LB.ui.style.display='flex';LB.g.style.display='block';lbView('main');if(window.__ghJoin)setTimeout(ghAuto,500);
+ LB.on=1;LB.ph='menu';LB.fired=0;LB.sa=0;LB.steps=-1;LB.ao=0;LB.bo=0;LB.yaw=0;LB.spd=0;LB.hov=-1;LB.auto=0;sh.getElementById('ov').style.background='';lbResultHide();LB.c.style.display='block';LB.c.style.opacity=1;if(LB.cb)LB.cb.style.display='none';LB.ui.style.display='flex';LB.g.style.display='block';lbView('main');if(window.__ghJoin)setTimeout(ghAuto,500);
  if(!LB.raf)LB.raf=requestAnimationFrame(lbLoop);
 }
 function lbPlay(){if(LB.ph!=='menu')return;LB.ph='intro';LB.mode='ai';LB.yaw=0;LB.t0=performance.now();LB.ui.style.display='none';LB.g.style.display='none';lbMoney(0);UI.mode='busy';try{ac()}catch(e){}}
