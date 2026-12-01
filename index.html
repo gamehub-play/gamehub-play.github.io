@@ -1883,7 +1883,7 @@ function build(sp){
  function bkLabel(){var en=(document.querySelector('.bd-lang.bd-on')||{}).textContent==='English';bk.textContent=en?'Lobby':'\u0627\u0644\u0644\u0648\u0628\u064A';}
  bk.onclick=function(){var m=document.querySelector('.bd-wrap.bd-new');if(m&&m.offsetHeight>0)m.style.display='none';sp.style.display='';window.scrollTo(0,0)};
  setInterval(function(){var m=document.querySelector('.bd-wrap.bd-new'),show=sp.style.display==='none'&&m&&m.offsetHeight>0&&!document.querySelector('.bd-pick');if(show){bkLabel();if(bk.style.display==='none')bk.style.display='block'}else if(bk.style.display!=='none')bk.style.display='none'},500);
- var bl=document.createElement('div');bl.textContent='build 252';bl.style.cssText='position:fixed;right:10px;bottom:6px;font-size:10px;opacity:.28;color:#b8c4e0;z-index:1;pointer-events:none;background:none';document.body.appendChild(bl);bl.style.zIndex='2147483000';
+ var bl=document.createElement('div');bl.textContent='build 253';bl.style.cssText='position:fixed;right:10px;bottom:6px;font-size:10px;opacity:.28;color:#b8c4e0;z-index:1;pointer-events:none;background:none';document.body.appendChild(bl);bl.style.zIndex='2147483000';
  var st2=document.createElement('style');st2.textContent='.bd-splash.nl .bd-topbar{display:none!important}.bd-splash.nl .frp-bar{padding-top:10px!important}body.nl-lobby .bd-modal .bd-setrow:has(#bd-t-dark),body.nl-lobby .bd-modal .bd-setrow:has(.bd-langbar){display:none!important}';document.head.appendChild(st2);
  var inL=false,enterT=0;
  function enBtn(w){return [].slice.call(document.querySelectorAll('.bd-lang')).filter(function(x){return (w==='en')===/English/.test(x.textContent)})[0]}
@@ -3595,7 +3595,7 @@ async function loadShells(){
  var a=plan.a.slice(),l=0,b=0,per=plan.per,i;for(i=0;i<a.length;i++){if(a[i]==='L')l++;else b++}var n=a.length;
  G.shells=a;G.idx=0;G.know.p={};G.know.d={};G.ai.cl=l;G.ai.cb=b;G.ai.dirty=false;
  FX.hid={};
- for(var w=0;w<2;w++){var who=w?'d':'p';for(var sl=0;sl<8;sl++){var key=plan.items[who][sl];if(key){G.items[who][sl]=key;G.open[who][sl]=true;FX.hid[who+sl]=1}}}
+ for(var w=0;w<2;w++){var who=w?'d':'p';for(var sl=0;sl<8;sl++){var key=plan.items[who][sl];if(key){G.items[who][sl]=key;G.open[who][sl]=who==='p';FX.hid[who+sl]=1}}}
  if(per){snd('click');for(sl=0;sl<8;sl++)if(plan.items.d[sl]){await dealerDrop(plan.items.d[sl],sl);if(!alive||(NET&&NET.bye))return}
   var mine=[];for(sl=0;sl<8;sl++)if(plan.items.p[sl])mine.push(sl);for(var mi=0;mi<mine.length;mi++){await dropBox(G.items.p[mine[mi]],mine[mi]);if(!alive||(NET&&NET.bye))return}await sleep(300)}
  UI.cnt=T_('cnt',b,l);UI.cntT=performance.now();var ord=a.slice();FX.strip={b:b,l:l,n:n,ord:ord,t0:performance.now()};snd('hatch');sh.getElementById('cnt').setAttribute('data-t',UI.cnt);sh.getElementById('cnt').className='on';
@@ -3716,10 +3716,10 @@ async function useItem(who,slot){
  try{await useItem0(who,slot)}finally{RR=null}
 }
 async function useItem0(who,slot){
- var key=G.items[who][slot];if(!key)return;if(who==='p'&&G.st)G.st.items++;
+ var key=G.items[who][slot];if(!key)return;if(who==='d'&&!G.open.d[slot]){G.open.d[slot]=true;delete FX.hid['d'+slot];FX.born2['d'+slot]=performance.now()-1000;FX.born['d'+slot]=performance.now();snd('click');await sleep(650);if(!alive)return}if(who==='p'&&G.st)G.st.items++;
  if(key==='adr'){
   G.items[who][slot]=null;
-  var pool=[];for(var i=0;i<8;i++){var k=G.items[other(who)][i];if(k&&k!=='adr'&&(who==='d'||G.open.d[i]))pool.push(i)}
+  var pool=[];for(var i=0;i<8;i++){var k=G.items[other(who)][i];if(k&&k!=='adr')pool.push(i)}
   if(!pool.length){setMsg(TX[LANG].adr[0]);await sleep(900);return}
   FX.react={key:'adr',who:who,t0:performance.now(),dur:1.6};snd('stab');await sleep(1650);FX.react=null;if(!alive)return;
   if(who==='p'){
@@ -4680,7 +4680,7 @@ function drawCrate(X,S,lid){
 function drawDrop(now){
  var d=FX.drop;if(!d||!cx)return;var X=cx,f=Math.min(1,(now-d.t0)/600),e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2,sp=slotPos('d',d.sl),sx=W/2,sy=-30;
  var ix=sx+(sp.x-sx)*e,iy=sy+(sp.y-sy)*e-Math.sin(e*Math.PI)*40,isc=(SW/104)*(.5+.45*e);
- if(!d.land){X.save();X.globalAlpha=.9;item(DRAW[d.key],ix,iy,(1-e)*1.6,isc);X.restore()}
+ if(!d.land){X.save();X.globalAlpha=.9;X.translate(ix,iy);X.rotate((1-e)*1.6);X.shadowColor='rgba(0,0,0,.8)';X.shadowBlur=14;var q=34*isc;X.fillStyle='#2a1a0c';X.fillRect(-q/2,-q/2,q,q);X.strokeStyle='#7a5a33';X.lineWidth=2.5;X.strokeRect(-q/2,-q/2,q,q);X.restore()}
  else{var k=Math.min(1,(now-d.t0-600)/260);X.save();X.globalAlpha=.3*(1-k);X.fillStyle='#9a9e96';X.beginPath();X.arc(sp.x,sp.y+8,SW*(.3+.5*k),0,7);X.fill();X.restore()}
 }
 function drawBox(now){
