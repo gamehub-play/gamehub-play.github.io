@@ -1,0 +1,179 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>The Cellar | القبو</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:#050403;color:#d9cdb4;font-family:Georgia,"Times New Roman","Geeza Pro","Noto Naskh Arabic",serif;overflow:hidden;touch-action:manipulation}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+#ui{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#ui>*{pointer-events:auto}
+#top{display:flex;justify-content:space-between;align-items:flex-start;padding:8px 10px;gap:8px}
+.btn{background:rgba(20,14,8,.85);color:#e6d7b2;border:1px solid #6b4f2a;border-radius:6px;padding:9px 14px;font:inherit;font-size:15px;cursor:pointer;letter-spacing:.5px}
+.btn:active{transform:translateY(1px);background:#2a1d0e}
+.btn[disabled]{opacity:.35}
+#mem{display:flex;flex-wrap:wrap;gap:5px;max-width:70vw}
+.m{font-size:12px;padding:4px 8px;border:1px solid #6b4f2a;border-radius:3px;background:rgba(15,10,6,.8);transition:all 1.2s}
+.m.lost{color:#5a2a22;border-color:#3a1a14;text-decoration:line-through;filter:blur(1.4px);opacity:.7}
+#mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:1vh}
+#say{min-height:46px;max-width:90vw;text-align:center;font-size:clamp(15px,2.3vh,20px);font-style:italic;color:#ecdcb0;text-shadow:0 2px 6px #000;padding:6px 14px;background:rgba(0,0,0,.45);border-radius:6px}
+#slots{display:flex;gap:6vw;margin:1.4vh 0;direction:ltr;height:clamp(96px,20vh,170px);align-items:center}
+.slot{width:clamp(70px,13.5vh,120px);aspect-ratio:5/7;border:1px dashed rgba(200,170,110,.25);border-radius:7px;position:relative;perspective:600px}
+.slab{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:11px;opacity:.6;letter-spacing:1px}
+.card{width:100%;aspect-ratio:5/7;border-radius:7px;position:relative;transform-style:preserve-3d;transition:transform .7s}
+.card .f,.card .b{position:absolute;inset:0;border-radius:7px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.card .f{background:linear-gradient(160deg,#e8dcc0,#c9b78d);color:#2a1a0e;display:flex;align-items:center;justify-content:center;font-size:clamp(26px,5.5vh,48px);font-weight:bold;border:2px solid #3b2a14;box-shadow:inset 0 0 14px rgba(90,60,20,.45)}
+.card .f i{position:absolute;top:3px;left:5px;font-size:.3em;font-style:normal}
+.card .b{background:repeating-linear-gradient(45deg,#3a0f0c 0 6px,#2a0a08 6px 12px);border:2px solid #7a5a30;transform:rotateY(180deg);box-shadow:inset 0 0 16px #000}
+.card .b:after{content:"";position:absolute;inset:22%;border:1px solid #9a7a40;border-radius:50%}
+.card.down{transform:rotateY(180deg)}
+#hand{display:flex;justify-content:center;gap:4px;padding:0 2vw 10px;direction:ltr;min-height:clamp(92px,17vh,150px);align-items:flex-end}
+#hand .hc{width:calc((96vw - 32px)/9);max-width:78px;cursor:pointer;transition:transform .2s,filter .2s;filter:brightness(.85)}
+#hand .hc.sel{transform:translateY(-16px);filter:brightness(1.15) drop-shadow(0 0 8px rgba(255,200,110,.6))}
+#hand .hc.used{visibility:hidden}
+#acts{display:flex;gap:10px;justify-content:center;padding-bottom:8px}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:6vw;z-index:5;pointer-events:auto}
+#ov.on{display:flex}
+#box{max-width:560px;text-align:center;line-height:1.7;font-size:clamp(16px,2.6vh,22px)}
+#box h1{font-size:clamp(30px,6vh,54px);margin:0 0 6px;letter-spacing:4px;color:#e9d7a6;text-shadow:0 0 18px rgba(255,170,60,.35);font-weight:normal}
+#box h2{font-size:clamp(18px,3vh,26px);color:#c9a35a;font-weight:normal;margin:0 0 14px}
+#box p{margin:8px 0}
+#box .btn{margin:12px 6px 0;font-size:17px}
+.lose{color:#c4574a}.win{color:#d8c070}
+#flash{position:fixed;inset:0;pointer-events:none;opacity:0;background:#7a0f0a;transition:opacity .9s;z-index:3}
+</style></head><body>
+<canvas id="cv"></canvas><div id="flash"></div>
+<div id="ui">
+ <div id="top"><div id="mem"></div><div style="display:flex;gap:6px"><button class="btn" id="lang">EN</button><a class="btn" id="home" href="./" style="text-decoration:none"></a></div></div>
+ <div id="mid">
+  <div id="say"></div>
+  <div id="slots"><div class="slot" id="sj"><span class="slab" id="lj"></span></div><div class="slot" id="sp"><span class="slab" id="lp"></span></div></div>
+  <div id="acts"><button class="btn" id="play" disabled></button><button class="btn" id="candle"></button></div>
+  <div id="hand"></div>
+ </div>
+</div>
+<div id="ov"><div id="box"></div></div>
+<script>
+(function(){
+var LS='cellar.v1',lang=(localStorage.getItem(LS+'.lang'))||((navigator.language||'ar').slice(0,2)==='en'?'en':'ar');
+var T={
+ar:{title:'القبو',sub:'ورقة واحدة في كل جولة. الحاكم يكذب أحياناً.',enter:'ادخل',home:'الرئيسية',play:'العب الورقة',candle:'الشمعة',round:'الجولة',you:'أنت',judge:'الحاكم',
+ intro:['استيقظت على كرسي خشبي، في قبو رطب، تحت لمبة واحدة.','أمامك رجل بقناع من الصيني الأبيض. صوته هادئ جداً.','"عندك تسع ورقات من واحد لتسعة. أنا عندي مثلها. كل جولة نلعب ورقة، والأعلى يكسب."','"لو كسبت، تعرف لماذا أنت هنا. لو خسرت، تنسى شيئاً منك. سبع جولات."','"لو تعادلنا، فالتعادل ملك البيت."'],
+ mems:['اسمك','وجهك','شارعك','اسم أختك','صوتك','تلك الليلة','المفتاح'],
+ hintHi:['ورقتي كبيرة. ست أو أكثر.','سأضرب بقوة هذه المرة.','ورقتي فوق الخمسة.'],hintLo:['ورقتي صغيرة. أربعة أو أقل.','سأتركها لك هذه الجولة.','ورقتي تحت الخمسة.'],hintMid:['ورقتي في المنتصف بالضبط.','الخمسة. لا أكثر ولا أقل.'],
+ pick:'اختر ورقة.',tie:'تعادل. التعادل ملك البيت.',won:'كسبت الجولة.',lost:'خسرت الجولة.',
+ forgot:'نسيت: ',truth:'تذكرت:',cont:'كمّل',
+ cTrue:'الشمعة ثابتة. الحاكم صادق.',cFalse:'الشمعة ترتعش. الحاكم يكذب.',cUsed:'الشمعة انطفأت.',
+ frag:['جيت هنا عند الغروب. القبو تحت المدرسة القديمة.','الحاكم لا يكذب في القواعد. يكذب فقط في كلامه عن نفسه.','سبعة جلسوا على كرسيك قبلك. أسماؤهم محفورة تحت الطاولة.','اختفت أختك في الشتاء اللي كان عندك فيه تسع سنين. قالوا إنك آخر من رآها.','أنت فعلاً رأيتها. نزلت السلم لوحدها، ولم تنادِ عليك.','القناع فيه شرخ. أحدهم ضربه بزجاجة مرة. كان أنت.','الحاكم هو من أخذها. والقناع الأبيض مصنوع على مقاسك.'],
+ endName:['الباب','الحكم','المقعد','القناع'],
+ endText:['ترفع رأسك. الحاكم لا يتحرك. الباب خلفه مفتوح من الأول، وكان المفتاح في جيبك. تتذكر كل شيء، وتعرف إلى أين تمشي. تطلع السلم وأنت تحمل اسمها.','تطلع القبو بالحقيقة كاملة، لكن بدون ما يخصك. اسم، وجه، شارع. تقف في الشارع وتعرف كل شيء عن الليلة، ولا تعرف من أنت. بس تعرف أين تبحث.','تفقد معظم نفسك. الحاكم يقف ويخلع القناع ببطء ويتركه على الطاولة. يشير إلى كرسيه. "دورك". تجلس. اللمبة تتأرجح.','لا شيء فيك يرد عندما تناديك. يضع الحاكم القناع على وجهك بيده الباردة. "سبعة. وأنت الثامن." تسمع خطواتاً جديدة تنزل السلم.'],
+ again:'العب من جديد',seen:'النهايات التي رأيتها: ',of:' من ',youHave:'ما تبقى لك: ',left:'ما بقي: '},
+en:{title:'THE CELLAR',sub:'One card a round. The judge lies sometimes.',enter:'Enter',home:'Hub',play:'Play card',candle:'Candle',round:'Round',you:'You',judge:'Judge',
+ intro:['You wake on a wooden chair in a damp cellar, under one bulb.','Across from you sits a man in a white porcelain mask. His voice is very calm.','"You hold nine cards, one to nine. So do I. Each round we play one, and the higher wins."','"Win, and you learn why you are here. Lose, and you forget something of yourself. Seven rounds."','"If we tie, the tie belongs to the house."'],
+ mems:['your name','your face','your street',"your sister's name",'your voice','that night','the key'],
+ hintHi:['My card is high. Six or more.','I will strike hard this time.','My card is above five.'],hintLo:['My card is low. Four or less.','I will let you have this one.','My card is under five.'],hintMid:['My card is exactly in the middle.','Five. No more, no less.'],
+ pick:'Choose a card.',tie:'A tie. The house wins ties.',won:'You won the round.',lost:'You lost the round.',
+ forgot:'You forgot: ',truth:'You remember:',cont:'Continue',
+ cTrue:'The flame holds still. The judge is honest.',cFalse:'The flame trembles. The judge is lying.',cUsed:'The candle is out.',
+ frag:['You were brought here at dusk. The cellar is under the old school.','The judge never lies about the rules. Only about himself.','Seven people sat in your chair before you. Their names are scratched under the table.','Your sister vanished the winter you were nine. They said you were the last to see her.','You did see her. She went down these stairs by herself, and did not call for you.','The mask has a crack. Someone once hit it with a bottle. It was you.','The judge is the one who took her. And the white mask is made to fit you.'],
+ endName:['The Door','The Verdict','The Seat','The Mask'],
+ endText:['You lift your head. The judge does not move. The door behind him was never locked, and the key was in your pocket. You remember everything and you know where to walk. You climb the stairs carrying her name.','You leave with the whole truth, and nothing of your own. No name, no face, no street. You stand outside knowing everything about that night, and nothing about who you are. But you know where to look.','You lose most of yourself. The judge stands, slowly removes the mask and sets it on the table. He points at his chair. "Your turn." You sit. The bulb swings.','Nothing in you answers when you call. The judge sets the mask on your face with a cold hand. "Seven. And you are the eighth." You hear new footsteps coming down the stairs.'],
+ again:'Play again',seen:'Endings seen: ',of:' of ',youHave:'Left of you: ',left:'Left: '}
+};
+var $=function(i){return document.getElementById(i)};
+function t(){return T[lang]}
+/* ---------- audio (SFX only) ---------- */
+var AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function noise(d,f,g,type){var a=ac();if(!a)return;var n=a.createBuffer(1,a.sampleRate*d,a.sampleRate),b=n.getChannelData(0);for(var i=0;i<b.length;i++)b[i]=(Math.random()*2-1)*(1-i/b.length);var s=a.createBufferSource();s.buffer=n;var fl=a.createBiquadFilter();fl.type=type||'lowpass';fl.frequency.value=f;var gn=a.createGain();gn.gain.value=g;s.connect(fl);fl.connect(gn);gn.connect(a.destination);s.start()}
+function tone(f,d,g,tp,f2){var a=ac();if(!a)return;var o=a.createOscillator(),gn=a.createGain();o.type=tp||'sine';o.frequency.setValueAtTime(f,a.currentTime);if(f2)o.frequency.exponentialRampToValueAtTime(f2,a.currentTime+d);gn.gain.setValueAtTime(g,a.currentTime);gn.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.connect(gn);gn.connect(a.destination);o.start();o.stop(a.currentTime+d)}
+var S={slide:function(){noise(.18,2500,.25,'bandpass')},thud:function(){tone(90,.25,.6,'sine',40);noise(.1,400,.3)},flip:function(){noise(.08,5000,.18,'highpass')},sel:function(){tone(520,.06,.08,'square')},
+ win:function(){tone(300,.5,.2,'triangle',380)},lose:function(){tone(110,.9,.45,'sawtooth',55);noise(.4,300,.3)},beat:function(){tone(60,.15,.5,'sine',40);setTimeout(function(){tone(55,.15,.4,'sine',38)},180)},
+ flick:function(){noise(.05,3000,.12,'highpass')},tick:function(){tone(1200,.02,.05,'square')},cand:function(){noise(.5,1800,.08,'bandpass')}};
+/* ---------- scene ---------- */
+var cv=$('cv'),cx=cv.getContext('2d'),W=0,H=0,DPR=1,bricks=null,wood=null,dust=[],flickT=0,judgeLean=0,mood=0,breath=0;
+function rs(){DPR=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);bricks=wood=null}
+addEventListener('resize',rs);rs();
+for(var i=0;i<50;i++)dust.push({x:Math.random(),y:Math.random(),v:.02+Math.random()*.04,s:.6+Math.random()*1.4,p:Math.random()*6});
+function rnd(s){var x=Math.sin(s*127.1)*43758.5453;return x-Math.floor(x)}
+function mkBricks(){var c=document.createElement('canvas');c.width=W;c.height=H*.62;var g=c.getContext('2d');g.fillStyle='#17110c';g.fillRect(0,0,c.width,c.height);var bh=Math.max(22,H*.045),bw=bh*2.6;for(var y=0,r=0;y<c.height;y+=bh,r++){for(var x=-(r%2)*bw/2;x<c.width;x+=bw){var k=rnd(x*.13+y*.71);var l=16+k*14;g.fillStyle='rgb('+(l+10)+','+(l-2)+','+(l-6)+')';g.fillRect(x+2,y+2,bw-4,bh-4);g.fillStyle='rgba(0,0,0,'+(.15+rnd(x+y)*.3)+')';g.fillRect(x+2,y+bh*.6,bw-4,bh*.35)}}
+ for(var i=0;i<14;i++){var sx=rnd(i*3.3)*c.width;var gr=g.createLinearGradient(0,0,0,c.height);g.fillStyle='rgba(10,8,5,.35)';g.fillRect(sx,0,6+rnd(i)*18,c.height*(.3+rnd(i+9)*.7))}bricks=c}
+function mkWood(){var c=document.createElement('canvas');c.width=W;c.height=H*.5;var g=c.getContext('2d');g.fillStyle='#2a1a0d';g.fillRect(0,0,c.width,c.height);for(var i=0;i<c.height;i+=3){var k=rnd(i*.37);g.fillStyle='rgba('+(60+k*40)+','+(36+k*22)+','+(16+k*10)+',.35)';g.fillRect(0,i,c.width,2)}for(var j=0;j<60;j++){g.strokeStyle='rgba(10,5,2,.25)';g.beginPath();var yy=rnd(j*2.1)*c.height;g.moveTo(0,yy);g.bezierCurveTo(c.width*.3,yy+8,c.width*.6,yy-8,c.width,yy+4);g.stroke()}wood=c}
+function judge(t0){var cxm=W/2,top=H*.06,s=Math.min(H*.0017,W*.0028);var sway=Math.sin(t0*.0007)*3*s+judgeLean*14*s,br=Math.sin(t0*.0014)*2*s;cx.save();cx.translate(cxm+sway,top+br);cx.scale(s,s);
+ // shoulders
+ cx.fillStyle='#0b0908';cx.beginPath();cx.moveTo(-210,330);cx.bezierCurveTo(-190,200,-120,170,0,168);cx.bezierCurveTo(120,170,190,200,210,330);cx.closePath();cx.fill();
+ var rim=cx.createLinearGradient(-200,0,200,0);rim.addColorStop(0,'rgba(120,90,50,.0)');rim.addColorStop(.5,'rgba(190,150,90,.28)');rim.addColorStop(1,'rgba(120,90,50,0)');cx.strokeStyle=rim;cx.lineWidth=3;cx.beginPath();cx.moveTo(-210,330);cx.bezierCurveTo(-190,200,-120,170,0,168);cx.bezierCurveTo(120,170,190,200,210,330);cx.stroke();
+ // hood
+ cx.fillStyle='#070605';cx.beginPath();cx.ellipse(0,84,96,118,0,0,7);cx.fill();
+ // mask
+ var mg=cx.createRadialGradient(-20,60,10,0,90,100);mg.addColorStop(0,'#d9d1bd');mg.addColorStop(.6,'#8f8672');mg.addColorStop(1,'#40382c');cx.fillStyle=mg;cx.beginPath();cx.ellipse(0,92,62,86,0,0,7);cx.fill();
+ cx.fillStyle='#050403';cx.beginPath();cx.ellipse(-24,78,10,6+mood*3,.2,0,7);cx.fill();cx.beginPath();cx.ellipse(24,78,10,6+mood*3,-.2,0,7);cx.fill();
+ cx.strokeStyle='#1a1410';cx.lineWidth=3;cx.beginPath();cx.moveTo(0,98);cx.lineTo(-3,116);cx.stroke();
+ cx.beginPath();cx.moveTo(-16,142);cx.lineTo(16,142);cx.stroke();
+ cx.strokeStyle='rgba(30,20,12,.8)';cx.lineWidth=1.6;cx.beginPath();cx.moveTo(20,36);cx.lineTo(14,60);cx.lineTo(26,82);cx.lineTo(18,104);cx.stroke();
+ cx.restore()}
+var last=0;function frame(now){requestAnimationFrame(frame);var dt=Math.min(now-last,60);last=now;
+ if(!bricks)mkBricks();if(!wood)mkWood();
+ cx.fillStyle='#050403';cx.fillRect(0,0,W,H);
+ cx.drawImage(bricks,0,0);
+ var tY=H*.42;cx.drawImage(wood,0,tY,W,H-tY);
+ // table edge
+ cx.fillStyle='#0b0704';cx.fillRect(0,tY-3,W,5);
+ judge(now);
+ // light
+ var fl=1;flickT-=dt;if(flickT<=0){flickT=60+Math.random()*(mood>.5?200:900);fl=.55+Math.random()*.5;if(Math.random()<.3)S.flick()}
+ var f=flicker=(window.__fl=(window.__fl||1)+((fl>0&&flickT>0?1:1)-(window.__fl||1))*.18);
+ var base=.78+Math.sin(now*.012)*.04+Math.sin(now*.031)*.03;if(Math.random()<.015)base*=.55;
+ var lx=W/2,ly=H*.04,rad=Math.max(W,H)*.75;var lg=cx.createRadialGradient(lx,ly+10,4,lx,ly+H*.3,rad);lg.addColorStop(0,'rgba(255,196,110,'+(.55*base)+')');lg.addColorStop(.25,'rgba(255,170,80,'+(.22*base)+')');lg.addColorStop(1,'rgba(0,0,0,0)');
+ cx.globalCompositeOperation='lighter';cx.fillStyle=lg;cx.fillRect(0,0,W,H);cx.globalCompositeOperation='source-over';
+ // darkness
+ var dk=cx.createRadialGradient(lx,H*.38,H*.12,lx,H*.45,Math.max(W,H)*.85);dk.addColorStop(0,'rgba(0,0,0,0)');dk.addColorStop(1,'rgba(0,0,0,'+(.88+mood*.06)+')');cx.fillStyle=dk;cx.fillRect(0,0,W,H);
+ // cord and bulb
+ cx.strokeStyle='#1a120a';cx.lineWidth=2;cx.beginPath();cx.moveTo(lx,0);cx.lineTo(lx,ly+6);cx.stroke();cx.fillStyle='rgba(255,226,150,'+(.6+.4*base)+')';cx.beginPath();cx.arc(lx,ly+12,9,0,7);cx.fill();
+ // dust
+ cx.fillStyle='rgba(255,220,160,.5)';dust.forEach(function(d){d.y+=d.v*dt/1000;d.x+=Math.sin(now*.0004+d.p)*.00008*dt;if(d.y>1)d.y=0;var dx=Math.abs(d.x-.5);cx.globalAlpha=Math.max(0,.55-dx*1.1)*.7;cx.fillRect(d.x*W,d.y*H*.9,d.s,d.s)});cx.globalAlpha=1;
+ judgeLean+=(0-judgeLean)*.02}
+var flicker=1;requestAnimationFrame(frame);
+/* ---------- game ---------- */
+var G=null,busy=false,sel=-1,seenEnds=[];try{seenEnds=JSON.parse(localStorage.getItem(LS+'.ends')||'[]')}catch(e){}
+function say(s){var el=$('say');el.textContent=s}
+function ov(html){$('box').innerHTML=html;$('ov').className='on'}
+function ovOff(){$('ov').className=''}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function typeSay(s){return new Promise(function(r){var el=$('say'),i=0;el.textContent='';var iv=setInterval(function(){i+=lang==='ar'?3:2;el.textContent=s.slice(0,i);if(i%6===0)S.tick();if(i>=s.length){clearInterval(iv);r()}},35)})}
+function card(n,down){var c=document.createElement('div');c.className='card'+(down?' down':'');c.innerHTML='<div class="f"><i>'+n+'</i>'+n+'</div><div class="b"></div>';return c}
+function layoutText(){$('lang').textContent=lang==='ar'?'EN':'AR';$('home').textContent=t().home;$('play').textContent=t().play;$('candle').textContent=t().candle;$('lj').textContent=t().judge;$('lp').textContent=t().you;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=lang==='ar'?'القبو | The Cellar':'The Cellar'}
+function memUI(){var el=$('mem');el.innerHTML='';t().mems.forEach(function(m,i){var d=document.createElement('div');d.className='m'+(G&&G.lost.indexOf(i)>=0?' lost':'');d.textContent=m;el.appendChild(d)})}
+function handUI(){var h=$('hand');h.innerHTML='';for(var n=1;n<=9;n++){(function(n){var c=card(n,false);c.className+=' hc'+(G.mine.indexOf(n)<0?' used':'')+(sel===n?' sel':'');c.onclick=function(){if(busy||G.mine.indexOf(n)<0)return;sel=sel===n?-1:n;S.sel();handUI();$('play').disabled=sel<0};h.appendChild(c)})(n)}}
+function title(){layoutText();G=null;memUI();say('');$('hand').innerHTML='';$('play').disabled=true;$('candle').disabled=true;$('sj').querySelectorAll('.card').forEach(function(x){x.remove()});$('sp').querySelectorAll('.card').forEach(function(x){x.remove()});
+ ov('<h1>'+t().title+'</h1><h2>'+t().sub+'</h2><p style="font-size:14px;opacity:.7">'+(seenEnds.length?t().seen+seenEnds.length+t().of+'4':'')+'</p><button class="btn" id="go">'+t().enter+'</button>');
+ $('go').onclick=function(){ac();S.thud();start()}}
+async function start(){ovOff();G={r:0,mine:[1,2,3,4,5,6,7,8,9],his:[1,2,3,4,5,6,7,8,9],wins:0,lost:[],candle:1,jcard:0,jtruth:true};sel=-1;memUI();handUI();busy=true;mood=0;
+ for(var i=0;i<t().intro.length;i++){await typeSay(t().intro[i]);await sleep(1500)}
+ nextRound()}
+async function nextRound(){G.r++;sel=-1;busy=true;$('play').disabled=true;$('candle').disabled=!G.candle;
+ ['sj','sp'].forEach(function(id){$(id).querySelectorAll('.card').forEach(function(x){x.remove()})});
+ // judge picks
+ var j=G.his[Math.floor(Math.random()*G.his.length)];G.jcard=j;var truth=Math.random()<.72;G.jtruth=truth;
+ var cls=j>5?'hi':j<5?'lo':'mid',say_;if(!truth){cls=cls==='hi'?'lo':cls==='lo'?'hi':(Math.random()<.5?'hi':'lo')}
+ var arr=cls==='hi'?t().hintHi:cls==='lo'?t().hintLo:t().hintMid;say_=arr[Math.floor(Math.random()*arr.length)];
+ var jc=card(j,true);$('sj').appendChild(jc);S.slide();
+ await typeSay(t().round+' '+G.r+'/7. '+say_);
+ busy=false;handUI();await sleep(100)}
+$('play').onclick=async function(){if(busy||sel<0)return;busy=true;$('play').disabled=true;$('candle').disabled=true;var n=sel,j=G.jcard;sel=-1;G.mine.splice(G.mine.indexOf(n),1);G.his.splice(G.his.indexOf(j),1);handUI();
+ var pc=card(n,true);$('sp').appendChild(pc);S.slide();await sleep(700);
+ var jc=$('sj').querySelector('.card');jc.classList.remove('down');pc.classList.remove('down');S.flip();await sleep(900);
+ var res=n>j?1:0;if(n>j){S.win();G.wins++;await typeSay(t().won)}else if(n===j){S.thud();await typeSay(t().tie)}else{await typeSay(t().lost)}
+ await sleep(500);var i=G.r-1;
+ if(res){mood=0;judgeLean=-.4;ov('<h2 class="win">'+t().truth+'</h2><p>'+t().frag[i]+'</p><button class="btn" id="c">'+t().cont+'</button>')}
+ else{var k=G.lost.length;G.lost.push(k);mood=Math.min(1,.2+G.lost.length*.12);judgeLean=.5;S.lose();$('flash').style.opacity=.55;setTimeout(function(){$('flash').style.opacity=0},500);var b=0;var hb=setInterval(function(){S.beat();if(++b>=3)clearInterval(hb)},600);memUI();ov('<h2 class="lose">'+t().forgot+t().mems[k]+'</h2><p style="opacity:.75">'+t().left+(7-G.lost.length)+t().of+'7</p><button class="btn" id="c">'+t().cont+'</button>')}
+ memUI();
+ $('c').onclick=function(){ovOff();if(G.r>=7)ending();else nextRound()}};
+$('candle').onclick=function(){if(busy||!G||!G.candle)return;G.candle=0;$('candle').disabled=true;S.cand();say(G.jtruth?t().cTrue:t().cFalse);if(!G.jtruth)flickT=0};
+function ending(){var w=G.wins,e=w>=6?0:w>=4?1:w>=2?2:3;if(seenEnds.indexOf(e)<0){seenEnds.push(e);try{localStorage.setItem(LS+'.ends',JSON.stringify(seenEnds))}catch(x){}}
+ mood=e===0?0:e/3;if(e===0)S.win();else S.lose();
+ ov('<h1 style="font-size:clamp(26px,5vh,44px)">'+t().endName[e]+'</h1><h2>'+t().round+' 7/7 · '+w+' / 7</h2><p>'+t().endText[e]+'</p><p style="opacity:.6;font-size:14px">'+t().youHave+(7-G.lost.length)+t().of+'7 · '+t().seen+seenEnds.length+t().of+'4</p><button class="btn" id="a">'+t().again+'</button>');$('a').onclick=function(){start()}}
+$('lang').onclick=function(){lang=lang==='ar'?'en':'ar';try{localStorage.setItem(LS+'.lang',lang)}catch(e){}layoutText();memUI();if(!G)title()};
+window.__cellar={get G(){return G},T:T,ov:ov,nextRound:nextRound,sleep:sleep};
+title();
+})();
+</script></body></html>
