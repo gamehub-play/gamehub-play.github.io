@@ -1883,7 +1883,7 @@ function build(sp){
  function bkLabel(){var en=(document.querySelector('.bd-lang.bd-on')||{}).textContent==='English';bk.textContent=en?'Lobby':'\u0627\u0644\u0644\u0648\u0628\u064A';}
  bk.onclick=function(){var m=document.querySelector('.bd-wrap.bd-new');if(m&&m.offsetHeight>0)m.style.display='none';sp.style.display='';window.scrollTo(0,0)};
  setInterval(function(){var m=document.querySelector('.bd-wrap.bd-new'),show=sp.style.display==='none'&&m&&m.offsetHeight>0&&!document.querySelector('.bd-pick');if(show){bkLabel();if(bk.style.display==='none')bk.style.display='block'}else if(bk.style.display!=='none')bk.style.display='none'},500);
- var bl=document.createElement('div');bl.textContent='build 268';bl.style.cssText='position:fixed;right:10px;bottom:6px;font-size:10px;opacity:.28;color:#b8c4e0;z-index:1;pointer-events:none;background:none';document.body.appendChild(bl);bl.style.zIndex='2147483000';
+ var bl=document.createElement('div');bl.textContent='build 269';bl.style.cssText='position:fixed;right:10px;bottom:6px;font-size:10px;opacity:.28;color:#b8c4e0;z-index:1;pointer-events:none;background:none';document.body.appendChild(bl);bl.style.zIndex='2147483000';
  var st2=document.createElement('style');st2.textContent='.bd-splash.nl .bd-topbar{display:none!important}.bd-splash.nl .frp-bar{padding-top:10px!important}body.nl-lobby .bd-modal .bd-setrow:has(#bd-t-dark),body.nl-lobby .bd-modal .bd-setrow:has(.bd-langbar){display:none!important}';document.head.appendChild(st2);
  var inL=false,enterT=0;
  function enBtn(w){return [].slice.call(document.querySelectorAll('.bd-lang')).filter(function(x){return (w==='en')===/English/.test(x.textContent)})[0]}
@@ -4956,7 +4956,8 @@ setInterval(function(){if(!cur.code)return;var c=creds();if(!c)return;
   if(d.penalized&&d.penalized.length&&window.__meritPenalized)window.__meritPenalized(d.penalized);
   window.__meritRedraw&&window.__meritRedraw()}).catch(function(){});
 },30000);
-})();</script><style id="sf-theme">/* === STARFIELD LOBBY THEME (b264) === */
+})();</script><style id="sf-theme">
+/* === STARFIELD LOBBY THEME (b264) === */
 html body .bd-host:has(>.bd-wrap.bd-new[style*="display: flex"]),html body .bd-host:has(>.bd-wrap[style*="display: flex"] #bd-ochars){background:radial-gradient(900px 620px at 85% -10%,rgba(80,100,220,.20),transparent 62%),radial-gradient(760px 520px at -5% 110%,rgba(60,80,200,.16),transparent 60%),#050a1e!important;color:#e8edff!important;--text:#e8edff!important;--muted:#8b99d6!important;--line:rgba(165,184,255,.25)!important;--accent:#a5b8ff!important}
 html body .bd-host:has(>.bd-wrap.bd-new[style*="display: flex"])::before,html body .bd-host:has(>.bd-wrap[style*="display: flex"] #bd-ochars)::before{content:none!important}
 html body .bd-host:has(>.bd-wrap.bd-new[style*="display: flex"])::after,html body .bd-host:has(>.bd-wrap[style*="display: flex"] #bd-ochars)::after{content:none!important}
@@ -5010,7 +5011,7 @@ html body .bd-host .bd-wrap.bd-new[style*="display: flex"] .bd-topbar{top:20px!i
 html body .bd-host .bd-wrap.bd-new[style*="display: flex"] .bd-coinpill{background:rgba(13,20,48,.7)!important;border:1px solid rgba(165,184,255,.3)!important;color:#dfe6ff!important;border-radius:30px!important}
 }
 
-html body .bd-host .bd-wrap.bd-new[style*="display: flex"] #bd-onlinebtn,html body .bd-host .bd-wrap.bd-new[style*="display: flex"] #bd-onlinebtn:hover,html body .bd-host .bd-wrap.bd-new[style*="display: flex"] #bd-onlinebtn:focus{font-size:17px!important;font-weight:700!important;padding:14px 6px!important;background:none!important;background-image:none!important;border:none!important;border-bottom:1px solid rgba(165,184,255,.16)!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;color:#b9c4ee!important;height:auto!important;min-height:0!important;letter-spacing:.3px!important}
+html body .bd-host .bd-wrap.bd-new[style*="display: flex"] #bd-onlinebtn,html body .bd-host .bd-wrap.bd-new[style*="display: flex"] #bd-onlinebtn:hover,html body .bd-host .bd-wrap.bd-new[style*="display: flex"] #bd-onlinebtn:focus{font-size:17px!important;font-weight:700!important;padding:14px 6px!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;background:none!important;background-image:none!important;border:none!important;border-bottom:1px solid rgba(165,184,255,.16)!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;color:#b9c4ee!important;height:auto!important;min-height:0!important;letter-spacing:.3px!important}
 
 /* starfield glass on smaller screens */
 @media (max-width:899px){
@@ -5126,15 +5127,47 @@ html body .bd-host:has(>.bd-wrap.bd-new[style*="display: flex"]){height:100dvh!i
 html body .bd-host .bd-wrap.bd-new[style*="display: flex"]{height:100dvh!important;overflow:hidden!important;padding-bottom:84px!important}
 @media (max-height:860px){
 html body .bd-host .bd-wrap.bd-new[style*="display: flex"] .bd-title{font-size:clamp(28px,3vw,40px)!important}
-html body .bd-host .bd-wrap.bd-new[style*="display: flex"] .bd-row .bd-btn{padding-top:9px!important;padding-bottom:9px!important;font-size:15px!important}
-html body .bd-host .bd-wrap.bd-new[style*="display: flex"] #bd-startbtn{height:56px!important;margin-bottom:12px!important}
+html body .bd-host .bd-wrap.bd-new[style*="display: flex"] .bd-row .bd-btn,html body .bd-host .bd-wrap.bd-new[style*="display: flex"] .bd-row .bd-btn:hover,html body .bd-host .bd-wrap.bd-new[style*="display: flex"] .bd-row .bd-btn:focus{padding-top:9px!important;padding-bottom:9px!important;font-size:15px!important}
+html body .bd-host .bd-wrap.bd-new[style*="display: flex"] #bd-startbtn,html body .bd-host .bd-wrap.bd-new[style*="display: flex"] #bd-startbtn:hover,html body .bd-host .bd-wrap.bd-new[style*="display: flex"] #bd-startbtn:focus{height:56px!important;margin-bottom:12px!important}
 html body .bd-host .bd-wrap.bd-new[style*="display: flex"] .bd-hub{padding:10px 22px!important}
 }
 @media (max-height:700px){
 html body .bd-host .bd-wrap.bd-new[style*="display: flex"] .bd-sub{display:none!important}
-html body .bd-host .bd-wrap.bd-new[style*="display: flex"] .bd-row .bd-btn{padding-top:7px!important;padding-bottom:7px!important}
+html body .bd-host .bd-wrap.bd-new[style*="display: flex"] .bd-row .bd-btn,html body .bd-host .bd-wrap.bd-new[style*="display: flex"] .bd-row .bd-btn:hover,html body .bd-host .bd-wrap.bd-new[style*="display: flex"] .bd-row .bd-btn:focus{padding-top:7px!important;padding-bottom:7px!important}
 }
-</style><script id="sf-deco">(function(){
+
+/* === build 269 === */
+/* 1) no hover movement anywhere in Blockade: color/glow only */
+@media (hover:hover) and (pointer:fine){
+html body .bd-host :is(button,.bd-btn,[role="button"],.gp-card,.bs-tier,.bs-lvbtn,.bd-pcard,.bd-card,.bd-hubbtn):hover{transform:none!important;translate:none!important;rotate:none!important;scale:none!important;animation:none!important}
+html body .bd-host .gp-card:hover .gp-art,html body .bd-host .gp-card:hover svg{animation:none!important;translate:none!important;transform:none!important}
+}
+/* 2) settings modal: single column so nothing is clipped */
+html body.sf-dock .bd-modalwrap .bd-modal.bd-setwide{grid-template-columns:minmax(0,1fr)!important;min-width:0!important}
+html body.sf-dock .bd-modalwrap .bd-modal.bd-setwide>*{min-width:0!important}
+@media (max-width:899px){
+html body .bd-modalwrap .bd-modal.bd-setwide{grid-template-columns:minmax(0,1fr)!important;min-width:0!important}
+html body .bd-modalwrap .bd-modal.bd-setwide>*{min-width:0!important}
+}
+/* 3) lobby overflow hardening: nothing may extend past the viewport */
+html body .bd-host .bd-wrap.bd-new[style*="display: flex"]{max-width:min(1360px,100%)!important}
+html body .bd-host .bd-wrap.bd-new[style*="display: flex"] .bd-hub{max-width:100%!important;min-width:0!important}
+html body .bd-host .bd-wrap.bd-new[style*="display: flex"] .bd-hubbtn{min-width:0!important;max-width:100%!important}
+html body .bd-host .bd-wrap.bd-new[style*="display: flex"] .bd-hubbtn .hv{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important}
+@media (max-width:560px){
+html body .bd-host .bd-wrap.bd-new[style*="display: flex"]{padding-left:14px!important;padding-right:14px!important}
+html body .bd-host .bd-wrap.bd-new[style*="display: flex"] .bd-hub{padding-left:14px!important;padding-right:14px!important}
+html body .bd-host .bd-wrap.bd-new[style*="display: flex"] .bd-hubbtn .hv{font-size:16px!important}
+}
+
+/* build 269b: high-specificity no-move blanket for id buttons on hover */
+@media (hover:hover) and (pointer:fine){
+html body .bd-host [id]:hover:not(#sfz1):not(#sfz2){transform:none!important;translate:none!important;rotate:none!important;scale:none!important;animation:none!important}
+}
+
+</style>
+<script id="sf-deco">
+(function(){
 if(window.__sfTheme)return;window.__sfTheme=1;
 var GEM='<svg viewBox="0 0 40 48" width="{w}" height="{h}" style="filter:drop-shadow(0 0 {g}px rgba(165,184,255,.65))"><polygon points="20,1 32,10 8,10" fill="{c1}"/><polygon points="20,1 26,10 14,10" fill="{c2}"/><polygon points="8,10 32,10 20,46" fill="{c3}"/><polygon points="8,10 20,46 14,10" fill="{c4}" opacity=".9"/><polygon points="32,10 20,46 26,10" fill="{c5}" opacity=".9"/><polygon points="14,10 26,10 20,46" fill="{c6}"/><polyline points="8,10 20,1 32,10" fill="none" stroke="rgba(255,255,255,.85)" stroke-width=".8"/><polyline points="8,10 20,46 32,10" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".6"/><polygon points="12,6 15,4 14,8" fill="#fff" opacity=".95"/></svg>';
 var PALS=[['#e3ebff','#f4f7ff','#7e93e8','#5569c2','#5d74d0','#a9bcff'],['#d7f4ff','#f0fbff','#5fb9e8','#3a7fc0','#4a93d8','#8fd4ff'],['#e9d9ff','#f8f0ff','#9a7ae0','#6b4fc0','#7d5fd4','#c0a5ff'],['#dfe6ff','#eef2ff','#8fa4f2','#3d4f9e','#5569c2','#b9c6ff']];
@@ -5311,4 +5344,6 @@ setInterval(function(){
 },700);
 })();
 ;(function(){if(window.__sfGemSync){window.__sfGemSync();new MutationObserver(function(){window.__sfGemSync()}).observe(document.documentElement,{attributes:true,attributeFilter:['dir']})}})();
-</script></body></html>
+
+</script>
+</body></html>
