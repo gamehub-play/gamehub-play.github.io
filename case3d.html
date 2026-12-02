@@ -27,20 +27,42 @@ html,body{margin:0;height:100%;background:#050403;color:#d9cdb4;font-family:Geor
 #hdr{position:fixed;top:0;right:0;z-index:45;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;display:flex;gap:6px}
 #hint{display:none}body.g #hint{display:inline-block}
 
-#tscr{position:fixed;inset:0;z-index:30;overflow:auto;background:linear-gradient(#04070e,#0a0e18 45%,#070604);-webkit-overflow-scrolling:touch;direction:ltr}
+#tscr{position:fixed;inset:0;z-index:30;overflow:auto;background:#04060b;-webkit-overflow-scrolling:touch;direction:ltr}
 #tscr.off{display:none}
-#thero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
-.rainL{position:absolute;top:-60%;left:-25%;width:150%;height:240%;background:repeating-linear-gradient(100deg,transparent 0 13px,rgba(168,188,218,.11) 13px 14.5px);animation:rf .5s linear infinite;pointer-events:none}
+#thero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;background:linear-gradient(#010204,#04060d 45%,#0b1120 70%,#0c1220 84%,#040507)}
+#horizon{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 62% 46% at 72% 100%,rgba(80,108,155,.45),transparent 68%)}
+#moon{position:absolute;right:13vw;top:8vh;width:72px;height:72px;border-radius:50%;z-index:0;pointer-events:none;background:radial-gradient(circle at 42% 38%,#d4d8e2 0%,#a7afc0 42%,rgba(140,150,175,.12) 66%,transparent 72%);opacity:.32;filter:blur(1.5px);box-shadow:0 0 70px 24px rgba(180,195,225,.1)}
+#sky{position:absolute;inset:0;background:linear-gradient(#182234,#2b3a55 58%,#131a28 78%,#0a0d15);opacity:0;transition:opacity .12s;pointer-events:none;z-index:0}
+#thero.flash #sky{opacity:1}
+.rainL{position:absolute;top:-60%;left:-25%;width:150%;height:240%;background:repeating-linear-gradient(100deg,transparent 0 13px,rgba(168,188,218,.12) 13px 14.5px);animation:rf .5s linear infinite;pointer-events:none;z-index:2}
 .rainL.b{background:repeating-linear-gradient(97deg,transparent 0 29px,rgba(168,188,218,.07) 29px 31px);animation-duration:.85s}
 @keyframes rf{to{transform:translateY(90px)}}
-#tmenu{position:relative;z-index:2;width:min(360px,84vw);margin-left:7vw;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:30px 0;text-align:left}
-#tmenu h2{margin-bottom:22px}
-.tb2{background:none;border:none;border-bottom:2px solid transparent;color:#d9cdb4;font:inherit;font-size:clamp(20px,3.6vh,28px);text-align:left;padding:6px 2px;cursor:pointer;letter-spacing:2px;text-decoration:none}
-.tb2:hover,.tb2:active{color:#f3dfae;border-bottom-color:#c9a35a}
-#tsetp{display:none;gap:6px;padding:4px 0 4px 14px}
+#villa{position:absolute;right:0;bottom:0;width:100%;height:min(52vh,500px);z-index:1;pointer-events:none}
+#villa .sil{fill:#0a101c}
+#villa .win{fill:#16202f}
+#villa .rim{stroke:#1d2940;stroke-width:2;fill:none}
+#villa .litw{fill:#ffb54d;animation:fl 7s infinite}
+#villa .litg{animation:fl 7s infinite}
+@keyframes fl{0%,100%{opacity:1}7%{opacity:.55}9%{opacity:.92}41%{opacity:1}43%{opacity:.3}47%{opacity:.95}68%{opacity:.75}71%{opacity:1}}
+#grain{position:absolute;inset:0;z-index:4;opacity:.08;pointer-events:none;background-image:url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%22240%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.85%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22/%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22/%3E%3C/filter%3E%3Crect%20width%3D%22240%22%20height%3D%22240%22%20filter%3D%22url%28%23n%29%22%20opacity%3D%220.55%22/%3E%3C/svg%3E');animation:gr .45s steps(2) infinite}
+@keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-14px,9px)}50%{transform:translate(11px,-12px)}75%{transform:translate(-9px,-7px)}100%{transform:translate(0,0)}}
+#vig{position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at 40% 36%,transparent 26%,rgba(0,0,0,.5) 74%,rgba(0,0,0,.88))}
+#tmenu{position:relative;z-index:5;width:min(380px,86vw);margin-left:6vw;display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:26px 32px 30px;text-align:left;background:linear-gradient(158deg,rgba(12,14,20,.9),rgba(6,7,10,.84));border:1px solid #43331c;border-left:4px solid #c9a35a;box-shadow:0 22px 60px rgba(0,0,0,.65),inset 0 0 70px rgba(201,163,90,.06);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#tno{font-size:12.5px;color:#8a7a55;border:1px solid #4a3620;padding:4px 11px;letter-spacing:1px;margin-bottom:16px;background:rgba(6,8,12,.55)}
+#tmenu h1{font-size:clamp(46px,9.5vh,88px);line-height:1.04;margin:0 0 6px;text-shadow:0 0 26px rgba(255,170,60,.34),0 2px 0 rgba(0,0,0,.7)}
+html[dir=ltr] #tmenu h1{letter-spacing:7px}
+#tmenu h2{margin:0 0 24px;font-size:clamp(15px,2.4vh,21px);color:#b99a5e;letter-spacing:1px}
+#trule{width:72px;height:2px;background:linear-gradient(90deg,#c9a35a,transparent);margin:0 0 24px}
+.tb2{position:relative;background:none;border:none;color:#cfc2a4;font:inherit;font-size:clamp(19px,3.2vh,26px);text-align:left;padding:7px 2px;cursor:pointer;letter-spacing:1px;text-decoration:none;transition:color .15s,padding .15s}
+.tb2::before{content:'';position:absolute;left:-24px;top:50%;transform:translateY(-50%);border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:12px solid #c9a35a;opacity:0;transition:opacity .15s}
+.tb2:hover,.tb2:active{color:#f7e6b4;padding-left:8px}
+.tb2:hover::before,.tb2:active::before{opacity:1}
+#tsetp{display:none;gap:6px;padding:4px 0 4px 18px}
 #tsetp.on{display:flex}
-#thow{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:34px 16px 70px;line-height:1.9;direction:inherit}
+#tfoot{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:7vw;z-index:5;font-size:12.5px;color:#7a6c4d;letter-spacing:1px}
+#thow{position:relative;z-index:2;max-width:740px;margin:0 auto;padding:38px 16px 76px;line-height:1.9;border-top:1px solid #18202e;background:linear-gradient(#05070d,#030407)}
 html[dir=rtl] #thow{direction:rtl}html[dir=ltr] #thow{direction:ltr}
+#thow h2{margin:0 0 20px;padding-bottom:10px;border-bottom:1px solid #2a3648}
 #thow .hw{margin-bottom:12px;background:rgba(9,12,20,.6);border:1px solid #2a3648;border-radius:8px;padding:12px 14px;font-size:15.5px}
 #thow .hw b{color:#e9d7a6;display:block;margin-bottom:4px;font-size:16.5px}
 
@@ -69,7 +91,7 @@ html[dir=rtl] #pn{direction:rtl}
 #dayc p{color:#c9a35a;font-size:17px;line-height:1.8;max-width:80vw;margin:10px auto}
 .q.lockq{opacity:.45;cursor:default}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr);gap:6px}.nm{font-size:12px}.rl{font-size:10px}.stamp{font-size:11px}#side{min-width:106px}.sh{padding:15px 8px;font-size:13.5px}.ileft{width:min(40vw,200px)}}
-</style></head><body><div id="bolt"></div><div id="hdr"><button class="btn" id="hint"></button><button class="btn" id="snd"></button><button class="btn" id="lang"></button><a class="btn" id="home" href="./"></a><button class="btn" id="endday" style="display:none"></button></div><div id="tscr"><div id="thero"><div class="rainL"></div><div class="rainL b"></div><div id="tmenu"><h1 id="tt"></h1><h2 id="tsub"></h2><button class="tb2" id="tplay"></button><button class="tb2" id="tset"></button><div id="tsetp"><button class="btn" id="tsnd"></button><button class="btn" id="tlang"></button></div><a class="tb2" id="thub" href="./"></a></div></div><div id="thow"></div></div><div id="game"><div id="side"></div><div id="pn"><div id="pnw"><div id="pnh"><span id="pnt"></span><button class="btn" id="pnx">X</button></div><div id="pnb"></div></div></div></div><div id="clkbar"><span id="clk"></span></div><div id="dayc"><div><h1 id="dct"></h1><p id="dcs"></p></div></div>
+</style></head><body><div id="bolt"></div><div id="hdr"><button class="btn" id="hint"></button><button class="btn" id="snd"></button><button class="btn" id="lang"></button><a class="btn" id="home" href="./"></a><button class="btn" id="endday" style="display:none"></button></div><div id="tscr"><div id="thero"><div id="sky"></div><div id="horizon"></div><div id="moon"></div><svg id="villa" viewBox="0 0 800 300" preserveAspectRatio="xMaxYMax meet"><defs><radialGradient id="wg"><stop offset="0" stop-color="#ffb54d" stop-opacity=".65"/><stop offset="1" stop-color="#ffb54d" stop-opacity="0"/></radialGradient></defs><rect class="sil" x="250" y="120" width="300" height="180"/><polygon class="sil" points="230,120 400,38 570,120"/><polyline class="rim" points="230,120 400,38 570,120"/><polyline class="rim" points="105,170 185,118 265,170"/><polyline class="rim" points="535,170 615,118 695,170"/><rect class="sil" x="492" y="52" width="18" height="48"/><rect class="sil" x="120" y="170" width="130" height="130"/><polygon class="sil" points="105,170 185,118 265,170"/><rect class="sil" x="550" y="170" width="130" height="130"/><polygon class="sil" points="535,170 615,118 695,170"/><rect class="win" x="280" y="140" width="26" height="34"/><ellipse class="litg" cx="343" cy="157" rx="135" ry="88" fill="url(#wg)"/><ellipse class="litg" cx="343" cy="299" rx="70" ry="10" fill="url(#wg)"/><rect class="litw" x="330" y="140" width="26" height="34"/><rect class="sil" x="341.5" y="140" width="3" height="34"/><rect class="sil" x="330" y="155" width="26" height="3"/><rect class="win" x="430" y="140" width="26" height="34"/><rect class="win" x="480" y="140" width="26" height="34"/><rect class="win" x="280" y="210" width="26" height="34"/><rect class="win" x="430" y="210" width="26" height="34"/><rect class="win" x="480" y="210" width="26" height="34"/><rect class="sil" x="373" y="222" width="54" height="78"/><rect class="win" x="150" y="200" width="24" height="30"/><rect class="win" x="205" y="200" width="24" height="30"/><rect class="win" x="580" y="200" width="24" height="30"/><rect class="win" x="625" y="200" width="24" height="30"/><rect class="sil" x="0" y="296" width="800" height="4"/></svg><div class="rainL"></div><div class="rainL b"></div><div id="vig"></div><div id="grain"></div><div id="tmenu"><div id="tno"></div><h1 id="tt"></h1><h2 id="tsub"></h2><div id="trule"></div><button class="tb2" id="tplay"></button><button class="tb2" id="tset"></button><div id="tsetp"><button class="btn" id="tsnd"></button><button class="btn" id="tlang"></button></div><a class="tb2" id="thub" href="./"></a></div><div id="tfoot"></div></div><div id="thow"></div></div><div id="game"><div id="side"></div><div id="pn"><div id="pnw"><div id="pnh"><span id="pnt"></span><button class="btn" id="pnx">X</button></div><div id="pnb"></div></div></div></div><div id="clkbar"><span id="clk"></span></div><div id="dayc"><div><h1 id="dct"></h1><p id="dcs"></p></div></div>
 <script>var D={
 suspects:[
  {id:'sal',ar:'سلمى الراوي',en:'Salma Al-Rawi',roleAr:'الزوجة',roleEn:'The wife',p:{skin:'#c9a07e',hair:'#1a0f0a',style:'long',shirt:'#5a1f2b',age:.4,lip:'#7a2a30',glasses:0}},
@@ -229,7 +251,7 @@ ui:{
 
 D.x={
  ar:{pt:{'case':'القضية',phone:'الأشخاص',rec:'التسجيلات',board:'اللوحة',ev:'الملفات',reg:'السجل المدني',nb:'دفتر الأقوال',acc:'ملف الاتهام'},close:'إغلاق',skip:'تخطي',replay:'أعد المشهد',
-  play:'العب',settings:'الإعدادات',howT:'طريقة اللعب',pickSec:'اختر قسماً من القائمة على اليسار',recEmpty:'لا تسجيلات بعد. اسأله أولاً.',
+  play:'العب',settings:'الإعدادات',howT:'طريقة اللعب',no:'ملف قضية رقم 147',foot:'الإسكندرية · ليلة ممطرة · 10:25 مساءً',pickSec:'اختر قسماً من القائمة على اليسار',recEmpty:'لا تسجيلات بعد. اسأله أولاً.',
   how:[['الهدف','ست أشخاص كانوا في الفيلا ليلة القتل. واحد منهم قاتل. مهمتك تعرف مين: القاتل هو الوحيد اللي أقواله بتتناقض مع الأدلة في حاجات جوهرية.'],['الأيام والوقت','التحقيق ٥ أيام. اليوم يبدأ ٦ مساءً ويخلص بعد نص الليل، وكل ساعة في اللعبة تعدّي في ٥ دقايق. أدلة وأسئلة جديدة بتتفتح كل يوم. نزّل بالماوس أو بصباعك لتحت خالص عشان يظهر شريط الساعة. تقدر تنهي اليوم بدري من زرار «أنهِ اليوم» (دوس عليه مرتين).'],['الأشخاص','من قائمة الأشخاص اختار أي واحد: هتشوف صورته وأسئلته. اسأله، وكل إجابة بتتسجل عندك. تقدر كمان تعرض عليه دليلاً وتشوف رد فعله.'],['التسجيلات','كل إجابة سمعتها بتتحفظ هنا مرتبة بالشخص. دوس على أي تسجيل تعيد سماعه.'],['الملفات','الأدلة اللي جمعتها: أوراق وصور وتقارير. الدليل المقفول مكتوب عليه يوم إيه هيتفتح.'],['السجل المدني','بيانات رسمية عن كل شخص: الرقم القومي وتاريخ الميلاد والعنوان والمهنة والقيود. قارنها بكلامهم.'],['اللوحة','هنا بتركّب القضية: اختار أي قولين أو دليلين ودوس «قارن». لو بينهم تناقض حقيقي هيتحسب عندك. التناقض الجوهري بيتعلّم بالأحمر.'],['دفتر الأقوال','كل اللي قالوه متجمع في مكان واحد، مرتب بالشخص، عشان تراجع بسرعة.'],['الاتهام','بيشتغل في اليوم الأخير بس. محتاج ٣ تناقضات جوهرية على الأقل ضد الشخص قبل ما تتهمه. لو اتهمت غلط، القاتل يهرب.'],['حاجات تساعدك','زرار التلميح فوق على اليمين يديك تلميح من غير ما يحرق الحل. الصوت بيتقفل ويتفتح من زرار الصوت. اللغة بتتبدل من زرار AR/EN. تقدمك بيتحفظ لوحده على جهازك.']],
   hud:'اسحب لتنظر حولك. اضغط على الأشياء المضيئة.',hudD:'اسحب بالماوس لتنظر حولك. اضغط على الأشياء المضيئة.',cover:'الغطاء لا يُرفع. الطب الشرعي أخذ كل ما يلزم.',near:'اقترب أكثر.',
   lab:['الأدلة','السجل المدني','الدفتر'],phone:'الهاتف',board:'اللوحة',folder:'الاتهام',
@@ -240,7 +262,7 @@ D.x={
   dayIntro:['الجثة في المكتب. افحص الغرفة، واسألهم الأسئلة الأولى.','وصلت ملفات السجل المدني وسجلات الكاميرات والمكالمات. قارن الأقوال بالسجلات.','أدلة جديدة من مسرح الجريمة. واجههم بما وجدت.','تفاصيل قديمة تطفو على السطح. بعض ما سمعته يتغير معناه اليوم.','اليوم الأخير. القطع الأخيرة على الطاولة. وجّه الاتهام.'],
   c0:'ليلة المطر',c1:'القضية: فؤاد الراوي'},
  en:{pt:{'case':'The case',phone:'People',rec:'Recordings',board:'The board',ev:'Files',reg:'Civil registry',nb:'Statement notebook',acc:'Accusation file'},close:'Close',skip:'Skip',replay:'Replay scene',
-  play:'Play',settings:'Settings',howT:'How to play',pickSec:'Pick a section from the menu on the left',recEmpty:'No recordings yet. Question them first.',
+  play:'Play',settings:'Settings',howT:'How to play',no:'CASE FILE No. 147',foot:'Alexandria · a rainy night · 10:25 PM',pickSec:'Pick a section from the menu on the left',recEmpty:'No recordings yet. Question them first.',
   how:[['The goal','Six people were in the villa on the night of the murder. One of them is the killer. Your job is to find who: the killer is the only one whose statements contradict the evidence on things that matter.'],['Days and time','The investigation lasts 5 days. Each day starts at 6 PM and ends past midnight, and one in-game hour passes in 5 real minutes. New evidence and questions unlock each day. Move the mouse or your finger to the very bottom of the screen to reveal the clock bar. You can end the day early with the "End the day" button (tap it twice).'],['People','Pick anyone from the People list to see their photo and their questions. Ask them, and every answer is recorded for you. You can also present evidence to them and watch their reaction.'],['Recordings','Every answer you have heard is kept here, sorted by person. Tap any recording to hear it again.'],['Files','The evidence you have collected: papers, photos, reports. Locked evidence shows which day it unlocks.'],['Civil registry','Official data on each person: national ID, date of birth, address, occupation, entries. Compare it against what they say.'],['The board','This is where you solve the case: pick any two statements or pieces of evidence and tap "Compare". A real conflict between them counts. Core contradictions are marked in red.'],['Notebook','Everything they said, gathered in one place and sorted by person, for quick review.'],['Accusation','Only works on the final day. You need at least 3 core contradictions against a person before accusing them. Accuse the wrong person and the killer walks free.'],['Useful things','The hint button at the top right gives a nudge without spoiling the solution. Sound toggles from the sound button. Language switches with the AR/EN button. Your progress saves automatically on this device.']],
   hud:'Drag to look around. Tap the glowing things.',hudD:'Drag with the mouse to look around. Click the glowing things.',cover:'The cover stays on. Forensics took what they needed.',near:'Move closer.',
   lab:['Evidence','Registry','Notebook'],phone:'Phone',board:'Board',folder:'Accuse',
@@ -418,6 +440,7 @@ function buildHow(){var x=X();var h='<h2>'+x.howT+'</h2>';x.how.forEach(function
 function labels(){var x=X(),u=U();PN.forEach(function(p,i){var b=$('sh_'+p);if(b)b.querySelector('.sht').textContent=x.tabs[i]});
  var eb=$('endday');if(eb)eb.textContent=x.endBtn;
  $('tt').textContent=u.title;$('tsub').textContent=u.sub;$('tplay').textContent=x.play;$('tset').textContent=x.settings;$('thub').textContent=u.home;
+ $('tno').textContent=x.no;$('tfoot').textContent=x.foot;
  $('tsnd').textContent=u.snd+(S().snd?'':' x');$('tlang').textContent=L()?'AR':'EN';
  buildHow()}
 window.__menuLabels=labels;
@@ -430,7 +453,7 @@ $('tlang').onclick=function(){$('lang').click()};
 $('pnx').onclick=function(){window.__SFX.tap();window.closePanel()};
 $('endday').onclick=function(){window.__SFX.tap();window.__endDay()};
 /* lightning */
-(function strike(){var b=$('bolt');if(!b)return;var d=5000+Math.random()*13000;setTimeout(function(){b.style.opacity=.45+Math.random()*.4;setTimeout(function(){b.style.opacity=0},80+Math.random()*90);setTimeout(function(){window.__SFX.thunder()},350+Math.random()*900);strike()},d)})();
+(function strike(){var b=$('bolt');if(!b)return;var d=5000+Math.random()*13000;setTimeout(function(){b.style.opacity=.45+Math.random()*.4;setTimeout(function(){b.style.opacity=0},80+Math.random()*90);var th=$('thero');if(th){th.classList.add('flash');setTimeout(function(){th.classList.remove('flash')},170);setTimeout(function(){th.classList.add('flash');setTimeout(function(){th.classList.remove('flash')},110)},330)}setTimeout(function(){window.__SFX.thunder()},350+Math.random()*900);strike()},d)})();
 /* clock bar */
 var cb=$('clkbar'),cbt=null;
 function nearBottom(e){var y=(e.touches&&e.touches.length?e.touches[0].clientY:e.clientY);return y>innerHeight-46}
