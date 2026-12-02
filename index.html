@@ -1883,7 +1883,7 @@ function build(sp){
  function bkLabel(){var en=(document.querySelector('.bd-lang.bd-on')||{}).textContent==='English';bk.textContent=en?'Lobby':'\u0627\u0644\u0644\u0648\u0628\u064A';}
  bk.onclick=function(){var m=document.querySelector('.bd-wrap.bd-new');if(m&&m.offsetHeight>0)m.style.display='none';sp.style.display='';window.scrollTo(0,0)};
  setInterval(function(){var m=document.querySelector('.bd-wrap.bd-new'),show=sp.style.display==='none'&&m&&m.offsetHeight>0&&!document.querySelector('.bd-pick');if(show){bkLabel();if(bk.style.display==='none')bk.style.display='block'}else if(bk.style.display!=='none')bk.style.display='none'},500);
- var bl=document.createElement('div');bl.textContent='build 266';bl.style.cssText='position:fixed;right:10px;bottom:6px;font-size:10px;opacity:.28;color:#b8c4e0;z-index:1;pointer-events:none;background:none';document.body.appendChild(bl);bl.style.zIndex='2147483000';
+ var bl=document.createElement('div');bl.textContent='build 267';bl.style.cssText='position:fixed;right:10px;bottom:6px;font-size:10px;opacity:.28;color:#b8c4e0;z-index:1;pointer-events:none;background:none';document.body.appendChild(bl);bl.style.zIndex='2147483000';
  var st2=document.createElement('style');st2.textContent='.bd-splash.nl .bd-topbar{display:none!important}.bd-splash.nl .frp-bar{padding-top:10px!important}body.nl-lobby .bd-modal .bd-setrow:has(#bd-t-dark),body.nl-lobby .bd-modal .bd-setrow:has(.bd-langbar){display:none!important}';document.head.appendChild(st2);
  var inL=false,enterT=0;
  function enBtn(w){return [].slice.call(document.querySelectorAll('.bd-lang')).filter(function(x){return (w==='en')===/English/.test(x.textContent)})[0]}
@@ -5157,29 +5157,38 @@ function build(host){
 }
 function lobbyVisible(){var m=document.querySelector('.bd-wrap.bd-new');return !!(m&&m.offsetHeight>0)}
 function onlineVisible(){var z=document.querySelector('.bd-wrap #bd-ochars');return !!(z&&z.closest('.bd-wrap').offsetHeight>0)}
+function restartAnim(el){
+ if(!el||el.__sfAnim)return;el.__sfAnim=1;
+ el.style.animation='none';void el.offsetWidth;el.style.animation='';
+}
+function kickAnims(){
+ if(document.body.classList.contains('sf-dock')){
+  document.querySelectorAll('.bd-modalwrap .bd-modal').forEach(function(m){
+   restartAnim(m);
+   for(var i=0;i<m.children.length;i++)restartAnim(m.children[i]);
+  });
+ }
+ if(document.body.classList.contains('sf-online')){
+  var ow=document.querySelector('.bd-host>.bd-wrap #bd-ochars');
+  if(ow)restartAnim(ow.closest('.bd-wrap'));
+ }
+}
 function dockFor(btn){
  if(!lobbyVisible())return;
  document.body.classList.add('sf-dock');
  document.querySelectorAll('.bd-row .bd-btn,.bd-hubbtn').forEach(function(x){x.classList.remove('sf-act')});
  if(btn)btn.classList.add('sf-act');
- setTimeout(function(){
-  if(!document.querySelector('.bd-modalwrap')){
-   document.body.classList.remove('sf-dock');
-   document.querySelectorAll('.sf-act').forEach(function(x){x.classList.remove('sf-act')});
-  }
- },90);
+ kickAnims();
+ setTimeout(kickAnims,120);
+ setTimeout(kickAnims,400);
 }
 function dockOnline(){
  document.body.classList.add('sf-online');
  var nw=document.querySelector('.bd-wrap.bd-new');if(nw)nw.style.display='flex';
  document.querySelectorAll('.bd-row .bd-btn').forEach(function(x){x.classList.remove('sf-act')});
  var ob=document.getElementById('bd-onlinebtn');ob&&ob.classList.add('sf-act');
- setTimeout(function(){
-  if(!onlineVisible()){
-   document.body.classList.remove('sf-online');
-   ob&&ob.classList.remove('sf-act');
-  }
- },100);
+ kickAnims();
+ setTimeout(kickAnims,140);
 }
 function popBurst(b){
  if(!b)return;
@@ -5286,9 +5295,14 @@ new MutationObserver(function(){
   document.body.classList.remove('sf-dock','sf-closing','sf-swapping');
   document.querySelectorAll('.sf-act').forEach(function(x){x.classList.remove('sf-act')});
  }
+ kickAnims();
 }).observe(document.documentElement,{childList:true,subtree:true});
 setInterval(function(){
  var host=document.querySelector('.bd-host');if(host)build(host);
+ if(document.body.classList.contains('sf-dock')&&!document.querySelector('.bd-modalwrap')){
+  document.body.classList.remove('sf-dock');
+  document.querySelectorAll('.sf-act').forEach(function(x){x.classList.remove('sf-act')});
+ }
  if(document.body.classList.contains('sf-online')){
   if(!onlineVisible()){document.body.classList.remove('sf-online')}
   else{var nw2=document.querySelector('.bd-wrap.bd-new');if(nw2&&nw2.style.display!=='flex')nw2.style.display='flex'}
