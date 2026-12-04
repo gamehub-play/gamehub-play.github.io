@@ -2047,7 +2047,7 @@ function build(sp){
  function bkLabel(){var en=(document.querySelector('.bd-lang.bd-on')||{}).textContent==='English';bk.textContent=en?'Lobby':'\u0627\u0644\u0644\u0648\u0628\u064A';}
  bk.onclick=function(){var m=document.querySelector('.bd-wrap.bd-new');if(m&&m.offsetHeight>0)m.style.display='none';sp.style.display='';window.scrollTo(0,0)};
  setInterval(function(){var m=document.querySelector('.bd-wrap.bd-new'),show=sp.style.display==='none'&&m&&m.offsetHeight>0&&!document.querySelector('.bd-pick');if(show){bkLabel();if(bk.style.display==='none')bk.style.display='block'}else if(bk.style.display!=='none')bk.style.display='none'},500);
- var bl=document.createElement('div');bl.textContent='build 279';bl.style.cssText='position:fixed;right:10px;bottom:6px;font-size:10px;opacity:.28;color:#b8c4e0;z-index:1;pointer-events:none;background:none';document.body.appendChild(bl);bl.style.zIndex='2147483000';
+ var bl=document.createElement('div');bl.textContent='build 280';bl.style.cssText='position:fixed;right:10px;bottom:6px;font-size:10px;opacity:.28;color:#b8c4e0;z-index:1;pointer-events:none;background:none';document.body.appendChild(bl);bl.style.zIndex='2147483000';
  var st2=document.createElement('style');st2.textContent='.bd-splash.nl .bd-topbar{display:none!important}.bd-splash.nl .frp-bar{padding-top:10px!important}body.nl-lobby .bd-modal .bd-setrow:has(#bd-t-dark),body.nl-lobby .bd-modal .bd-setrow:has(.bd-langbar){display:none!important}';document.head.appendChild(st2);
  var inL=false,enterT=0;
  function enBtn(w){return [].slice.call(document.querySelectorAll('.bd-lang')).filter(function(x){return (w==='en')===/English/.test(x.textContent)})[0]}
@@ -5596,24 +5596,24 @@ function t(k){var v=S[k];return v?(isEN()?v[1]:v[0]):k}
 
 /* ---------- wheel data ---------- */
 var SEGS=[
- {id:'c50', lab:['50','50'], col:'#1f2c5e', tag:'coin', w:72, prize:{coins:50}},
- {id:'bw', lab:['حائط<br>إضافي','Bonus<br>Wall'], col:'#5b4a9e', tag:'com', w:3.5, prize:{ab:'bonuswall'}},
+ {id:'c50', lab:['50','50'], col:'#1f2c5e', tag:'coin', w:69.95, prize:{coins:50}},
+ {id:'bw', lab:['حائط<br>إضافي','Bonus<br>Wall'], col:'#5b4a9e', tag:'com', w:4.5, prize:{ab:'bonuswall'}},
  {id:'c100', lab:['100','100'], col:'#26367c', tag:'coin', w:19, prize:{coins:100}},
- {id:'sw', lab:['تبديل','Swap'], col:'#7a3fa8', tag:'str', w:1.5, prize:{ab:'swap'}},
+ {id:'sw', lab:['تبديل','Swap'], col:'#7a3fa8', tag:'str', w:2.5, prize:{ab:'swap'}},
  {id:'c150', lab:['150','150'], col:'#2e4196', tag:'coin', w:2.45, prize:{coins:150}},
  {id:'gm', lab:['جوهرة','Gem'], col:'#0e86a8', tag:'gem', w:1, prize:{gems:1}},
  {id:'c200', lab:['200','200'], col:'#374ea8', tag:'coin', w:0.5, prize:{coins:200}},
- {id:'mi', lab:['ميرور','Mirror'], col:'#e0b23c', tag:'leg', w:0.05, prize:{ab:'mirror'}}
+ {id:'mi', lab:['ميرور','Mirror'], col:'#e0b23c', tag:'leg', w:0.10, prize:{ab:'mirror'}}
 ];
 var DUP={bonuswall:200,swap:400,mirror:1000};
 
 /* ---------- BUILD 278: five wheels ---------- */
 var WHEELS=[
  {id:'comet',  ar:'المذنّب',  en:'Comet',  top:'mirror',      dup:300,  s1:150, s10:1000, col:'#3b6fd4'},
- {id:'meteor', ar:'الشهاب',   en:'Meteor', top:'refresh',     dup:400,  s1:225, s10:1700, col:'#c2691f'},
- {id:'aurora', ar:'الشفق',    en:'Aurora', top:'protectzone', dup:500,  s1:340, s10:2900, col:'#1f8f80'},
- {id:'nebula', ar:'السديم',   en:'Nebula', top:'doubledraft', dup:600,  s1:510, s10:4600, col:'#6b3fa0'},
- {id:'legend', ar:'الأسطوري', en:'Legend', top:'legendstart', dup:1000, s1:765, s10:7300, col:'#b8860b'}
+ {id:'meteor', ar:'الشهاب',   en:'Meteor', top:'refresh',     abs:['diagonaldash','leap'], abd:[300,300], dup:400,  s1:225, s10:1700, col:'#c2691f'},
+ {id:'aurora', ar:'الشفق',    en:'Aurora', top:'protectzone', abs:['ghostwall','pushback'], abd:[400,400], dup:500,  s1:340, s10:2900, col:'#1f8f80'},
+ {id:'nebula', ar:'السديم',   en:'Nebula', top:'doubledraft', abs:['anchor','wallshift'], abd:[500,500], dup:600,  s1:510, s10:4600, col:'#6b3fa0'},
+ {id:'legend', ar:'الأسطوري', en:'Legend', top:'legendstart', abs:['doublewall','teleport'], abd:[600,600], dup:1000, s1:765, s10:7300, col:'#b8860b'}
 ];
 var WPITY=300;
 var WPLANET=[
@@ -5647,7 +5647,10 @@ function segsFor(wi){
  var out=[],wp=WHEELS[wi]||WHEELS[0];
  for(var i=0;i<SEGS.length;i++){
   var g=SEGS[i];
-  if(i===SEGS.length-1){var _an=AB_NAMES[wp.top]||[wp.top,wp.top];out.push({id:'top',lab:[_an[0],_an[1]],col:'#e0b23c',tag:'leg',w:g.w,prize:{ab:wp.top},dup:wp.dup});}
+  if(wi>0&&wp.abs&&(i===1||i===3)){var _id=wp.abs[i===1?0:1],_nm=AB_NAMES[_id]||[_id,_id];
+   var _br=function(x){var k=x.indexOf(' ');return k>0?x.slice(0,k)+'<br>'+x.slice(k+1):x};
+   out.push({id:'ab'+i,lab:[_br(_nm[0]),_br(_nm[1])],col:g.col,tag:g.tag,w:g.w,prize:{ab:_id},dup:wp.abd[i===1?0:1]});}
+  else if(i===SEGS.length-1){var _an=AB_NAMES[wp.top]||[wp.top,wp.top];var _b2=function(x){var k=x.indexOf(' ');return k>0?x.slice(0,k)+'<br>'+x.slice(k+1):x};out.push({id:'top',lab:[_b2(_an[0]),_b2(_an[1])],col:'#e0b23c',tag:'leg',w:g.w,prize:{ab:wp.top},dup:wp.dup});}
   else out.push(g);
  }
  return out;
@@ -5737,7 +5740,7 @@ var CSS272=''
 +'.bd-modal .w272-arm{position:absolute;inset:0;z-index:6;pointer-events:none;transition:transform 4.6s cubic-bezier(.12,.72,.08,1)}'
 +'.bd-modal .w272-pointer{position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:20px solid #ffd166;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}'
 +'.bd-modal .w272-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a3a75,#101736 70%);border:3px solid rgba(224,178,60,.7);z-index:3;display:flex;align-items:center;justify-content:center;color:#ffe9a8;font-weight:900;font-size:8px;letter-spacing:.5px;text-align:center}'
-+'.bd-modal .w272-lab{position:absolute;z-index:2;transform:translate(-50%,-50%);text-align:center;color:#fff;font-weight:800;font-size:10.5px;line-height:1.15;text-shadow:0 1px 3px rgba(0,0,20,.9),0 0 6px rgba(0,0,20,.6);pointer-events:none}'
++'.bd-modal .w272-lab{position:absolute;z-index:2;transform:translate(-50%,-50%);text-align:center;color:#fff;font-weight:800;font-size:10px;line-height:1.12;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,20,.9),0 0 6px rgba(0,0,20,.6);pointer-events:none}'
 +'.bd-modal .w272-lab.dk{color:#23233f;text-shadow:0 1px 2px rgba(255,255,255,.4)}'
 +'.bd-modal .w272-side{flex:1;min-width:210px;max-width:260px}'
 +'.bd-modal .w272-spin{display:block;width:100%;margin-bottom:8px;background:linear-gradient(165deg,#ffd166,#e0a92e);color:#2a1e04;font-size:13.5px;font-weight:900;border:none;border-radius:11px;padding:10px;cursor:pointer;font-family:inherit}'
@@ -5779,7 +5782,7 @@ function wheelHTML(wi){
  var labs='';
  for(var j=0;j<S.length;j++){
   var ang=(22.5+45*j)*Math.PI/180;
-  var x=120+80*Math.sin(ang),y=120-80*Math.cos(ang);
+  var x=120+84*Math.sin(ang),y=120-84*Math.cos(ang);
   labs+='<div class="w272-lab'+(S[j].tag==='leg'?' dk':'')+'" style="left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px">'+(isEN()?S[j].lab[1]:S[j].lab[0])+'</div>';
  }
  var odds='';
@@ -5796,7 +5799,7 @@ function wheelHTML(wi){
  +'<div class="w272-wheelrow"><div class="w272-wheelwrap"><div class="w272-arm" id="w272-arm"><div class="w272-pointer"></div></div><div class="w272-wheel" id="w272-wheel" style="background:conic-gradient('+grad.join(',')+')"></div>'+labs+'<div class="w272-hub">LUCKY WHEEL</div></div>'
  +'<div class="w272-side"><button class="w272-spin" id="w272-s1" type="button">'+(isEN()?'SPIN x1':'لفة ×1')+' - '+wp.s1+' '+t('coin')+'</button>'
  +'<button class="w272-spin x10" id="w272-s10" type="button">'+(isEN()?'SPIN x10':'×10 لفات')+' - '+wp.s10.toLocaleString('en')+' '+t('coin')+'</button>'
- +'<div class="w272-pity">'+t('pityA')+' <b>'+WPITY+'</b> '+t('pityB')+' <b>'+pity+'</b>'+t('pityC')+'</div></div></div>'
+ +'<div class="w272-pity">'+t('pityA')+' <b>'+WPITY+'</b> '+t('pityB')+' <b>'+pity+'</b>'+(isEN()?'. Resets when '+abName(WHEELS[wi].top)+' drops.':t('pityC'))+'</div></div></div>'
  +'<div class="w272-result" id="w272-result"></div>'
  +'<div class="w272-odds">'+odds+'</div>';
 }
@@ -5933,7 +5936,7 @@ function doSpins(n,wrap){
   var bar=wrap.querySelector('.w272-coinbar');
   if(bar)bar.innerHTML=t('coins')+': '+(w.coins|0).toLocaleString('en')+' &nbsp;|&nbsp; <span class="g">'+t('gems')+': '+st.gems+'</span>';
   var pity=wrap.querySelector('.w272-pity');
-  if(pity)pity.innerHTML=t('pityA')+' <b>'+WPITY+'</b> '+t('pityB')+' <b>'+st.wheels[wi].sinceLeg+'</b>'+t('pityC');
+  if(pity)pity.innerHTML=t('pityA')+' <b>'+WPITY+'</b> '+t('pityB')+' <b>'+st.wheels[wi].sinceLeg+'</b>'+(isEN()?'. Resets when '+abName(WHEELS[wi].top)+' drops.':t('pityC'));
   if(s1)s1.disabled=(w.coins|0)<wp.s1;
   if(s10)s10.disabled=(w.coins|0)<wp.s10;
   spinning=false;
