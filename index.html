@@ -1984,7 +1984,7 @@ function h(){if(i||!n)return;if(!document.getElementById("fr-css")){let K=docume
     function css(){
       if(document.getElementById('bdmn284c'))return;
       var st=document.createElement('style'); st.id='bdmn284c'; st.textContent=`
-#bdmn284btn{position:fixed;top:10px;left:10px;z-index:70;display:flex;align-items:center;gap:9px;padding:9px 15px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);background:rgba(18,14,44,.8);color:#fff;font:inherit;font-weight:900;font-size:13.5px;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 16px rgba(0,0,0,.35)}
+#bdmn284btn{position:absolute;top:10px;left:10px;z-index:60;display:flex;align-items:center;gap:9px;padding:9px 15px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);background:rgba(18,14,44,.8);color:#fff;font:inherit;font-weight:900;font-size:13.5px;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 16px rgba(0,0,0,.35)}
 #bdmn284btn:active{transform:scale(.96)}
 #bdmn284btn .bdmn-bars{display:block;width:15px;height:2.5px;border-radius:2px;background:#fff;box-shadow:0 -5px 0 #fff,0 5px 0 #fff}
 #bdmn284{position:fixed;inset:0;z-index:99985;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:18px 16px 20px;box-sizing:border-box;direction:rtl;overflow:auto;color:#eef0ff;background:radial-gradient(120% 80% at 50% -12%,#3b1d86 0%,#1b1046 46%,#0a0620 100%);animation:bdmnIn .2s ease-out}
@@ -2061,6 +2061,23 @@ function h(){if(i||!n)return;if(!document.getElementById("fr-css")){let K=docume
       back:"<path d='M13.6 4.4h4.2a2 2 0 012 2v11.2a2 2 0 01-2 2h-4.2'/><path d='M10 8.2l-4 3.8 4 3.8'/><path d='M6.4 12h9.2'/>"
     };
     function ic(k){return "<span class='bdmn-ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'>"+(IC[k]||'')+"</svg></span>"}
+    function gameOn(){
+      var sb=document.getElementById('bd-startbtn');
+      if(sb){var r=sb.getBoundingClientRect(); if(r.width>60&&r.height>20){var h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2); return !!h&&(h===sb||sb.contains(h)||h.contains(sb));}}
+      var sg=document.getElementById('bd-sp-go');
+      if(sg){var q=sg.getBoundingClientRect(); if(q.width>60&&q.height>20){var h2=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2); return !!h2&&(h2===sg||sg.contains(h2));}}
+      return false;
+    }
+    function vis(el){
+      if(!el||!el.getBoundingClientRect)return false;
+      try{ if(el.checkVisibility && el.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})===false) return false; }catch(x){}
+      var r=el.getBoundingClientRect();
+      if(r.width<60||r.height<60) return false;
+      if(r.bottom<40||r.top>window.innerHeight-40||r.right<40||r.left>window.innerWidth-40) return false;
+      var n=el;
+      while(n&&n!==document.documentElement){ var c=getComputedStyle(n); if(c.display==='none'||c.visibility==='hidden') return false; if(parseFloat(c.opacity||'1')<0.5) return false; n=n.parentElement; }
+      return true;
+    }
     function mn(){
       var old=document.getElementById('bdmn284'); if(old){old.remove(); return;}
       css();
@@ -2093,15 +2110,19 @@ function h(){if(i||!n)return;if(!document.getElementById("fr-css")){let K=docume
       try{
         css();
         var sp=null, cands=['.bd-wrap.bd-new','.bd-splash:not(.bd-leave)'];
-        for(var ci=0;ci<cands.length;ci++){var e=document.querySelector(cands[ci]); if(e&&e.getBoundingClientRect().width>0){sp=e;break;}}
+        for(var ci=0;ci<cands.length;ci++){var e=document.querySelector(cands[ci]); if(e&&vis(e)){sp=e;break;}}
         var btn=document.getElementById('bdmn284btn');
         if(sp&&!btn){
           btn=document.createElement('button'); btn.id='bdmn284btn'; btn.type='button';
           btn.innerHTML='<span class="bdmn-bars"></span><span>'+TX('القائمة','Menu')+'</span>';
           btn.onclick=function(){ try{U().Y('click')}catch(x){} mn(); };
+          try{ if(getComputedStyle(sp).position==='static') sp.style.position='relative'; }catch(x){}
           sp.appendChild(btn);
         } else if(sp&&btn&&btn.parentElement!==sp){ sp.appendChild(btn); }
-        else if(!sp&&btn&&!document.getElementById('bdmn284')){ btn.remove(); }
+        if(btn){
+          if(!sp){ btn.style.display='none'; }
+          else { btn.style.display=gameOn()?'flex':'none'; }
+        }
         var pane=document.querySelector('.bd-chpane:not([hidden])');
         if(pane&&!pane.__s){ pane.__s=1; try{pane.scrollLeft=0}catch(x){} }
         var rail=document.querySelector('.bpl2');
@@ -2271,7 +2292,7 @@ function build(sp){
  function bkLabel(){var en=(document.querySelector('.bd-lang.bd-on')||{}).textContent==='English';bk.textContent=en?'Lobby':'\u0627\u0644\u0644\u0648\u0628\u064A';}
  bk.onclick=function(){var m=document.querySelector('.bd-wrap.bd-new');if(m&&m.offsetHeight>0)m.style.display='none';sp.style.display='';window.scrollTo(0,0)};
  setInterval(function(){var m=document.querySelector('.bd-wrap.bd-new'),show=sp.style.display==='none'&&m&&m.offsetHeight>0&&!document.querySelector('.bd-pick');if(show){bkLabel();if(bk.style.display==='none')bk.style.display='block'}else if(bk.style.display!=='none')bk.style.display='none'},500);
- var bl=document.createElement('div');bl.textContent='build 285';bl.style.cssText='position:fixed;right:10px;bottom:6px;font-size:10px;opacity:.28;color:#b8c4e0;z-index:1;pointer-events:none;background:none';document.body.appendChild(bl);bl.style.zIndex='2147483000';
+ var bl=document.createElement('div');bl.textContent='build 286';bl.style.cssText='position:fixed;right:10px;bottom:6px;font-size:10px;opacity:.28;color:#b8c4e0;z-index:1;pointer-events:none;background:none';document.body.appendChild(bl);bl.style.zIndex='2147483000';
  var st2=document.createElement('style');st2.textContent='.bd-splash.nl .bd-topbar{display:none!important}.bd-splash.nl .frp-bar{padding-top:10px!important}body.nl-lobby .bd-modal .bd-setrow:has(#bd-t-dark),body.nl-lobby .bd-modal .bd-setrow:has(.bd-langbar){display:none!important}';document.head.appendChild(st2);
  var inL=false,enterT=0;
  function enBtn(w){return [].slice.call(document.querySelectorAll('.bd-lang')).filter(function(x){return (w==='en')===/English/.test(x.textContent)})[0]}
