@@ -108,10 +108,10 @@ html,body{background:#04060b;width:100%;height:100%;overflow:hidden}body{display
   <div class="hud">
     <div class="chip">EXIT</div>
     <div class="spacer"></div>
-    <div class="meta"><div class="k">ROUND</div><div class="v">1<span style="color:#4d6a86;font-size:10px">/5</span></div></div>
+    <div class="meta"><div class="k">ROUND</div><div class="v"><span id="rnd">1</span><span style="color:#4d6a86;font-size:10px">/5</span></div></div>
     <div class="divline"></div>
-    <div class="meta"><div class="k">CHARGE</div><div class="v">2/2</div></div>
-    <div class="money">$0</div>
+    <div class="meta"><div class="k">CHARGE</div><div class="v" id="chg">2/2</div></div>
+    <div class="money" id="mny">$0</div>
   </div>
 
   <div class="scene"><span></span><div>DECK 03 &middot; ORBITAL RING</div><span></span></div>
@@ -121,23 +121,23 @@ html,body{background:#04060b;width:100%;height:100%;overflow:hidden}body{display
     <div class="gunshadow"></div>
     <div class="deck">
       <div class="bolts"><i style="left:10px;top:10px"></i><i style="right:10px;top:10px"></i><i style="left:10px;bottom:10px"></i><i style="right:10px;bottom:10px"></i></div>
-      <div class="tag">DEALER</div>
+      <div class="tag" id="tagD">DEALER</div>
       <div class="grid" id="g1"></div>
       <div class="mid"><div class="hatch"><div class="ticks"></div><div class="hatchcore"></div></div><div class="centerline"></div></div>
       <div class="grid" id="g2"></div>
-      <div class="tag dim" style="padding:8px 0 2px">YOU</div>
+      <div class="tag dim" id="tagY" style="padding:8px 0 2px">YOU</div>
     </div>
     <img class="gun" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NjAgMTQwIiB3aWR0aD0iNDYwIiBoZWlnaHQ9IjE0MCI+CjxkZWZzPgogIDxsaW5lYXJHcmFkaWVudCBpZD0iZ3N0ZWVsIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5OGE0YjIiLz48c3RvcCBvZmZzZXQ9Ii4xNiIgc3RvcC1jb2xvcj0iIzRkNTY2MyIvPgogICAgPHN0b3Agb2Zmc2V0PSIuNDQiIHN0b3AtY29sb3I9IiMyODJlMzYiLz48c3RvcCBvZmZzZXQ9Ii43NCIgc3RvcC1jb2xvcj0iIzM5NDE0YyIvPgogICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTQxODFlIi8+CiAgPC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImdzdGVlbDIiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2MyY2NkOCIvPjxzdG9wIG9mZnNldD0iLjIyIiBzdG9wLWNvbG9yPSIjNjA2YTc3Ii8+CiAgICA8c3RvcCBvZmZzZXQ9Ii42IiBzdG9wLWNvbG9yPSIjMmMzMjNhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGYxMjE4Ii8+CiAgPC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9Imd3b29kIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNhOTYxMmYiLz48c3RvcCBvZmZzZXQ9Ii4yIiBzdG9wLWNvbG9yPSIjN2QzZjE5Ii8+CiAgICA8c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzU4MjgwOSIvPjxzdG9wIG9mZnNldD0iLjg0IiBzdG9wLWNvbG9yPSIjNmYzNTEzIi8+CiAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyYjExMDQiLz4KICA8L2xpbmVhckdyYWRpZW50PgogIDxsaW5lYXJHcmFkaWVudCBpZD0iZ3dvb2QyIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5MzUxMWYiLz48c3RvcCBvZmZzZXQ9Ii40MiIgc3RvcC1jb2xvcj0iIzYwMmMwZCIvPgogICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjgxMDAzIi8+CiAgPC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImdyZWMiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzcyN2M4OCIvPjxzdG9wIG9mZnNldD0iLjI4IiBzdG9wLWNvbG9yPSIjMzczZjQ5Ii8+CiAgICA8c3RvcCBvZmZzZXQ9Ii43IiBzdG9wLWNvbG9yPSIjMWQyMjJhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGIwZTEzIi8+CiAgPC9saW5lYXJHcmFkaWVudD4KICA8ZmlsdGVyIGlkPSJnc29mdCIgeD0iLTIwJSIgeT0iLTQwJSIgd2lkdGg9IjE0MCUiIGhlaWdodD0iMjAwJSI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iNSIvPjwvZmlsdGVyPgo8L2RlZnM+CjxnIGZpbHRlcj0idXJsKCNnc29mdCkiIG9wYWNpdHk9Ii41IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0LDEwKSI+CiAgPHJlY3QgeD0iMjAiIHk9IjUyIiB3aWR0aD0iNDIwIiBoZWlnaHQ9IjI2IiByeD0iMTMiIGZpbGw9IiMwMDAiLz4KPC9nPgo8IS0tIGJ1dHQgcGFkIC0tPgo8cmVjdCB4PSI3IiB5PSIzNiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjU2IiByeD0iNC41IiBmaWxsPSIjMWIxZDIwIiBzdHJva2U9IiMwYTBiMGQiIHN0cm9rZS13aWR0aD0iMSIvPgo8cmVjdCB4PSI5IiB5PSI0MCIgd2lkdGg9IjgiIGhlaWdodD0iMi42IiByeD0iMS4zIiBmaWxsPSJyZ2JhKDIyMCwyMzAsMjQwLC4xOCkiLz4KPCEtLSBzdG9jayAtLT4KPHBhdGggZD0iTTE5IDQyIEw4NCAzNCBROTIgMzQgOTQgNDIgTDk2IDY0IFE5NiA3MiA4OCA3NiBMNTAgOTQgUTI0IDk2IDIwIDgwIFoiIGZpbGw9InVybCgjZ3dvb2QpIiBzdHJva2U9IiMxNzBhMDIiIHN0cm9rZS13aWR0aD0iMS4yIi8+CjxwYXRoIGQ9Ik0yNCA1MCBMODIgNDMiIHN0cm9rZT0icmdiYSgyNTUsMjIwLDE3NSwuMjYpIiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggZD0iTTIyIDY0IEw4OCA1NiIgc3Ryb2tlPSJyZ2JhKDAsMCwwLC4zMikiIHN0cm9rZS13aWR0aD0iMiIvPgoKPCEtLSByZWNlaXZlciAtLT4KPHBhdGggZD0iTTkyIDI2IEwxNTIgMjQgTDE1NCA2NiBMOTYgNzAgWiIgZmlsbD0idXJsKCNncmVjKSIgc3Ryb2tlPSIjMGEwZDExIiBzdHJva2Utd2lkdGg9IjEuMiIvPgo8cmVjdCB4PSIxMDAiIHk9IjM0IiB3aWR0aD0iMzgiIGhlaWdodD0iMTMiIHJ4PSIyIiBmaWxsPSIjMTYxYjIyIiBzdHJva2U9IiMzYTQzNGYiIHN0cm9rZS13aWR0aD0iLjkiLz4KPHJlY3QgeD0iMTQyIiB5PSIzMiIgd2lkdGg9IjkiIGhlaWdodD0iNyIgcng9IjEuNSIgZmlsbD0iIzJjMzQzZSIgc3Ryb2tlPSIjNGE1NTYxIiBzdHJva2Utd2lkdGg9Ii43Ii8+CjxjaXJjbGUgY3g9IjExOCIgY3k9IjU4IiByPSI0LjYiIGZpbGw9IiMyMzJhMzIiIHN0cm9rZT0iIzRkNTc2MyIgc3Ryb2tlLXdpZHRoPSIuOSIvPgo8Y2lyY2xlIGN4PSIxMTgiIGN5PSI1OCIgcj0iMS42IiBmaWxsPSIjMGIwZTEyIi8+CjwhLS0gdHJpZ2dlciBndWFyZCAtLT4KPHBhdGggZD0iTTEwMCA3MCBRMTA0IDg4IDExOCA4NyBRMTMwIDg2IDEzMiA3MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWQyMzJiIiBzdHJva2Utd2lkdGg9IjQuNCIvPgo8cGF0aCBkPSJNMTA4IDcyIFExMTAgODIgMTE4IDgxIiBmaWxsPSJub25lIiBzdHJva2U9IiM3ZDg4OTYiIHN0cm9rZS13aWR0aD0iMS4yIiBvcGFjaXR5PSIuNjUiLz4KPCEtLSBiYXJyZWxzIC0tPgo8cmVjdCB4PSIxNTAiIHk9IjIzIiB3aWR0aD0iMzAyIiBoZWlnaHQ9IjE1LjUiIHJ4PSI3LjUiIGZpbGw9InVybCgjZ3N0ZWVsKSIgc3Ryb2tlPSIjMGIwZTEyIiBzdHJva2Utd2lkdGg9IjEiLz4KPHJlY3QgeD0iMTUwIiB5PSI0MCIgd2lkdGg9IjMwMiIgaGVpZ2h0PSIxNS41IiByeD0iNy41IiBmaWxsPSJ1cmwoI2dzdGVlbDIpIiBzdHJva2U9IiMwYjBlMTIiIHN0cm9rZS13aWR0aD0iMSIvPgo8cmVjdCB4PSIxNTQiIHk9IjI2IiB3aWR0aD0iMjkyIiBoZWlnaHQ9IjIuNiIgcng9IjEuMyIgZmlsbD0icmdiYSgyMjAsMjM1LDI1NSwuNSkiLz4KPHJlY3QgeD0iMTU0IiB5PSI0MyIgd2lkdGg9IjI5MiIgaGVpZ2h0PSIyLjYiIHJ4PSIxLjMiIGZpbGw9InJnYmEoMjIwLDIzNSwyNTUsLjM0KSIvPgo8cmVjdCB4PSIxNTAiIHk9IjM3LjYiIHdpZHRoPSIzMDAiIGhlaWdodD0iMi42IiBmaWxsPSIjMWUyNDJiIi8+CjwhLS0gbXV6emxlIC0tPgo8ZWxsaXBzZSBjeD0iNDUwIiBjeT0iMzAuNyIgcng9IjQiIHJ5PSI3LjYiIGZpbGw9IiMwOTBjMTAiLz4KPGVsbGlwc2UgY3g9IjQ1MCIgY3k9IjQ3LjciIHJ4PSI0IiByeT0iNy42IiBmaWxsPSIjMDkwYzEwIi8+CjxlbGxpcHNlIGN4PSI0NDkiIGN5PSIzMC43IiByeD0iMi4xIiByeT0iNSIgZmlsbD0iIzAwMCIvPgo8ZWxsaXBzZSBjeD0iNDQ5IiBjeT0iNDcuNyIgcng9IjIuMSIgcnk9IjUiIGZpbGw9IiMwMDAiLz4KPCEtLSBiYXJyZWwgYmFuZCAtLT4KPHJlY3QgeD0iMzMwIiB5PSIyMSIgd2lkdGg9IjgiIGhlaWdodD0iMzYiIHJ4PSIyLjYiIGZpbGw9IiMyYjMyM2IiIHN0cm9rZT0iIzBhMGQxMSIgc3Ryb2tlLXdpZHRoPSIuOSIvPgo8cmVjdCB4PSIzMzIiIHk9IjI0IiB3aWR0aD0iNCIgaGVpZ2h0PSIxLjgiIGZpbGw9InJnYmEoMjEwLDIzMCwyNTUsLjQ1KSIvPgo8IS0tIGZvcmVuZCAtLT4KPHBhdGggZD0iTTE3NiA1NyBMMjU4IDU3IFEyNjIgNTcgMjYyIDYyIEwyNTkgNzYgUTI1NiA4MiAyNDYgODIgTDE4NiA4MiBRMTc4IDgxIDE3NiA3NCBaIiBmaWxsPSJ1cmwoI2d3b29kMikiIHN0cm9rZT0iIzE3MGEwMiIgc3Ryb2tlLXdpZHRoPSIxLjEiLz4KPHBhdGggZD0iTTE4NiA2MyBMMjUyIDYzIiBzdHJva2U9InJnYmEoMjU1LDIxMCwxNjUsLjIyKSIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KPHBhdGggZD0iTTE4OCA3MSBMMjUwIDcxIiBzdHJva2U9InJnYmEoMCwwLDAsLjM1KSIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KPCEtLSBjb29sIHJpbSAtLT4KPHBhdGggZD0iTTE1NCAyNCBMNDQ2IDI0IiBzdHJva2U9InJnYmEoMTUwLDIwNSwyNTUsLjUpIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8L3N2Zz4K">
   </div>
 
   <div class="bottom">
-    <div class="shells">
+    <div class="shells" id="shells">
       <div class="shell"></div><div class="shell"></div><div class="shell used"></div><div class="shell used"></div><div class="shell used"></div>
     </div>
-    <div class="prompt">Tap the cylinder to open it</div>
+    <div class="prompt" id="prompt">Tap the cylinder to open it</div>
     <div class="btns">
-      <div class="btn a">SHOOT DEALER<small>LIVE ROUND</small></div>
-      <div class="btn b">SHOOT SELF<small>HOLD</small></div>
+      <div class="btn a" id="btnD">SHOOT DEALER<small>LIVE ROUND</small></div>
+      <div class="btn b" id="btnS">SHOOT SELF<small>HOLD</small></div>
     </div>
     <div class="foot"><div>BUILD 293</div><div>ORBITAL DECK</div></div>
   </div>
@@ -160,13 +160,203 @@ window.stars = (el,n,seed)=>{ let s=seed||7; const rnd=()=>{s=(s*1103515245+1234
     d.style.left=(rnd()*100).toFixed(2)+'%'; d.style.top=(rnd()*100).toFixed(2)+'%';
     d.style.opacity=(0.12+rnd()*0.72).toFixed(2); el.appendChild(d);} };
 </script>
-<script>
+<script>/* ORBITAL DECK - Shell Roulette engine (self-contained, offline) */
 stars(document.getElementById('st'),190,11);
-const set=[['radar','RADAR','#7fd3ff'],['oxy','OXYGEN','#7fe0c0'],['shield','SHIELD','#9db8ff'],
-           ['anchor','ANCHOR','#b79bff'],['plasma','PLASMA','#ff9b6a'],['adren','ADREN','#ffd07a'],
-           ['emp','EMP','#ff7d7d'],['bot','REPAIR','#8fe0ff']];
-const lit=new Set(['radar','plasma']);
-const draw=el=>{ el.innerHTML=set.map(([k,n,c])=>`<div class="slot${lit.has(k)?' lit':''}"><i style="color:${c}">${icon(k,19)}</i><span>${n}</span></div>`).join(''); };
-draw(document.getElementById('g1')); draw(document.getElementById('g2'));
+
+var ABIL=[
+ {k:'radar',  ic:'radar',  n:'RADAR',  c:'#7fd3ff', d:'Reveal the loaded shell'},
+ {k:'oxygen', ic:'oxy',    n:'OXYGEN', c:'#7fe0c0', d:'Regain one heart'},
+ {k:'shield', ic:'shield', n:'SHIELD', c:'#9db8ff', d:'Block the next hit'},
+ {k:'anchor', ic:'anchor', n:'ANCHOR', c:'#b79bff', d:'Dealer skips a turn'},
+ {k:'plasma', ic:'plasma', n:'PLASMA', c:'#ff9b6a', d:'Next live shot hits 2'},
+ {k:'adren',  ic:'adren',  n:'ADREN',  c:'#ffd07a', d:'Extra action this turn'},
+ {k:'emp',    ic:'emp',    n:'EMP',    c:'#ff7d7d', d:'Flip the loaded shell'},
+ {k:'repair', ic:'bot',    n:'REPAIR', c:'#8fe0ff', d:'Eject the loaded shell'}
+];
+
+var ROUNDS=[{n:5,live:2},{n:5,live:2},{n:6,live:3},{n:6,live:3},{n:7,live:4}];
+var MAXHP=3;
+
+var G={round:0,hp:{you:3,dlr:3},mag:[],idx:0,live:0,totalLive:0,rounds:{you:0,dlr:0},
+       money:0,shield:false,plasma:false,anchor:false,extra:0,used:{},busy:false,over:false,msg:''};
+
+function $(id){return document.getElementById(id)}
+function money(){try{G.money=+localStorage.getItem('gh-orb-money')||0}catch(e){G.money=0}}
+function saveMoney(){try{localStorage.setItem('gh-orb-money',String(G.money))}catch(e){}}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function say(t){G.msg=t;render()}
+
+function newRound(){
+  var cfg=ROUNDS[Math.min(G.round,ROUNDS.length-1)],arr=[],i;
+  for(i=0;i<cfg.live;i++)arr.push('L');
+  for(i=cfg.live;i<cfg.n;i++)arr.push('B');
+  G.mag=shuffle(arr);G.idx=0;G.totalLive=cfg.live;G.live=cfg.live;
+  G.hp={you:MAXHP,dlr:MAXHP};G.shield=false;G.plasma=false;G.anchor=false;G.extra=0;
+  G.busy=false;G.over=false;
+  G.msg='Your turn. Use an ability or take the gun.';
+  render();
+}
+
+function nextRound(){
+  if(G.hp.you>G.hp.dlr){G.rounds.you++}else if(G.hp.dlr>G.hp.you){G.rounds.dlr++}
+  G.round++;
+  if(G.round>=ROUNDS.length){endDuel();return}
+  newRound();
+}
+
+function hearts(n){var s='';for(var i=0;i<MAXHP;i++)s+=i<n?'\u25CF':'\u25CB';return s}
+
+function render(){
+  var rnd=$('rnd'),chg=$('chg'),mny=$('mny');
+  if(rnd)rnd.textContent=String(G.round+1);
+  if(chg)chg.textContent=G.live+'/'+G.totalLive;
+  if(mny)mny.textContent='$'+G.money;
+  var td=$('tagD'),ty=$('tagY');
+  if(td)td.textContent='DEALER '+hearts(G.hp.dlr);
+  if(ty)ty.textContent='YOU '+hearts(G.hp.you);
+
+  var sh=$('shells');
+  if(sh){
+    var h='';
+    for(var i=0;i<G.mag.length;i++){
+      var live=G.mag[i]==='L';
+      var col=live?(i%2?'#f0a24a':'#d3402f'):'#39424e';
+      var cls='shell'+(i<G.idx?' used':'');
+      h+='<div class="'+cls+'" style="'+(live?'background:linear-gradient(180deg,'+col+' 0 62%,#b8862f 62% 100%)':'background:#2a3038')+'"></div>';
+    }
+    sh.innerHTML=h;
+  }
+  var p=$('prompt');if(p)p.textContent=G.msg;
+
+  drawSlots('g1',false);drawSlots('g2',true);
+
+  var bd=$('btnD'),bs=$('btnS');
+  var on=!G.busy&&!G.over;
+  if(bd){bd.style.opacity=on?'1':'.5'}
+  if(bs){bs.style.opacity=on?'1':'.5'}
+}
+
+function drawSlots(id,yours){
+  var el=$(id);if(!el)return;
+  el.innerHTML=ABIL.map(function(a){
+    var avail=!G.used[a.k]&&yours&&!G.busy&&!G.over;
+    var lit=avail&&(a.k==='radar'||a.k==='plasma');
+    return '<div class="slot'+(lit?' lit':'')+'" data-ab="'+a.k+'" style="'+(G.used[a.k]?'opacity:.38':'')+'">'+
+      '<i style="color:'+a.c+'">'+icon(a.ic,19)+'</i><span>'+a.n+'</span></div>';
+  }).join('');
+}
+
+function useAbil(k){
+  if(G.busy||G.over||G.used[k])return;
+  var a=ABIL.filter(function(x){return x.k===k})[0];if(!a)return;
+  G.used[k]=true;
+  if(k==='radar'){say('RADAR: the chamber holds a '+(G.mag[G.idx]==='L'?'LIVE':'BLANK')+' round.');return}
+  if(k==='oxygen'){G.hp.you=Math.min(MAXHP,G.hp.you+1);say('OXYGEN: one heart back.');return}
+  if(k==='shield'){G.shield=true;say('SHIELD up. The next hit is absorbed.');return}
+  if(k==='anchor'){G.anchor=true;say('ANCHOR set. The dealer loses his next turn.');return}
+  if(k==='plasma'){G.plasma=true;say('PLASMA loaded. The next live round hits for 2.');return}
+  if(k==='adren'){G.extra++;say('ADREN: you keep the turn after this shot.');return}
+  if(k==='emp'){
+    var was=G.mag[G.idx];G.mag[G.idx]=was==='L'?'B':'L';
+    if(was==='L'){G.live--}else{G.live++}
+    say('EMP: the loaded round was flipped.');return;
+  }
+  if(k==='repair'){
+    var w2=G.mag[G.idx];if(w2==='L')G.live--;
+    G.idx++;say('REPAIR: the loaded round was ejected.');
+    if(G.idx>=G.mag.length){setTimeout(nextRound,700)}else{render()}
+    return;
+  }
+}
+
+function fire(shooter,target){
+  if(G.busy||G.over)return;
+  G.busy=true;render();
+  var sh=G.mag[G.idx],live=sh==='L';
+  if(live){
+    var dmg=(shooter==='you'&&G.plasma)?2:1;if(shooter==='you')G.plasma=false;
+    if(target==='you'){
+      if(G.shield){G.shield=false;G.msg='SHIELD ate the live round.'}
+      else{G.hp.you=Math.max(0,G.hp.you-dmg);G.msg='LIVE round. You take '+dmg+'.'}
+    }else{
+      G.hp.dlr=Math.max(0,G.hp.dlr-dmg);
+      if(shooter==='you'){G.money+=25;saveMoney()}
+      G.msg='LIVE round. The dealer takes '+dmg+'.';
+    }
+    G.live--;
+  }else{
+    G.msg='Blank. The chamber was empty.';
+  }
+  G.idx++;
+  render();
+  setTimeout(function(){after(shooter)},950);
+}
+
+function after(shooter){
+  if(G.hp.you<=0){endRound('dlr');return}
+  if(G.hp.dlr<=0){endRound('you');return}
+  if(G.idx>=G.mag.length){setTimeout(nextRound,600);return}
+  if(shooter==='you'){
+    if(G.extra>0){G.extra--;G.busy=false;G.msg='ADREN: you keep the turn.';render();return}
+    dealerTurn();
+  }else{
+    G.busy=false;G.msg='Your turn. Use an ability or take the gun.';render();
+  }
+}
+
+function dealerTurn(){
+  G.busy=true;
+  if(G.anchor){G.anchor=false;G.busy=false;G.msg='ANCHOR holds the dealer. Your turn.';render();return}
+  G.msg='The dealer takes the gun.';
+  render();
+  setTimeout(function(){
+    var liveLeft=0;for(var i=G.idx;i<G.mag.length;i++)if(G.mag[i]==='L')liveLeft++;
+    var p=liveLeft/Math.max(1,G.mag.length-G.idx);
+    G.busy=false;
+    if(p>0.45){fire('dlr','you')}else{fire('dlr','dlr')}
+  },900);
+}
+
+function endRound(who){
+  G.busy=true;
+  G.rounds[who]++;
+  if(who==='you'){G.money+=50;saveMoney()}
+  G.msg=(who==='you'?'Round won.':'Round lost.')+' '+G.rounds.you+' - '+G.rounds.dlr;
+  render();
+  setTimeout(function(){
+    if(G.round>=ROUNDS.length-1){endDuel()}else{G.round++;newRound()}
+  },1600);
+}
+
+function endDuel(){
+  G.over=true;G.busy=false;
+  var win=G.rounds.you>G.rounds.dlr;
+  if(win){G.money+=150;saveMoney()}
+  G.msg=(win?'Duel won ':'Duel lost ')+G.rounds.you+' - '+G.rounds.dlr+'. '+(win?'+$150':'')+' Tap SHOOT DEALER to play again.';
+  render();
+}
+
+function restart(){
+  G.round=0;G.rounds={you:0,dlr:0};G.used={};G.over=false;G.busy=false;
+  newRound();
+}
+
+document.addEventListener('click',function(e){
+  var t=e.target;
+  var slot=t.closest?t.closest('[data-ab]'):null;
+  if(slot){useAbil(slot.getAttribute('data-ab'));return}
+  if(t.closest&&t.closest('#btnD')){
+    if(G.over){restart();return}
+    fire('you','dlr');return;
+  }
+  if(t.closest&&t.closest('#btnS')){
+    if(G.over){restart();return}
+    fire('you','you');return;
+  }
+});
+
+money();
+newRound();
+window.__orb={G:G,fire:fire,useAbil:useAbil,restart:restart,newRound:newRound,render:render};
 </script>
 </body></html>
