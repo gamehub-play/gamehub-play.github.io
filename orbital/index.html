@@ -1,0 +1,163 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.bg{background:radial-gradient(140% 90% at 50% 8%,#121a2e 0%,#080c16 45%,#03050a 100%)}
+.neb{position:absolute;width:420px;height:420px;left:-140px;top:120px;border-radius:50%;
+  background:radial-gradient(circle,rgba(58,120,220,.30),rgba(58,120,220,0) 65%);filter:blur(18px)}
+.neb2{position:absolute;width:380px;height:380px;right:-160px;top:430px;border-radius:50%;
+  background:radial-gradient(circle,rgba(180,70,140,.22),rgba(180,70,140,0) 65%);filter:blur(22px)}
+.planet{position:absolute;left:-90px;top:-150px;width:330px;height:330px;border-radius:50%;
+  background:radial-gradient(circle at 68% 68%,#1d3350 0%,#0d1826 55%,#05080f 78%);
+  box-shadow:inset -18px -22px 60px rgba(0,0,0,.9), 0 0 60px rgba(90,160,255,.16)}
+.planet:after{content:"";position:absolute;inset:-2px;border-radius:50%;
+  border:1px solid rgba(130,200,255,.22);box-shadow:0 0 26px rgba(90,170,255,.28)}
+
+/* HUD */
+.hud{position:absolute;left:0;top:0;width:390px;height:64px;display:flex;align-items:center;gap:10px;
+  padding:0 14px;background:linear-gradient(#04070d,rgba(4,7,13,0));z-index:6}
+.chip{border:1px solid rgba(150,190,230,.34);background:rgba(12,20,32,.7);color:#c7d7e8;
+  font-size:10px;letter-spacing:.2em;font-weight:700;padding:7px 12px;border-radius:6px}
+.spacer{flex:1}
+.meta{display:flex;flex-direction:column;align-items:flex-end;line-height:1}
+.meta .k{font-size:7.5px;letter-spacing:.26em;color:#5f7characters}
+.meta .k{color:#607b96}
+.meta .v{font-size:15px;font-weight:800;color:#dbe9f7;margin-top:3px;letter-spacing:.02em}
+.money{font-size:15px;font-weight:800;color:#ffcf7a;letter-spacing:.02em;padding-left:10px;
+  border-left:1px solid rgba(120,160,200,.22);margin-left:2px}
+.divline{width:1px;height:22px;background:rgba(120,160,200,.2)}
+
+/* DECK */
+.scene{position:absolute;left:0;top:150px;width:390px;display:flex;align-items:center;gap:10px;
+  justify-content:center;z-index:4}
+.scene span{flex:0 0 42px;height:1px;background:linear-gradient(90deg,transparent,rgba(130,180,230,.4))}
+.scene span:last-child{background:linear-gradient(270deg,transparent,rgba(130,180,230,.4))}
+.scene div{font-size:8px;letter-spacing:.34em;color:#6d88a3;font-weight:700}
+.deckwrap{position:absolute;left:50%;top:64px;transform:translateX(-50%);width:374px;height:582px;z-index:3}
+.underglow{position:absolute;left:8%;right:8%;bottom:-10px;height:70px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(80,160,250,.60),rgba(80,160,250,0) 72%);filter:blur(20px)}
+.deck{position:absolute;inset:0;border-radius:16px;
+  transform:perspective(1200px) rotateX(30deg);transform-origin:50% 100%;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0) 30%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 46px),
+    linear-gradient(160deg,#1b2430 0%,#111823 45%,#0a1018 100%);
+  border:1px solid rgba(140,190,240,.20);
+  box-shadow:0 0 0 1px rgba(0,0,0,.8), 0 0 34px rgba(70,140,230,.14), inset 0 0 60px rgba(0,0,0,.65);
+  padding:16px 16px 14px;display:flex;flex-direction:column}
+.deck:before{content:"";position:absolute;inset:6px;box-shadow:inset 0 0 0 1px rgba(140,200,255,.06);border-radius:11px;border:1px solid rgba(120,170,220,.13);pointer-events:none}
+.deck:after{content:"";position:absolute;left:2px;right:2px;bottom:-7px;height:9px;border-radius:0 0 10px 10px;
+  background:linear-gradient(180deg,#1a2531,#070b10);border:1px solid rgba(120,170,220,.14);border-top:0;
+  box-shadow:0 6px 16px rgba(0,0,0,.7), 0 0 22px rgba(70,150,240,.16)}
+.bolts i{position:absolute;width:5px;height:5px;border-radius:50%;background:#39506a;box-shadow:0 0 6px rgba(120,180,255,.5)}
+.tag{font-size:9px;letter-spacing:.4em;font-weight:800;color:#8fb6d8;text-align:center;padding:2px 0 8px}
+.tag.dim{color:#9aa7b6}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.slot{position:relative;height:54px;border-radius:7px;background:linear-gradient(180deg,#0e151e,#0a0f16);
+  border:1px solid rgba(120,170,220,.16);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 2px 6px rgba(0,0,0,.5)}
+.slot span{font-size:6.5px;letter-spacing:.16em;color:#6f8399;font-weight:700}
+.slot.lit{border-color:rgba(255,175,90,.5);box-shadow:inset 0 0 14px rgba(255,150,60,.22),0 0 12px rgba(255,150,60,.18)}
+.slot.lit span{color:#ffc07a}
+.mid{flex:1;position:relative;display:flex;align-items:center;justify-content:center}
+.hatch{position:absolute;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(30,60,100,.55),rgba(10,18,28,.2) 62%,transparent 70%);
+  border:1px solid rgba(120,190,255,.26);box-shadow:inset 0 0 34px rgba(60,140,240,.18),0 0 22px rgba(60,140,240,.12)}
+.ticks{position:absolute;inset:8px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(140,200,255,.34) 0 .7deg,transparent .7deg 15deg);
+  -webkit-mask-image:radial-gradient(circle,transparent 62%,#000 63%,#000 82%,transparent 83%);
+  mask-image:radial-gradient(circle,transparent 62%,#000 63%,#000 82%,transparent 83%)}
+.hatchcore{position:absolute;inset:52px;border-radius:50%;border:1px dashed rgba(140,200,255,.22);
+  background:radial-gradient(circle,rgba(255,150,60,.10),transparent 70%)}
+.centerline{position:absolute;left:6%;right:6%;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(120,190,255,.22),transparent)}
+
+.gun{position:absolute;left:50%;top:59%;width:340px;transform:translate(-50%,-52%) rotate(-14deg);
+  filter:drop-shadow(0 16px 14px rgba(0,0,0,.85)) drop-shadow(0 0 22px rgba(90,160,255,.14));z-index:4}
+.gshadow{position:absolute;left:50%;top:62%;width:312px;height:66px;transform:translate(-50%,-50%) rotate(-14deg);
+  background:radial-gradient(ellipse,rgba(0,0,0,.8),rgba(0,0,0,0) 70%);filter:blur(7px);z-index:3}
+
+/* bottom */
+.bottom{position:absolute;left:0;bottom:0;width:390px;height:200px;z-index:5;
+  background:linear-gradient(rgba(3,5,9,0),#03050a 42%)}
+.shells{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:14px}
+.shell{width:14px;height:30px;border-radius:3px 3px 2px 2px;
+  background:linear-gradient(180deg,#8d2a2a 0 42%,#c99a4e 42% 100%);box-shadow:0 0 10px rgba(220,120,90,.3)}
+.shell.used{background:linear-gradient(180deg,#2a2f36 0 42%,#3a4048 42% 100%);box-shadow:none;opacity:.6}
+.prompt{text-align:center;font-size:12px;color:#93a6ba;letter-spacing:.04em;margin:12px 0 14px}
+.btns{display:flex;gap:10px;padding:0 18px;position:absolute;bottom:40px;left:0;width:390px}
+.btn{flex:1;height:62px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  font-size:11px;font-weight:800;letter-spacing:.16em}
+.btn small{font-size:7.5px;letter-spacing:.24em;opacity:.62;font-weight:700}
+.btn.a{background:linear-gradient(180deg,#7f2222,#4a1010);border:1px solid #b8443a;color:#ffd9cf;
+  box-shadow:0 0 24px rgba(220,60,40,.28),inset 0 1px 0 rgba(255,180,160,.22)}
+.btn.b{background:linear-gradient(180deg,#1b2532,#0c1219);border:1px solid rgba(140,180,220,.35);color:#cfdceb;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.foot{position:absolute;bottom:8px;left:0;width:390px;display:flex;justify-content:space-between;padding:0 16px}
+.foot div{font-size:7px;letter-spacing:.22em;color:#3f5366;font-weight:700}
+</style></head><body>
+<div class="stage">
+  <div class="bg"><div class="neb"></div><div class="neb2"></div><div class="planet"></div><div id="st"></div><div class="vig"></div></div>
+
+  <div class="hud">
+    <div class="chip">EXIT</div>
+    <div class="spacer"></div>
+    <div class="meta"><div class="k">ROUND</div><div class="v">1<span style="color:#4d6a86;font-size:10px">/5</span></div></div>
+    <div class="divline"></div>
+    <div class="meta"><div class="k">CHARGE</div><div class="v">2/2</div></div>
+    <div class="money">$0</div>
+  </div>
+
+  <div class="scene"><span></span><div>DECK 03 &middot; ORBITAL RING</div><span></span></div>
+
+  <div class="deckwrap">
+    <div class="underglow"></div>
+    <div class="gunshadow"></div>
+    <div class="deck">
+      <div class="bolts"><i style="left:10px;top:10px"></i><i style="right:10px;top:10px"></i><i style="left:10px;bottom:10px"></i><i style="right:10px;bottom:10px"></i></div>
+      <div class="tag">DEALER</div>
+      <div class="grid" id="g1"></div>
+      <div class="mid"><div class="hatch"><div class="ticks"></div><div class="hatchcore"></div></div><div class="centerline"></div></div>
+      <div class="grid" id="g2"></div>
+      <div class="tag dim" style="padding:8px 0 2px">YOU</div>
+    </div>
+    <img class="gun" src="gun.svg">
+  </div>
+
+  <div class="bottom">
+    <div class="shells">
+      <div class="shell"></div><div class="shell"></div><div class="shell used"></div><div class="shell used"></div><div class="shell used"></div>
+    </div>
+    <div class="prompt">Tap the cylinder to open it</div>
+    <div class="btns">
+      <div class="btn a">SHOOT DEALER<small>LIVE ROUND</small></div>
+      <div class="btn b">SHOOT SELF<small>HOLD</small></div>
+    </div>
+    <div class="foot"><div>BUILD 289</div><div>ORBITAL DECK</div></div>
+  </div>
+</div>
+<script>window.ICONS = {
+ plasma:'<path d="M12 3l1.6 3.4L17 8l-3.4 1.6L12 13l-1.6-3.4L7 8l3.4-1.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="17" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+ radar:'<circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 4a8 8 0 018 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 7.4a4.6 4.6 0 014.6 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".65"/><path d="M12 20a8 8 0 01-8-8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".35"/>',
+ oxy:'<rect x="7" y="4.5" width="10" height="15" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 10.5h5M9.5 14h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>',
+ shield:'<path d="M12 3.5l7 2.6v6c0 4.2-3 7.1-7 8.4-4-1.3-7-4.2-7-8.4v-6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.8 12.2l2.3 2.4 4.2-4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+ anchor:'<circle cx="12" cy="5.6" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 8v11M6.5 12.5c0 3.6 2.4 6 5.5 6s5.5-2.4 5.5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M4.6 12.5h3.6M15.8 12.5h3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+ vent:'<circle cx="12" cy="12" r="7.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 8.4v7.2M9 12.6l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+ adren:'<path d="M15.5 3.5l5 5-2 2-1.6-1.6-7 7L8 19.5 4.5 20l.5-3.5 3.6-3.6 7-7L14 4.3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.4 13.6l4 4" stroke="currentColor" stroke-width="1.5" opacity=".7"/>',
+ emp:'<path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9L18 18M18 6l-2.1 2.1M8.1 15.9L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/>',
+ bot:'<rect x="4.5" y="8" width="15" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="13" r="1.5" fill="currentColor"/><circle cx="15" cy="13" r="1.5" fill="currentColor"/><path d="M12 4.5V8M9.5 4.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'
+};
+window.icon = (k,size)=>`<svg viewBox="0 0 24 24" width="${size}" height="${size}" style="display:block">${window.ICONS[k]}</svg>`;
+window.stars = (el,n,seed)=>{ let s=seed||7; const rnd=()=>{s=(s*1103515245+12345)%2147483648; return s/2147483648;};
+  for(let i=0;i<n;i++){ const d=document.createElement('div'); d.className='star';
+    const sz=rnd()<0.82?1:2; d.style.width=sz+'px'; d.style.height=sz+'px';
+    d.style.left=(rnd()*100).toFixed(2)+'%'; d.style.top=(rnd()*100).toFixed(2)+'%';
+    d.style.opacity=(0.12+rnd()*0.72).toFixed(2); el.appendChild(d);} };
+</script>
+<script>
+stars(document.getElementById('st'),190,11);
+const set=[['radar','RADAR','#7fd3ff'],['oxy','OXYGEN','#7fe0c0'],['shield','SHIELD','#9db8ff'],
+           ['anchor','ANCHOR','#b79bff'],['plasma','PLASMA','#ff9b6a'],['adren','ADREN','#ffd07a'],
+           ['emp','EMP','#ff7d7d'],['bot','REPAIR','#8fe0ff']];
+const lit=new Set(['radar','plasma']);
+const draw=el=>{ el.innerHTML=set.map(([k,n,c])=>`<div class="slot${lit.has(k)?' lit':''}"><i style="color:${c}">${icon(k,19)}</i><span>${n}</span></div>`).join(''); };
+draw(document.getElementById('g1')); draw(document.getElementById('g2'));
+</script>
+</body></html>
