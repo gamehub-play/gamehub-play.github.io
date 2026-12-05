@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07080a">
+<title>المكتب ٧</title>
+<style>
+:root{
+  --ink:#e8dcc2; --ink-dim:#a89a80; --ink-faint:#6d6252;
+  --paper:#e7ddc6; --paper-2:#d9cdb2; --paper-ink:#2a2318; --paper-ink-dim:#5b4f3c;
+  --lamp:#ffb15c; --lamp-hot:#ffd9a0;
+  --red:#c2382c; --red-ink:#7d1d16; --green:#3f7a52; --green-ink:#1f4630;
+  --bg:#07080a; --bg-2:#0d0f12; --panel:#111418; --panel-2:#171b20;
+  --line:#262b31; --line-2:#333a42;
+  --warn:#e0a33c; --ok:#4f9d68;
+  --r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
+body{
+  font-family:"SF Arabic","Geeza Pro","Al Bayan","Segoe UI","Tahoma",system-ui,sans-serif;
+  font-size:16px; line-height:1.5;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  overscroll-behavior:none;
+}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea{font-family:inherit}
+#app{--ph:336px;position:fixed;inset:0;overflow:hidden;background:
+  radial-gradient(120% 90% at 50% 8%, #14161a 0%, #0a0b0e 45%, #05060700 100%),
+  linear-gradient(#0a0b0e,#050506);
+}
+
+/* ---------- scene layers ---------- */
+.scene{position:absolute;inset:0;overflow:hidden}
+.wall{position:absolute;inset:0;background:
+  linear-gradient(180deg,#0e1014 0%,#0b0d10 42%,#080a0c 100%);}
+.wall::after{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(90deg,#0c0e11 0 44px,#0a0c0f 44px 46px,#0d1013 46px 92px);
+  opacity:.55;}
+.cabinets{position:absolute;left:0;right:0;top:0;height:56%;
+  background:
+   repeating-linear-gradient(90deg,#121519 0 58px,#0c0f12 58px 62px),
+   linear-gradient(180deg,#0d1013,#0a0c0f);
+  opacity:.85;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%);
+          mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%);
+}
+.cabinets::after{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,#0a0c0f 0 34px,#151a1f 34px 36px);
+  opacity:.5}
+.lampwire{position:absolute;top:-10px;left:50%;width:2px;height:76px;background:linear-gradient(#1a1d21,#2a2f36);transform:translateX(-50%)}
+.lamp{position:absolute;top:64px;left:50%;width:78px;height:30px;transform:translateX(-50%);
+  background:radial-gradient(120% 160% at 50% 0%,#2b2f36,#14171b 70%);
+  border-radius:6px 6px 40% 40%/6px 6px 60% 60%;
+  box-shadow:0 0 24px #000 inset, 0 2px 0 #343a42 inset;}
+.lamp::after{content:"";position:absolute;left:50%;top:26px;width:46px;height:10px;transform:translateX(-50%);
+  background:radial-gradient(closest-side,#ffe6b8,#ffbf6e 60%,#c98a3c00);border-radius:50%;filter:blur(1px)}
+.cone{position:absolute;top:86px;left:50%;width:min(760px,120vw);height:74%;
+  transform:translateX(-50%);
+  background:radial-gradient(50% 100% at 50% 0%,rgba(255,190,115,.26) 0%,rgba(255,180,105,.17) 22%,rgba(255,172,92,.08) 46%,rgba(255,160,80,.02) 64%,rgba(255,160,80,0) 80%);
+  clip-path:polygon(40% 0,60% 0,96% 100%,4% 100%);
+  mix-blend-mode:screen; pointer-events:none;
+  animation:flick 7.5s infinite steps(1,end)}
+@keyframes flick{0%,96%{opacity:.92}97%{opacity:.72}98%{opacity:.96}99%{opacity:.62}100%{opacity:.9}}
+.floor{position:absolute;left:0;right:0;bottom:0;height:46%;
+  background:linear-gradient(180deg,#0b0d10 0%,#0f1216 30%,#0a0c0f 100%)}
+.floor::before{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(90deg,#0a0c0f 0 70px,#0d1014 70px 72px);opacity:.4}
+
+/* desk */
+.desk{position:absolute;left:-4%;right:-4%;bottom:0;height:42%;
+  background:
+    radial-gradient(90% 70% at 50% 0%,rgba(255,178,96,.14),rgba(255,170,90,0) 62%),
+    linear-gradient(180deg,#1b1610 0%,#16120d 40%,#0d0b08 100%);
+  border-top:1px solid #2a2118;
+  box-shadow:0 -22px 60px rgba(0,0,0,.75), 0 -1px 0 rgba(255,190,120,.10) inset;}
+.desk::after{content:"";position:absolute;inset:0;opacity:.16;
+  background-image:var(--grain);background-size:180px 180px}
+
+/* atmosphere overlays */
+.vignette{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(110% 78% at 50% 46%,transparent 34%,rgba(0,0,0,.55) 72%,rgba(0,0,0,.92) 100%)}
+.grain{position:absolute;inset:-40px;pointer-events:none;opacity:.045;
+  background-image:var(--grain);background-size:200px 200px;
+  animation:grainmove 1.1s steps(3,end) infinite}
+@keyframes grainmove{0%{transform:translate(0,0)}33%{transform:translate(-6px,4px)}66%{transform:translate(5px,-5px)}100%{transform:translate(0,0)}}
+.dust{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.mote{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(255,214,160,.5);filter:blur(.4px);
+  animation:float linear infinite}
+@keyframes float{0%{transform:translate3d(0,0,0);opacity:0}
+  12%{opacity:.55}88%{opacity:.35}100%{transform:translate3d(18px,-160px,0);opacity:0}}
+
+/* ---------- top bar ---------- */
+.topbar{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:8px;
+  padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+.tb-btn{display:flex;align-items:center;gap:5px;padding:7px 9px;white-space:nowrap;flex:0 0 auto;border-radius:10px;
+  background:rgba(18,22,27,.72);border:1px solid var(--line);color:var(--ink-dim);font-size:13px;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.tb-btn:active{transform:scale(.97)}
+.tb-spacer{flex:1}
+.shiftpill{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;white-space:nowrap;flex:0 0 auto;
+  background:rgba(18,22,27,.72);border:1px solid var(--line);font-size:13px;color:var(--ink-dim)}
+.shiftpill b{color:var(--ink);font-weight:600}
+.clockbox{display:flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:84px;padding:5px 10px;border-radius:10px;background:rgba(18,22,27,.72);border:1px solid var(--line)}
+.clockbar{width:80px;height:5px;border-radius:3px;background:#1b1f24;overflow:hidden}
+.clockbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#e0a33c,#c2382c);transition:width .4s linear}
+.clocknum{font-size:12px;color:var(--ink-faint);font-variant-numeric:tabular-nums}
+
+/* ---------- applicant ---------- */
+.stage{position:absolute;left:0;right:0;top:calc(56px + env(safe-area-inset-top));bottom:calc(var(--ph) + 146px + var(--extra,0px));display:flex;align-items:flex-end;justify-content:center;pointer-events:none;transition:bottom .28s cubic-bezier(.2,.9,.25,1)}
+.applicant{position:relative;width:min(300px,62vw);height:100%;max-height:420px;display:flex;align-items:flex-end;justify-content:center;
+  animation:appIn .7s cubic-bezier(.2,.9,.25,1)}
+@keyframes appIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.fig{position:relative;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.fig svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 22px rgba(0,0,0,.8))}
+.fig .breathe{animation:breathe 5.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes breathe{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-2px) scaleY(1.008)}}
+.rim{position:absolute;left:50%;bottom:0;width:min(320px,66vw);height:70%;transform:translateX(-50%);
+  background:radial-gradient(60% 70% at 50% 20%,rgba(255,178,96,.18),rgba(255,170,90,0) 72%);
+  mix-blend-mode:screen;pointer-events:none}
+.appname{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.5px;
+  color:rgba(232,220,194,.35);white-space:nowrap}
+
+/* ---------- documents strip ---------- */
+.papers{position:absolute;left:0;right:0;bottom:calc(var(--ph) + 12px);z-index:14;
+  display:flex;flex-wrap:wrap-reverse;align-content:flex-end;justify-content:flex-start;align-items:flex-end;
+  gap:10px;padding:0 14px 6px;overflow:visible;transition:bottom .28s cubic-bezier(.2,.9,.25,1)}
+.papers::-webkit-scrollbar{display:none}
+.paper{position:relative;flex:0 0 auto;width:clamp(100px,27vw,188px);height:clamp(112px,14vh,150px);border-radius:5px;padding:8px 9px;overflow:hidden;
+  background:linear-gradient(168deg,var(--paper),var(--paper-2));color:var(--paper-ink);
+  box-shadow:0 8px 20px rgba(0,0,0,.65), 0 1px 0 rgba(255,255,255,.45) inset;
+  transition:transform .16s ease, box-shadow .16s ease;
+  animation:paperIn .45s cubic-bezier(.2,.9,.25,1) backwards}
+.paper:nth-child(1){transform:rotate(-1.4deg)}
+.paper:nth-child(2){transform:rotate(.9deg)}
+.paper:nth-child(3){transform:rotate(-.6deg)}
+.paper:nth-child(4){transform:rotate(1.2deg)}
+.paper:nth-child(5){transform:rotate(-1deg)}
+@keyframes paperIn{from{opacity:0;transform:translateY(26px) rotate(-3deg) scale(.94)}}@keyframes stampIn{0%{opacity:0;transform:rotate(-11deg) scale(2.2)}70%{opacity:.95;transform:rotate(-11deg) scale(.94)}100%{opacity:.9;transform:rotate(-11deg) scale(1)}}.paper.stamped .stamp{animation:stampIn .5s cubic-bezier(.2,.9,.25,1) both}
+@keyframes stageSwap{0%{opacity:.35;filter:brightness(.6)}100%{opacity:1;filter:none}}
+.stage.swap{animation:stageSwap .5s ease-out both}
+.typing{display:inline-flex;gap:5px;align-items:center;padding:10px 14px}
+.tdot{width:6px;height:6px;border-radius:50%;background:#8a929b;animation:tdot 1s infinite ease-in-out}
+.tdot:nth-child(2){animation-delay:.15s}.tdot:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+
+@keyframes lampFlicker{0%,100%{opacity:1}46%{opacity:.96}48%{opacity:.8}51%{opacity:.98}68%{opacity:.9}71%{opacity:1}}
+@keyframes lampSway{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(2px) rotate(.6deg)}}
+.cone{animation:lampFlicker 8s infinite ease-in-out}
+.lamp{animation:lampSway 11s infinite ease-in-out}
+.paper:hover{transform:translateY(-5px) rotate(0deg)!important;box-shadow:0 16px 32px rgba(0,0,0,.72),0 1px 0 rgba(255,255,255,.45) inset}
+.slamb{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);font-size:clamp(30px,9vw,54px);font-weight:900;padding:4px 20px;border:6px solid currentColor;border-radius:10px;z-index:32;pointer-events:none;letter-spacing:0;text-shadow:0 4px 18px rgba(0,0,0,.6);animation:slamIn .6s cubic-bezier(.2,.9,.25,1) both}
+.slamb.good{color:#2f8a5b}.slamb.bad{color:#c2382c}
+@keyframes slamIn{0%{opacity:0;transform:translate(-50%,-50%) scale(2.6) rotate(-14deg)}60%{opacity:1;transform:translate(-50%,-50%) scale(.92) rotate(-7deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-8deg)}}
+.paper::after{content:"";position:absolute;inset:0;border-radius:5px;pointer-events:none;opacity:.42;
+  background-image:var(--grain);background-size:140px 140px;mix-blend-mode:multiply;opacity:.2}
+.paper:active{transform:scale(.98) rotate(0deg)}
+.paper .ph{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px}
+.paper .pt{font-size:10.5px;font-weight:700;letter-spacing:.4px;color:#4a3d2b}
+.paper .pn{font-size:8px;color:#8a7c63;font-variant-numeric:tabular-nums}
+.paper .row{display:flex;justify-content:space-between;gap:5px;font-size:10.5px;line-height:1.34;
+  border-bottom:1px dotted rgba(60,50,35,.22);padding:1px 0}
+.paper .row:last-child{border-bottom:0}
+.paper .k{color:#6d6047;white-space:nowrap;flex:0 0 auto;letter-spacing:0;text-rendering:optimizeLegibility}
+.paper .v{font-weight:700;text-align:left;direction:ltr;unicode-bidi:isolate;max-width:84px;font-variant-numeric:tabular-nums;overflow:hidden;white-space:normal;word-break:break-word;font-size:10.5px}
+.paper .v.ar{direction:rtl;text-align:right}
+.paper .stamp{position:absolute;left:6px;bottom:6px;transform:rotate(-11deg);font-size:9px;font-weight:800;
+  padding:2px 6px;border:1.5px solid var(--red-ink);color:var(--red-ink);border-radius:3px;opacity:.9;letter-spacing:1px}
+
+/* ---------- dialogue panel ---------- */
+.panel{position:absolute;left:0;right:0;bottom:0;height:var(--ph);z-index:18;overflow:hidden;
+  background:linear-gradient(180deg,rgba(13,16,19,.86),rgba(8,10,12,.97));
+  border-top:1px solid var(--line);
+  box-shadow:0 -14px 40px rgba(0,0,0,.6);
+  display:flex;flex-direction:column;
+  transition:height .28s cubic-bezier(.2,.9,.25,1)}
+.panel.collapsed{height:52px}
+#app.pcollapsed{--ph:52px}
+.panel-grip{display:flex;align-items:center;justify-content:center;gap:10px;height:26px;flex:0 0 auto;color:var(--ink-faint);font-size:11px}
+.panel-grip::before{content:"";width:38px;height:3px;border-radius:2px;background:#2b3138}
+.log{flex:1 1 auto;min-height:0;overflow-y:auto;padding:4px 12px 8px;display:flex;flex-direction:column;gap:8px;
+  scrollbar-width:thin;scrollbar-color:#2a2f35 transparent}
+.log::-webkit-scrollbar{width:5px}
+.log::-webkit-scrollbar-thumb{background:#2a2f35;border-radius:3px}
+.msg{max-width:88%;padding:8px 11px;border-radius:12px;font-size:14px;line-height:1.55;
+  animation:msgIn .22s ease backwards}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px)}}
+.msg.them{align-self:flex-start;background:#181d23;border:1px solid #232a31;color:#dcd2bd;border-start-start-radius:4px}
+.msg.me{align-self:flex-end;background:#1d2630;border:1px solid #27323d;color:#cfd9e2;border-start-end-radius:4px}
+.msg .tell{display:block;margin-top:5px;font-size:11.5px;color:#8b7a5e;font-style:italic}
+.msg.narr{align-self:center;background:none;border:0;color:var(--ink-faint);font-size:12px;padding:2px}
+.msg.sys{align-self:center;background:rgba(224,163,60,.08);border:1px solid rgba(224,163,60,.25);color:#e0c48a;font-size:12.5px}
+.qbar{flex:0 0 auto;display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #1b2026;background:rgba(10,12,15,.9)}
+.qin{flex:1;min-height:42px;max-height:96px;padding:10px 12px;border-radius:11px;border:1px solid var(--line-2);
+  background:#0e1115;color:var(--ink);font-size:14px;resize:none;outline:none}
+.qin:focus{border-color:#3d4a57;box-shadow:0 0 0 3px rgba(61,74,87,.18)}
+.qsend{width:46px;border-radius:11px;background:linear-gradient(180deg,#2a333d,#1d242c);border:1px solid #333e49;
+  display:flex;align-items:center;justify-content:center;color:#c9d3dd}
+.qsend:active{transform:scale(.96)}
+.qsend[disabled]{opacity:.4}
+.quickrow{flex:0 0 auto;display:flex;gap:6px;height:36px;align-items:center;padding:0 16px 6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-padding:0 16px;-webkit-mask-image:linear-gradient(to left,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);mask-image:linear-gradient(to left,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%)}
+.quickrow::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:6px 11px;border-radius:20px;background:#141920;border:1px solid #232a32;
+  color:#9aa7b3;font-size:12px;white-space:nowrap}
+.chip:active{background:#1b222a}
+
+/* ---------- HUD / stamps ---------- */
+.hud{position:absolute;left:0;right:0;top:calc(44px + env(safe-area-inset-top));z-index:16;
+  display:flex;justify-content:center;gap:8px;pointer-events:none}
+.meter{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:9px;background:rgba(14,17,21,.75);
+  border:1px solid var(--line);font-size:12px;color:var(--ink-dim);pointer-events:auto}
+.meter b{color:var(--ink);font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:3px}
+.dots i{width:9px;height:9px;border-radius:2px;background:#252b32;box-shadow:0 0 0 1px #31383f inset}
+.dots i.on{background:var(--red);box-shadow:0 0 8px rgba(194,56,44,.7)}
+
+.stampbar{flex:0 0 auto;display:flex;gap:8px;justify-content:center;padding:6px 10px 2px}
+.stamp{flex:1;max-width:170px;padding:12px 8px;border-radius:12px;border:1.5px solid;font-weight:700;font-size:14px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;letter-spacing:.4px;
+  background:rgba(16,20,24,.9);transition:transform .12s ease}
+.stamp small{font-weight:400;font-size:10.5px;opacity:.65;letter-spacing:0}
+.stamp:active{transform:scale(.97)}
+.stamp.ok{border-color:#3f7a52;color:#8fd0a6}
+.stamp.no{border-color:#8c2b22;color:#e09189}
+.stamp.hold{border-color:#7a6231;color:#d9bb7c}
+.stamp[disabled]{opacity:.35}
+
+/* ---------- modals ---------- */
+.modal{position:absolute;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:16px;
+  background:rgba(4,5,7,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.modal.show{display:flex;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0}}
+.sheet{width:min(560px,100%);max-height:88%;overflow-y:auto;border-radius:16px;
+  background:linear-gradient(180deg,#12161b,#0c0f13);border:1px solid #252c34;
+  box-shadow:0 30px 80px rgba(0,0,0,.8);padding:20px}
+.sheet h2{margin:0 0 6px;font-size:20px;font-weight:700;letter-spacing:.2px}
+.sheet p{margin:0 0 12px;color:var(--ink-dim);font-size:14px;line-height:1.7}
+.sheet .btn{display:block;width:100%;padding:13px;border-radius:12px;margin-top:10px;
+  background:linear-gradient(180deg,#26313b,#1a222a);border:1px solid #35414d;font-weight:600;font-size:15px}
+.sheet .btn.primary{background:linear-gradient(180deg,#3a2f1e,#2a2216);border-color:#5b4a2e;color:#f0d9a8}
+.sheet .btn:active{transform:scale(.985)}
+.memo{border:1px solid #3a3126;border-radius:12px;padding:14px;background:
+  linear-gradient(180deg,#1a1712,#141210);margin:10px 0}
+.memo .mh{font-size:11px;letter-spacing:2px;color:#b08a4e;margin-bottom:6px}
+.memo .mb{font-size:14px;line-height:1.8;color:#e4d6b8}
+.rulelist{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.rule{display:flex;gap:10px;font-size:13.5px;line-height:1.7;padding:10px;border-radius:10px;
+  background:#101418;border:1px solid #1e252c;color:#c9c0ad}
+.rule .rn{flex:0 0 auto;width:22px;height:22px;border-radius:6px;background:#1b2229;display:flex;align-items:center;justify-content:center;
+  font-size:11px;color:#8b96a1}
+.rule.dead{opacity:.45;text-decoration:line-through}
+.rule.new{border-color:#5b4a2e;background:#171410;animation:pulseRule 1.4s ease 2}
+@keyframes pulseRule{0%,100%{box-shadow:0 0 0 0 rgba(224,163,60,0)}50%{box-shadow:0 0 0 3px rgba(224,163,60,.18)}}
+
+/* doc zoom */
+.zoomsheet{width:min(430px,100%);max-height:86%;overflow-y:auto;border-radius:14px;padding:0;
+  background:linear-gradient(170deg,var(--paper),var(--paper-2));color:var(--paper-ink);
+  box-shadow:0 30px 80px rgba(0,0,0,.85);position:relative}
+.zoomsheet::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;
+  background-image:var(--grain);background-size:160px 160px;mix-blend-mode:multiply;border-radius:14px}
+.zbody{padding:18px 18px 20px;position:relative;z-index:1}
+.zbody .zh{font-size:12px;letter-spacing:2px;color:#8a7c63;margin-bottom:10px;display:flex;justify-content:space-between}
+.zbody .zrow{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dashed rgba(60,50,35,.35);font-size:14px}
+.zbody .zrow:last-child{border-bottom:0}
+.zbody .zk{color:#6b5d47}
+.zbody .zv{font-weight:600}
+.zbody .znote{margin-top:12px;font-size:12px;color:#7b6d55;line-height:1.7;font-style:italic}
+.zclose{position:absolute;top:8px;left:8px;z-index:2;width:32px;height:32px;border-radius:50%;
+  background:rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;font-size:16px;color:#4a3f2e}
+
+/* feedback flash */
+.flash{position:absolute;inset:0;z-index:35;pointer-events:none;opacity:0}
+.flash.bad{background:radial-gradient(80% 60% at 50% 50%,rgba(194,56,44,.28),rgba(194,56,44,0) 70%);animation:flash .7s ease}
+.flash.good{background:radial-gradient(80% 60% at 50% 50%,rgba(79,157,104,.22),rgba(79,157,104,0) 70%);animation:flash .7s ease}
+@keyframes flash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+
+.toastwrap{position:absolute;left:0;right:0;top:calc(86px + env(safe-area-inset-top));bottom:auto;z-index:36;
+  display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.toast{padding:9px 16px;border-radius:11px;background:rgba(18,22,27,.95);border:1px solid #2c343c;
+  font-size:13px;color:#ddd3bf;box-shadow:0 8px 26px rgba(0,0,0,.6);animation:toastIn .25s ease backwards}
+.toast.bad{border-color:#5c2620;color:#e6a29a}
+.toast.good{border-color:#2c5138;color:#a6d6b6}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}}
+
+/* intro */
+.intro{position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:radial-gradient(90% 70% at 50% 40%,#12151a,#05060700),#050607}
+.introcard{width:min(520px,100%);text-align:center}
+.title{font-size:clamp(30px,9vw,46px);font-weight:800;letter-spacing:2px;margin:0 0 6px;
+  color:#f0e2c4;text-shadow:0 0 30px rgba(255,177,92,.18)}
+.subtitle{font-size:13px;color:#8c8271;letter-spacing:3px;margin:0 0 22px}
+.introcard p{color:#a19683;font-size:14px;line-height:1.9;margin:0 0 18px}
+.introbtn{padding:14px 26px;border-radius:12px;background:linear-gradient(180deg,#3a2f1e,#241d13);
+  border:1px solid #5b4a2e;color:#f2dcae;font-size:16px;font-weight:700;letter-spacing:1px}
+.introbtn:active{transform:scale(.98)}
+.credits{margin-top:16px;font-size:11px;color:#5d564a;letter-spacing:1px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <div class="scene" aria-hidden="true">
+    <div class="wall"></div>
+    <div class="cabinets"></div>
+    <div class="lampwire"></div>
+    <div class="lamp"></div>
+    <div class="cone"></div>
+    <div class="floor"></div>
+    <div class="desk"></div>
+  </div>
+
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="applicant" id="applicant">
+      <div class="rim"></div>
+      <div class="fig" id="fig"></div>
+      <div class="appname" id="appname"></div>
+    </div>
+  </div>
+
+  <div class="dust" id="dust" aria-hidden="true"></div>
+  <div class="papers" id="papers"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="flash" id="flash"></div>
+
+  <div class="topbar">
+    <button class="tb-btn" id="btn-back" type="button" style="display:none">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg>
+      رجوع
+    </button>
+    <button class="tb-btn" id="btn-rules" type="button">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h11l5 5v11H4z"/><path d="M8 9h6M8 13h8M8 17h5"/></svg>
+      القواعد
+    </button>
+    <button class="tb-btn" id="btn-sound" type="button" aria-label="الصوت">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg>
+    </button>
+    <div class="tb-spacer"></div>
+    <div class="shiftpill" id="shiftpill">الوردية <b>١</b></div>
+    <div class="clockbox">
+      <div class="clockbar"><i id="clockbar"></i></div>
+      <div class="clocknum" id="clocknum">٠٠:٠٠</div>
+    </div>
+  </div>
+
+  <div class="hud">
+    <div class="meter" title="مخالفاتك">مخالفات <span class="dots" id="strikes"><i></i><i></i><i></i></span> <b id="strikes-count">٠/٣</b></div>
+    <div class="meter">المطلوب <b id="quota">٠/٠</b></div>
+  </div>
+
+  <div class="panel" id="panel">
+    <div class="panel-grip" id="grip">التحقيق</div>
+    <div class="log" id="log"></div>
+    <div class="quickrow" id="quick"></div>
+    <div class="stampbar hidden" id="stampbar">
+      <button class="stamp ok" id="st-ok" type="button">قبول<small>يصرف</small></button>
+      <button class="stamp no" id="st-no" type="button">رفض<small>يرجع</small></button>
+      <button class="stamp hold" id="st-hold" type="button">احتجاز<small>يُسأل</small></button>
+    </div>
+
+    <div class="qbar">
+      <textarea class="qin" id="qin" rows="1" placeholder="اسأله أي حاجة…" enterkeyhint="send"></textarea>
+      <button class="qsend" id="qsend" type="button" aria-label="ابعت">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12L4 5l3 7-3 7z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="toastwrap" id="toastwrap"></div>
+
+  <div class="modal" id="mRules">
+    <div class="sheet">
+      <h2>دفتر المنشورات</h2>
+      <p>المنشورات سارية من لحظة وصولها. المنشور الجديد يلغي أي بند قبله في نفس الموضوع.</p>
+      <div class="rulelist" id="rulelist"></div>
+      <button class="btn" data-close type="button">تمام</button>
+    </div>
+  </div>
+
+  <div class="modal" id="mMemo">
+    <div class="sheet">
+      <h2>منشور جديد</h2>
+      <div class="memo" id="memoBody"></div>
+      <button class="btn primary" id="memoOk" type="button">استلمت</button>
+    </div>
+  </div>
+
+  <div class="modal" id="mZoom">
+    <div class="zoomsheet">
+      <button class="zclose" data-close type="button">✕</button>
+      <div class="zbody" id="zbody"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="mShift">
+    <div class="sheet">
+      <h2 id="shiftTitle">نهاية الوردية</h2>
+      <div id="shiftBody"></div>
+      <button class="btn primary" id="shiftNext" type="button">الوردية اللي بعدها</button>
+    </div>
+  </div>
+
+  <div class="modal" id="mOver">
+    <div class="sheet">
+      <h2 id="overTitle">تم إنهاء خدمتك</h2>
+      <div id="overBody"></div>
+      <button class="btn primary" id="overAgain" type="button">من الأول</button>
+    </div>
+  </div>
+
+  <div class="intro" id="intro">
+    <div class="introcard">
+      <h1 class="title">المكتب ٧</h1>
+      <p class="subtitle">إدارة تدقيق الملفات</p>
+      <p>
+        أنت المُدقِّق في المكتب السابع، آخر مكتب قبل الصرف.
+        الورق بيوصلك من فوق، والقرار بيطلع منك.
+        المنشورات بتتغير كل شوية، والناس مش دايمًا بتقول الحقيقة.
+      </p>
+      <p style="color:#7f7666;font-size:13px">اسأل أي حاجة. اللي بيكدب بيسيب أثر.</p>
+      <button class="introbtn" id="startBtn" type="button">ابدأ الوردية</button>
+      <div class="credits" id="credits">المكتب ٧ — إصدار أول</div>
+    </div>
+  </div>
+
+</div>
+<script>
+const GRAIN='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAAAAADH8yjkAAAka0lEQVR42gFgJJ/bAKVNyhglMLsdbRMs3tYjey7ZHj9yH8sZcRdElNZJPJ1cNGC+MSAeaf7aoO7ouZl/XHwpmf2v5ZMlPNZUr0361xQnoK6z/ukjL4ryIR+e5JHFsQvstVY7/B5vk0J+y8j+KQFVkOjBuJayRuMLtNfdMPMpAY/yZSkKckiM5+ad287fAwH9bMHXUkLBSHdy5XZsGsxN5odTF0ZWjDUwCThM/b71BwKojB7re9huXbleUJLCi5ZXNpphvDbK8RdTp/KWulgCuaok9h3UVt4DZ/rnSpYXNvHxCJgqmzt8kDe4no9DAiIBYhxhdO/szOARYBeV8NM0+qupX+oWrEn69crkBeS8/OJLrt6YKVPFY/bn1GZb6p7v+qY4X8A/nL1o2fIn6z5wAnbY9MJyjuQw5/wLp7F8N5LnxEmMlsQzamUF+JSosATACjllTO6tvL+g71Z1Zo0ZBS5XyBt9lPD1xzIA+Qne8kO32xDQRCwG4S3if+VomPHPkFYotQFIUURmN7YBErV1FgJg9KVrNEJKJWg8eKK/ykK/euIl9Gl215/mIu+V0qYOpkXHDe1N2w4+dG+AIFjvmm8wSOYX5KIBdmnrpiRCadjVoGrQcKeMwd4UcQYJyIm++J+8wdTFzdAjpfa53RmZV1MENfAiSX566DoMwP8EQmGb8Q11X8dkzp5ITgwJotkZaMLwKTXGtj3jmjRbAQA74BmMx2OMTIl308alAPw7Gj4yQUyqjbwy49EBuLD6b+nLri9kEBDzzrmmB1ZyJ6JQTP46A71ehSg8Hl5y1fAMw0YFX/3WGf4/sois+ZNqrhtuUBM0S0zJ9Df/x0PK5zPXuwTY6N7FpzojHiN3CRbdK1+UMAc4CsicT98N/GIq61aIwk169pgiHDBqKxXLnQrth0UicwAlyO/lfzdyT0036isUAEB3E5tBgN85MiSZYsaFcgAFmuuOoXzzeH4O0p0cC2P/1ymDdNm9dPwRrde5ymUDlSJp/WafY3bucYeXN/1fcvjVHErJG20MSNQaHl7J5qA5KFQAqGFe7xCfwb+p4lY3ASiPKbPXP2rCtp7dLBnyZL7kYqW68g/Sfs8UwBHtIB+DYyCtuYurFoaijZgBIQx3NvPuxYDc/EP+XQSbTXino+u5KGXIUX7QIRH2plLaNSSHK2oxAdco5XQfzZEWjcZYAPn6NcQD4Hue4R771kLQR3qptv35vbolIs7xg2/aVYLhxtxIAsOYnYqgfjN9vKSp8prOUhqRVZ2iKu2gQYhBqO36KbBjl4XfJXi/R8AMOEWFFx4BNATjjWR3mb8JZYjCmKHrMWjvxRPjg2JemvwiAas2WBWNN++tLtb1qqVQbT7bXu21axLvDvXfMjwNy/MCV5L0sSKzxMYXMu7+hvy8o/b991gUt3Gj2mpXHy1L31nIMgAu6JcBKPOmhMgUFyvguJjBHbCSztBU511gOXN1HPMqG1RT+HGEPBkZljGz3qAvTkxI9ck5/I5u8YC5k+W+f+odAmARYNtISfjlXiu3eqP0EOa05puAvGHHqiRTOF7zw3XQmkvvAUpAQ7p+F5cwGYPVrBYJ7cOQGtjMGNFe5IuTboVFgnl/3A+9Hw87vnIawlDxnSxs25RuV6gQ2LzcTy/z7+pWu2Xh0kguARIK0pgmz1xfMPPG/Sz9HF6YxgEGMc8N9QqZrAAhxDZ+aWg5EREsk/QzQzJolqOs2IUKs4OQGLyk85MP0w/fMrHwGG4uk1ffAGeTGwKy+zD7Xv2xhVGRbXb/VDgp+zWntjDNyizYDL5pm4bbV8J360ARsqdP5qVW7eCDdkABq0GN6SYStQAvKQugJi+5JLAg4DBgif5P/kau2NP/WdpdJyT1xhOSJlYePTtMM3pg+54A5+Op9cPlraSmUIQwWB/yIceMSl7CMzzdbe/jFEyBtn+LFbXyIxeC82p2eGZlBOHXU1OkILAB3dOwOyMmyURogADeXz+Og9ccR2OnqmHFrxOvwQ6Alwv4rMYX1fMD41SOlU0qNQ57wn4x/u/URqizFm2OispJowcf+Bjlq3B2uFIBlM6h0KsKstr4C0VifgLIQIaF6djBFwtTn7TB655CKz3ctdXnIfqKjNpBJW4CthxW71emu56UJkVREOe7cCER8BQH1CQBboUfEscuE22XLqqnYWR5HqocBAXErdrG3twMYv3E55Afp+3lLLUZvtgAz+QiB8ZP89M0KvFsTQfaAgQ+LW8+QvEJjXzmXxm7SiuW/+uCGhAFHwcox5+fVPkeobzg8FVKO7lT1fTF54uqlY8fqgdNntt+wMbAd+eRAKSGidhQFZNIS4z/sSv4w2Z3As85qOejMxHytwLEtCrEqqLwKTP9JO1riyw76O1lW7KUoL8CpzWRCpGI4mlyyaR0Z+4eUfTuONj0E4fNZSePZyhb2nbE8JCoJbdnCeb+wL3U6887M5+Lxs34+GsIUt+c7gCY4TXxpb6Dxz+/9sJW4XpJBu9jElBwJ79H5DHFCybnraV39Du7SalxHVznSuBMiNbSfk8NiperVYX7N6Lp9zpOHWz0kj2DZ7rdhXp5MceU1FMdlkkI4q5H4gCSX7jeFNEBbx7P6hYZ5AvEBNGPzRDdHDvKnhyvTJX65Wwy2cojUET34FxXQWtEtC5AGXnHJx9cdqLG5yk3xnKxRev432vhj/ooMiKE5I1pUX99K7x0tK8Ok6kGAJF3LgDXod+Jtb4QA9t7h4kjPOg8dh/9b2zEbPRKZrXK3OY8NbBZVwpL5mFfydgiPqPLZqN1yex9S54eVLL3gQjgt89+uOtGWxHz9ud5hsxKABFRtI0dDpNpJ/2xFiGFktrpRRpu59bANs2Z4AQQ6Mc+pxQ6gjzchpEI/LMmWO6WCnTVXNDW9M2B/sSpqyUDqSGDHxRE4CX8SSEGwj31ouK1Artam2fCRCsIC2vSm7du/WAmynkYNGcd+Yif7gmBWiOm1BTONChiERkJlLoAOJav11CUamDTXR42tBXSBQGdApvLMgcPZFn+iEll0j5KUDYOMyZX++/cHwalSXm1jVYQiDIgsmLmxQobcMoW4Rt6f3IWUVihA+mb1oH9InzHcdOezPgLfCxYV7fCXwOUA64JhiNI/0SKxYo4CS70Vhdn06JUIKyl8SLYjwk0yllf3ux5T/uFLY3sOd89W6snRAX1h8HxDrZCDUk+bYBfvtQ8LM/O/IAQxu8akPIZeJvsCzsdfgaY3XZATneLqF5MjgKT3ADfq2kB8xMEsh6JYSUOq/sfcVCmUuoX0+kZrtLBfDbbGRUDwG5IQe9GczQmVmA+4kgZGRVK+7oQDBiqCwMNKaLlwtXA46HCpYYmsQivGoYLaQxfdVp/4TOsDepJal0EPsn+FFvJg5I9DFTbB2IDZuoJLH+psPrkHM9DYLN37xXN/HHI/r675Qqj94aDCecdvEMVN8B4xPWj+OAXS1XO2yexSTAfLN9D/4lg580UbPSCKA/JXUi7+EOnaMCbVvoyAJcC4rJk8Cul69tPzSkeqZjXvPZGma8OYHHlK0u+1bh74cqFOnRcZzlxgTBggPp06nM5KdAl4UQ6NOvIV2LzL0a/Hc95GL4VB23rmT1F2ixnOrVWu64Fgj56vrb6FrQztgGnkthrBjOtgibXWdDvP+1f2u5ILoc3CVokBaOerP4ZAhQ3aytelOSssZLwxjGk01bqYje6Rtfv62OoTLPKlnVsLDP/QjnHlWYwkcofNnRYh9fpz9x3EwvENhzcc475UcYE1T95m/jnoYbFA5DQXekoFhnkGmM8qDMSrTvHjinWk7Y09kNJOJSRZfIULb7x704PsezWEHyJl71e3xCemmIlvPau192VxLdDFX+2z7cT1FSVEKO41KLf2kYc3hALDeL0AxBGyCOQYpUlswDLsDWzzW1RsPeBl+MQz6Xizuhoc+P5n2sdekqxdTh8kf2I6dPsfz6kWXJfAfDVSYV+SQUDKLpsCrr7h+Cvwfis+N6kHKvxssNsLKW8R36Un8mZfRhU2wBNBESaTbQxVu3LLtSty6sQeGcHE0V23DUKGKIhOD35RdsBW3JLObX+J7JuciWLWgeHiSMWZBjQuYgFphXokKnSiczYotbETcbF0UkCeoLBe2U7LBEZz6bioekA8vCvwngCdLHcLzvw8xyau8TeR6adEUIBT6g14nK2UP4CooGeRYxzf2XCb33l6QbaXCK/rozt0sPgLFfiqQQmvtv0fnDbS9LQtAOstzoaaSvkZcdW00Oxp5Sq/Mgq+uLLetNSs/yoAGioJCjkwsnU/g037Ozf1PJaIeHL+0UEdmbNFJapxus8LnEnBzT+LW7oHGar9xzVR9AZSqSrYQNfjIYsoMSCmMrXGp2bf8Lfg5xnQxpqv+36SLuuZukaoAQi0aUSjHDglQT+w8Tn/6YAtT/RYS0t3tperU0ekMsnDNQfZtpCN8fru54Ru/d2Hyen48iyzPgyyT3WVODSUq+kG41GRo82iF/GfpAjbdk1Xy2ib5O4V5QxN7CXDMd+LVDq6sh3I3Swg+oDZpfYF+1ZT/U799/+WcVYjh4MIU9R0uMChsA8MpqV5yXBwiFBzRLdVcWsFMPfsLy1NWbf2ohxJqc3O8j2J8fNwMWrhtE2mCLtToJVBM/629re+PPLOsMil8IXGlVifKXBAQWdMP5AHVDOCvhjlyH9Czl53/Qe66p7/UW0ohddg6GpAkc/F4DTZorn1KLnX/UE64WPgx2vAuUTDV1IOS3CZpdhDjC74/zHUWBhwr2LFCUihRaCXdWD7qvCMaernmnDIANLQpDgcln6i/noy3tszCG0UqmSa1pT1E9irzkm//pEwvOcri8vNe+/QTgP7YNhYXJWpAv42IJlk/weHmxkF8JgHjYW5ZVrTTDK7bYvGaT9xEAjQL4s6DyuU1dUcDsTKOoCeDgzx7UdNFL+tvrG7NLOV0vRSt8LxKGFQHYM1f/lapUTGp5YoDOxje3nKbLCorlSjZC6JE0KC8py/UjBlrwYi3XCseu/xnuSfSYDONAb/xUgZACsmaCzCl0Kea0HZRttAk/+sL4KsN1Y1FkdAh+gMYLBIPWNTqlTxrI1vmQ3LF3zIQw/lI4l4JiLAoyRt3Spl5LRQ/rq6jX+tPH4OBopEFREIvaGSPJEzCSojavhSFPIcoTr6B352lhqyzkm1nD7tABS30RGBjhtwg4ELO0WaCSlrez4aQN8aLXDNTJAZuHp4SIb8FbMevDxSDz+wyB6dQLIchN8MGYAE+4YzXtwFtOGFU7vCfU1MV9JU6U2wwEkDysnG5TqywNqDF/qaj5q2zgDAy+08WHa3UUnUjvS9aMbunyxls8uElss+una1+aQyUmdQfBsq8bn4EKXIA+//n7hZfQw+6+doaCob+dvQmdn+wLRIIXFS6r/p7Txyg6Rs04kSK84JWk7ft83C+ZQ918LBD/QGNuoptNr+QLlHpQqIvH5kFp12BXWBQftu027xPaN82qtVDRv+ONTXH8II0ykCSUyrTsX8Xh/RWkCl3CCGmMFoKYd1D2bmk9G1XcwP2PxDTG1wBVKfb8ZbPX54ozj7wD5Ozjr+y/PPPj1WHba4R88YSKIuOPweq0dJHH3bsA4Ht0celehbDMq9Ifv60Mm56IyaY+4Ij3z9oNcBQzwEHf/R7pKxqQVvF10COop5m8SkuBHYpugZiHNDFQGuPd3IfQCxsA0g2fBmGLxlRsuNu87c3LpN5qXENXXy89UTxe7BW74MMzuA7EiTeTOOvyOW4urV2ehYr34FZ6hN1Q65xVJmvQqMjkZTSPJDbtyWZNjqfFF1o/RB57CJqII6O6AZQx2AdH8dzNG+wo7vYcw/Rqx2TOKCFDJ+MIM+i/CuJ0TSXf0flrTF+VZ3ejRzscvTqLMuIMV31bTVINWHeQu8pADLvADOOeku3qN8fJAII8mcg5dzDSn8vpsvWUGTU0YujSK7QLGOzEoZzluJJMgdoHu9t+Zdy87fk9AxdT5CMQZbLqo1zFT+t8E4uvB/f6L1kiX+BaO+Z/Va5qkIdgA9nMGWWoTjI5TNov+FDxiTYztPIbKT2tdc/obY+nmlhj6wNTDwV4EF9dM1aU/6vZGsk/ufd3fhjQSZBQ/z8Q9EpIRZ0F9gco1Bmee2vuYsWoukA9uXAb/vJKyqUbn0DqMfZKWmM3+SwKnJY4V+MunPORRqzQ9q1Dk6CHFvltOHtidqGFZB1AUA5kF4lP9C9Qb2Wef9R1aXuWwb/VNAdyFCcmEFB3l7KPZnPL/aFD/uGkGpOuj73jrapbwNQHKWKoKgT/YkXOIrDDpDqxyI+ZU2PnXzF6y4zaIKGJ41sQIfEnEgTb6DZCOYgEbFNOspiUJ9OMd4w7RtIIdTkHgBuJK97F0W0hsFz4lrOgP3n/lKbwDtB11Rx0aP55Yx3cg7Bf6m2R0jFkMIa6PEF+rZYIk0gkUhaEVEt/BGBC7uLJIcRHbyT6ifo81qQoE8opQ7E+PLlCp835HcpZYvy+1zCLX2ofWS1pVb0q4PAm5KQTO1bqtwum3Uh7kBD3BferH41cs5VoiGCs26b3486IWHx+BJglSnWtP28jUHLBj36cVD5kI8WZrxi3QJuD5BP4H1YHNMHJPEZ1cAH5SjGLJ2Usw6Lqh/OMFpeF7JqWYIZ7RHDWPuvUPnCgqGOjiK9jgHaH6itd1/9Gd1M9xChYThKGXuSslStvlWj0ocQz+oJps6Bkf/eghzwMYs6h35wQysyZhCf90mYAwNJu44UhepDl34DQb4H6mCkYJbv4BQ2WlWi+kANKNM1j8qqtrcIw1Ww64DcQcKm8SlPvJVVIsAN9ob/QWkyVd/eYFlC5muUUrlr+FoS+eGizBA/vxptABs6mqYfQXwjfTSh0fCz4Vt19SwZDfUQIOv+uNbP2JcwbFxgv9/f/sBxJNk83VGhoWW2BvMol5O8W0xdIV0EgiXKjOk5lJCb5ipX+EgHuwxYi/mdIJREHJkKV5w+dAEs10AmFPEs0GXSIKLVXfJF9tzSg6QeiKFiGGn9G6Nuu2zxYYWtv829fRKkfiJcmDkEX2yB1Iq8dGp0FkEhiYPHtGjwkCig+f+1atCCg3s67Za5G3lNI2457liTsm+v637UyFUQJQ9FDDS3FpQAaxvSOoYm8VJMIJf+/H7AbpF0VnEuTXmAuUTb2UD1bkRBqIOqVZIskjsR6fVFO3zbArAeIOhMAQ3qW6+4Alw0r9wG4CT3FhQwVajR3hGKrxTHEohGBFKaAEpmQoaGPF/4VqBv8GigmsbAClNJf8MiV+1JRh21P283W4NgIfbQ/xYq/7+u9zNvTt2zjl+moVTSqDIpHNHXhQVzWJTYBUIQ2bMBy02/UX4JMKmiGkPuTWCSMHevThsJqSAzU65sMk5DHfWkyTDWVmTQFnLUDf+qRswIxr6UTxMEU+pAiQIrwr3u/GyTfvvXWz2ybg0aI7nNF5YHPvf8wNzIssE2kT3vJakI10BbLQ+BNe32BPRPea7sUNCuj9mgqYwALIY+su9fRK9+7iCHiXbz0lmozNRqAaRhsin97yiGnpuG1gTKat9+9VGZrL0Tu9+EMBFKSQH97MYSUEtS4oCi6F5VbMhdRYvm6mcNJFCj4ZgQmHn0Au6CXIp516zberU08CbX7i5BSQPqxeY91lHcOPj+c7zWFrD/wXGaGUTqHfvPERgol0NepaXokKoA7s/+IZOSCKfA8VtkAA8/LZipAVhD4Ojl1JXKm1NCytrvESfQuSNexor6Sp4up0bkY/LuRKAJIWl5xTOy4imQy8W8rUPjztmfnjxDbedMJmpPXByY44FeWGZ07hx425TlfZTIt5PgjVKRHjm+EgNDfPmgnAukDyLQgNTXEpLmMkRpTV4YB7oBgx0ZwdOTPbIG6O/pRf3wPBgFbkHSLOCpkqwFR3GyU1+tIYsdOGENLG3s1sxAvRcB6vWFO8lB2i550xPzBSKFb0Ix599BeLh8ttMU4cB4wlExejdwoSWOn6GN/v2k7yoeUWNQfxQsFauIZqlIJAXiAA4cAAMHTOgXsMMuzWLn7lkm0dvhA/CvhKzE/siLHMUmEuq95jlKYYvjQTqoKFjNzk5uzvojhZOn9Ba0Vr/KtgquT2F1gdWeQmIucPCfbSLNN2RhnSea2c+9TKHQSlE9xnAHGrBg0wHNj6/L8ywaEGxIXRIf/ANfsyzzT+3Qw78JsX140B8n6z78E0lxqpnXjMDtzrSvSbF5QHS6QefQ9UhnnDc6ZIM37gxbFO5VmTvQmK/Bo+UwDLIKeoJE/CRJsUPgDrSfk9bk6ddQAbhDFd4KdCXqDJSuWNgF1Fvk18Cj5nnAOcpTKQ7lHiNi+yzVxSaiUDLs0qQH7oGtHmOw/LrmZ737HouUHFIpXWkJU8bd+m45Bg9pvCLTzmIOPag/2EyjQEiwfkJJXzzRLAf6edh701/zUGG6WkZ1MRPUrLOYJywa7XMOUtkkH+j2gip21iKvVRDHCm+V2dZrngBRw/D90aRcJb6Frsavm8h5Xn7AGahplSQTHuDDcSSaJrTDYlJiKnAvzvOcf2sE4fzn+5rznCHRu+Qs1VNi0aQzeEpScfxrc2LPr0Clpr0gXS2APfNs7kbz7YU35hMPqYRzyZ9c1JgL/0Sv5WkpJDFIMaF+PDHrPKaYesfRpn4QLZMjnRxkkJpwKUMpNNq7/LuCFOuhl+LFcQalMLa3Q7eeVzWIdpEFE5NIBYECPqqn4OwuAUyx2uuBj4pDkeH/iYbvlOJ0BuOowup7Jq8KBRYtv8pPzl9177aR9YN2m/pxoLUPJgImSjsiAAuSjSNRaYxOzxiq+aDGD6WihosNlgICoWQAj54IGMDtKKFYpF7GprfEsOikP507kB3tYdNf8Vz0X8+1lKzkPXjogrejvrujJdbkYIL6h2oHQ/GNZcES/092zQmmlJ7fBVABWwaqs8a+E2PKtLGIkD/NcbQqja1yLdernIS9qFvpgu4QilOsr95Vk9uxJ6B00aku6lHXh75YLw48Y7d1+7OrLrSh7ZbiPj8kIzBNfRfz514a9vpi7hXakhpwk4gNJZrwMHhZgv+e0A40TpJ5KZbb0y7/3kRWY7BcZC01sfDotHpF0QyGCvELfTADqGtw4RcuhHiuK4NnkUiQpRCvAm501qt9Tx4iPVV3spoy8mO1EWwD35BpQ1Ag/wNZNdv+BFJa4CzshK2utAv+zRje7YpK9QD+jBXEnGNZ+1VMJzqMzolrl2F0mv2yLJn42kVTJ/6/nzzeDNhWQC0EuaTgElO3qBGCLBek6YIrDdQ7cBZtJPk3HQ7ptutw8+Ki66FTD52XgEANwUFJBc0i5EfzRH4gB5GnMFeU7BTFDL9Y4CdqGb+RG630DmQqkD+kwErPTLvg78Fz/wJy3MpHeF5Sjj452x+W/cJtM/sEDYanpxe3GuC82MkhwH1pnHmVbx6O2SzRQx7gClXw76WXaKvTioA7SyxjmtqaicSFoLIOygcDUBv27RhKmBDSaHuCXDgwmx1QyXggi8GR556jCtJIKyMkkn6uZ4W4yu8oDRZSsMHUrgr17R0pfbYgEvQ0GC4lkCDbqjCR4CNydrgd1w4Wk9j3K+gBoA+TX5Vwtz5jC5InUpMnJ5K7F8+rAboxvMLj49JylTVhEolY+g+Y9ON6R7LRcfTcbDqckQjgHcG4rVwgfI/bGvb5UZ+ERqiB9F5SAmohBY9v4ZAAzH1+C2COdIElDtoIjvCpOusgkiJeIC1Tn1Lj2JBscveMpxPaYA1FQEKlp3c1mmrsgesd5B/mWbA2es02nmdp4VrcZ10MUnLjE2nz/4GCwQaRJAdNfKeomwTK3qWOWH7gQS09UFgpLUuEDVTDjSgkhqVbGBNwiH9QqEh3ifS/3xeP6BvpVWW6PV7fl/gE75QlTGoa2wgCXl/5WO1ByMy8Xwrsu4IP92rqIKQg+U4Ub1GSU6/PclWhMBrv8bPcnDHD4BcLDpBCP5DIi+XNcRCw57w4PPBuZ3FpVmFIGz1uD5thFFqHYZzhq5VuNjSvudxf0v/jOJA89CmSAZfqYfI4/VvGjvAS8pBkr3JlO3Wd0cfZ40ZDNnN9l7IhYlly/8qybqAHH4ilv5O2vwJtSCJDwztvxy8Sj0vINN/kAZU2f+TXL1iO8DN8uGeJE2lRmAVHpG60TwBEhrsJ6SGqLtI3XGguZPgzpGfm7mVTWg6aXBXF9Oj84G9zAhKthScjV0eBilLAK1zivXGAXHAr7TrYPwChY6OilQklwnZ0GyY6fVbyHQDbwWAvCOAA/aA5uT+q/iHuzOSi8p8GmKpHne1KlBLY6U1GTjdmB/3YMnertNRfCrNxEx6ThjGVlqvACQiwKeA1UARZq+fp4kDA2ZrOKGmFLBunUt6zQ7b4MQmvr41/AJtJAQ7Rv5yQGktWUsCfO3f1IsyA+/wzQWEsTnCUsWsD8tVGIsie3SrkldtwM8IOE1p12pTO0Xbkg1JsG4+ymkWEn8A4Xi+eZkBosr2cK2LGAWBWQ/mS9fO7HPE5NTAltXhJXg72i7AeLvfyuRjqU0DnNQzUfrcp05jcHS7E4CPmywPjGaX3LrDlnle2423N+VFpNwYILAFcv0hCZ8z1HxKgSv8gAjbcfZnr26p2wEJvwmYLryB2NqH6NQQr1FtWDvW60jpvZmlPYeGh/tpydZt8a7I2vh6431SGlKK8/dFh7QRhdKhdc37d7Wp86PH2FDs2OxFLG6XJndbaI9j/vSqZVy6bUB2/xUbKK9VWes/1HJAAbgkFw3qvvX3wZNjDnMfOoIn1Sf4B/DiWHW4FhGKmyILzYgXdP3Fz9nk3GykNvXUUy794gRReRXdwsnqm9Ynj7HtV7518oa1LmCubElS8Q/r+xlAJFfwRtmEURTCMcLVHE531oG0foVbfMqbj7PJu1wFelYx/Yq2pfvFsu8eoX8HzxKrQf46MqV3W4QBnvtMUEtEnMvRL/SDbg41exf0l454i/3tL4xL12572f1SvBfaat75QHUxmTKPtD2poXnEslDCmdF4QDBFbcPOk2Y4BvMdhq0Q8SDlMEBzCi3ur4BdYzNItO1Pn1fG4SVncdrNCcJnl6zmxtYLyS/7As2ESR8PC1L6YvGUW8yVsMpMqYkV9gHGDUCa9Zm4wbQVkrCTsjZuHRi1LTgRZ8sWcHytcarEMTfK10Jb/+2gfxcpGbdoB42udg3KS8LmC4+52T7jeoWmNVTUCxEW0OXLJxx1fl84FhzshPELuXhn69Q60HVIAuOZ3cNBMb59J6FLRRrWDbqlO8WAzHuzTPYerwF0/A03w/sYl4E2G/xLKyDDAnTykAg2f+X+iIWWZWT2t9aYa2A/HDb1W10eJqblkpSI13wBJ5xXfBAPyf4ouF6LU2fNehuJiZ9wAI73wTXw8TCT02Syp9D9C+8iEbojxOm001ZQxjVrx3AjpqN47jaDiDQJPWwIGkr5pt1ikQafkzrndApXUhqf0xCB0sUww8TW9F91MvyjFPE/l/GLWJyg1axyD1MKRJUHtkBJ03cDCP8qu8VQ/T5uhlmvNQv9uWX15jOkhpp/h8OJVvO3s4V8dPblc67WRyU3ccuHU9lipMVEBZQntWXQR5GYi7Pe4nO60PElCFuqTGCiNZOcsyv+gb5Hs1Z+3eiMmBrABwGoiWQ1ionO69qSlpw1kmzXMPaACjWHws7Q186maV6DzhiY88UL/W+GFwoJg3JOXu3gQzvg9+ZwRzJLtdDNsyPywXDHWZ8dghiWZ60PAouMrMi5Q4RYKejTAUqBsrWWwCyboFfquHW7z93Jo9Y9Ln35fx8Ap9pFc2thtdLttZKt2X4q9OtEmxD6x8uXMJF3rkeg3RveKYGNfnXqgW00PqrYq5cdaT7uf881nMG+zvoz/0kNbZVFd9ii/S7WkaIoawC9pv4zvTGXnU/otFIF2iF7Jfaxi7z2wwkX8cOHsyLUTcAIfYvbObKBG+93sK/Hh70krEYP6h4c+m+mqMj4Bf2lKKLK3His/7gRhFqb7xxN/ebSjJOBHhwRmAs6e20uj3gAMFNljQeL8vlCEhCCX+KVnTyAfkS+CPMq3ZJ3TtOPKOJ1MgccR2kEK+iw5kHvVP3w4qSycjxT691ME3TDYjFLpVp66IOI36sS1l0+EWKpaNIjSrV957FtAp1+wL9VOTo/gL969+4T3pQsYKATuoXmsFKXslJqXueizgb2zDO66P7bnCAwQWdSRQooS60A9P0XoqLkM5DRkr1LdFIXIoz40M0UYbDzL9y8wKX/TiI/DMVd7uchwwR2QH22hib7UAk0AYArfkuT/RS2f2g8/j1q2vAwQI2w7PdEZEgbbnPFuXXPGNPb//suvrq2/l5WnoVw6eZY738NY91Ap4KJnLF+cfH5H251pO7r07SaB9dKJlFw/9wgD/kXgG2j14YGqaGuGHArXz1rHfHF0EAAAAASUVORK5CYII=';
+/* ================= المكتب ٧ — بيانات العالم ================= */
+const W = {
+  districts: ['حي الرماد','القطاع الرابع','الضفة الشرقية','سوق الحديد','مستودعات الشمال','خط السكة القديم','حي المصابيح'],
+  stampNo: '٧',
+  today: { d: 14, m: 3, y: 42 }
+};
+
+/* ---------- المنشورات ---------- */
+const RULES = [
+  { id:'valid', no:'١', title:'التصريح لازم يكون ساري', text:'التصريح الساري هو اللي تاريخ النهاردة بين بدايته ونهايته. أي تصريح منتهي = رفض.',
+    test:a => a.permitTo < W.today.d || a.permitFrom > W.today.d, verdict:'reject' },
+  { id:'name', no:'٢', title:'الاسم لازم يطابق', text:'اسم صاحب التصريح لازم يطابق اسم البطاقة حرف بحرف. أي فرق في الحروف = رفض.',
+    test:a => normName(a.permitName) !== normName(a.name), verdict:'reject' },
+  { id:'fee', no:'٣', title:'الرسوم والإيصال', text:'الإيصال لازم يكون مختوم بختم المكتب رقم ٧، ومبلغه ٤٠ أو أكتر. غير كده = رفض.',
+    test:a => a.receiptStamp !== W.stampNo || a.receiptAmount < 40, verdict:'reject' },
+  { id:'rcptname', no:'١٠', title:'منشور ١٠ — اسم الإيصال', text:'الإيصال لازم يكون مكتوب باسم صاحب التصريح. إيصال باسم حد تاني = رفض.', test:a => !!a.receiptName && normName(a.receiptName) !== normName(a.name), verdict:'reject', from: 4 },
+  { id:'age', no:'٥', title:'السن القانوني', text:'أي حد تحت ١٨ سنة مرفوض، مهما كان الورق سليم.',
+    test:a => a.age < 18, verdict:'reject' },
+  { id:'red', no:'٩', title:'الختم الأحمر', text:'أي بطاقة عليها ختم أحمر معناها سابقة. صاحبها بيتحوّل للاحتجاز، مش للرفض.',
+    test:a => a.redStamp === true, verdict:'hold' },
+  { id:'letter', no:'٤', title:'خطاب التوصية', text:'سكان القطاع الرابع لازم معاهم خطاب توصية موقّع. من غير خطاب أو من غير توقيع = رفض.',
+    test:a => a.district === 'القطاع الرابع' && (!a.hasLetter || !a.letterSigned), verdict:'reject', from: 2 },
+  { id:'memo4', no:'٦', title:'منشور ٤ — التصاريح القديمة', text:'كل تصريح صادر قبل ٣ أيام من تاريخ العمل يعتبر منتهي، حتى لو مكتوب إنه ساري.',
+    test:a => (W.today.d - a.permitFrom) > 3, verdict:'reject', from: 3 },
+  { id:'work', no:'٧', title:'منشور ٧ — شهادة العمل', text:'أي حد شغال في مستودعات الشمال لازم معاه شهادة عمل مختومة.',
+    test:a => a.district === 'مستودعات الشمال' && !a.workCert, verdict:'reject', from: 3 },
+  { id:'zone', no:'٨', title:'منشور ٩ — الضفة الشرقية', text:'التصاريح السارية للضفة الشرقية بس. أي منطقة تانية في التصريح = رفض.',
+    test:a => a.permitZone !== 'الضفة الشرقية', verdict:'reject', from: 4 }
+];
+
+function normName(s){ return (s||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim(); }
+
+const S = {
+  shift: 1, idx: 0, queue: [], activeRules: [], strikes: 0, correct: 0, wrong: 0, quota: 0, done: 0,
+  clock: 0, clockMax: 0, timer: null, cur: null, asked: 0, revealed: [], contradicted: [], busy: false,
+  sound: true
+};
+
+const SHIFTS = [
+  { n:1, title:'الوردية الأولى', people:6, quota:4, time:210, rules:['valid','name','fee','age'],
+    line:'أول يوم. الورق بيعدي من هنا. اقرا البطاقة، واقرا التصريح، ولو فيه فرق ارفض.' },
+  { n:2, title:'الوردية التانية', people:7, quota:4, time:240, rules:['valid','name','fee','age','letter'],
+    line:'وصل منشور ٤: سكان القطاع الرابع محتاجين خطاب توصية موقّع.' },
+  { n:3, title:'الوردية التالتة', people:7, quota:4, time:260, rules:['valid','name','fee','age','letter','memo4','work','red'],
+    line:'منشور ٦ ومنشور ٧ نازلين. التصاريح القديمة بقت مرفوضة، ومستودعات الشمال عايزة شهادة عمل.' },
+  { n:4, title:'الوردية الرابعة', people:7, quota:4, time:280, rules:['valid','name','fee','age','letter','memo4','work','zone','red','rcptname'],
+    line:'منشور ٩: التصاريح للضفة الشرقية بس. الباقي يرجع.' },
+  { n:5, title:'الوردية الخامسة', people:8, quota:5, time:300, rules:['valid','name','fee','age','letter','memo4','work','zone','red','rcptname'],
+    line:'اللجنة عايزة أرقام. متسيبش حد يعدي بالغلط، ومترفضش حد سليم.' }
+];
+
+/* ---------- الشخصيات ---------- */
+/* كل شخص: بياناته (اللي في الورق) + persona + lies (اللي بيقوله بالباطل) + flavor (حقائق إضافية) */
+const CAST = [
+ { id:'k1', shift:1, name:'كريم صابر', age:31, dob:11, district:'حي الرماد', permitZone:'حي الرماد',
+   permitName:'كريم صابر', permitFrom:12, permitTo:20, receiptAmount:40, receiptStamp:'٧',
+   job:'منجد', employer:'ورشة الحاج فتحي', reason:'نقل شغل الورشة', dest:'سوق الحديد',
+   persona:'متعجل', intro:'السلام عليكم. أنا مش فاضي كتير، الشغل مستنيني.',
+   secret:'الشغل اللي في الكراتين مش بتاعه.',
+   flavor:[{t:'work',a:'منجد من ١٢ سنة، وشغلي كله في الورشة اللي في آخر الشارع.'},
+           {t:'family',a:'مراتي وولدين، ساكنين معايا في نفس البيت.'}] },
+
+ { id:'k2', shift:1, name:'نادية فؤاد', age:26, dob:16, district:'الضفة الشرقية', permitZone:'الضفة الشرقية',
+   permitName:'ناديه فؤاد', permitFrom:10, permitTo:18, receiptAmount:40, receiptStamp:'٧',
+   job:'ممرضة', employer:'مستشفى الضفة', reason:'وردية ليلية في المستشفى', dest:'الضفة الشرقية',
+   persona:'هادية', intro:'مساء الخير. أنا مستعجلة على الوردية.',
+   secret:'الاسم في التصريح مكتوب غلط، وهي عارفة.',
+   lies:{name:'نادية فؤاد'},
+   flavor:[{t:'job',a:'ممرضة في مستشفى الضفة من ٤ سنين.'},
+           {t:'fear',a:'أخاف أتأخر على الوردية، المسؤول بيعمل مشاكل.'}] },
+
+ { id:'k3', shift:1, name:'سمير الديب', age:44, dob:78, district:'سوق الحديد', permitZone:'سوق الحديد',
+   permitName:'سمير الديب', permitFrom:2, permitTo:9, receiptAmount:40, receiptStamp:'٧',
+   job:'بائع سجائر', employer:'نفسه', reason:'الشغل في السوق', dest:'سوق الحديد',
+   persona:'وقح', intro:'أيوه؟ أنا واقف من ساعة.',
+   secret:'التصريح خلص من يومين وهو عارف.',
+   flavor:[{t:'money',a:'الشغل واقف. مفيش دخل من أسبوعين.'},
+           {t:'opinion',a:'المكتب ده بياخد فلوس وبيطول الورق على الفاضي.'}] },
+
+ { id:'k4', shift:1, name:'هالة منصور', age:19, dob:07, district:'حي المصابيح', permitZone:'حي المصابيح',
+   permitName:'هالة منصور', permitFrom:13, permitTo:21, receiptAmount:25, receiptStamp:'٧',
+   job:'خياطة', employer:'مصنع المصابيح', reason:'الشغل في المصنع', dest:'حي المصابيح',
+   persona:'خجولة', intro:'لو سمحت… أنا أول مرة أطلع تصريح.',
+   secret:'دفعت ٢٥ وباقي المبلغ راح مع الوسيط.',
+   lies:{money:'دفعت الأربعين كاملة في الخزنة.'},
+   flavor:[{t:'family',a:'أبويا متوفي وأنا اللي بصرف على البيت.'},
+           {t:'fear',a:'خايفة أرجع من غير شغل.'}] },
+
+ { id:'k5', shift:2, name:'عماد شلبي', age:35, dob:07, district:'القطاع الرابع', permitZone:'القطاع الرابع',
+   permitName:'عماد شلبي', permitFrom:12, permitTo:22, receiptAmount:40, receiptStamp:'٧',
+   hasLetter:true, letterSigned:false, job:'سباك', employer:'مقاولات النيل', reason:'شغل سباكة في عمارة', dest:'القطاع الرابع',
+   persona:'مرتبك', intro:'أنا معايا كل حاجة… أظن.',
+   secret:'الخطاب كتبه هو، والتوقيع مش توقيع صاحب الشغل.',
+   flavor:[{t:'letter',a:'الخطاب من صاحب الشغل، بس هو مسافر ومشى بسرعة.'},
+           {t:'work',a:'سباك، بشتغل بالأجر اليومي.'}] },
+
+ { id:'k6', shift:2, name:'فاطمة الزيات', age:52, dob:90, district:'القطاع الرابع', permitZone:'القطاع الرابع',
+   permitName:'فاطمة الزيات', permitFrom:11, permitTo:19, receiptAmount:60, receiptStamp:'٧',
+   hasLetter:true, letterSigned:true, job:'موظفة أرشيف', employer:'إدارة السجلات', reason:'الرواح للشغل', dest:'القطاع الرابع',
+   persona:'رسمية', intro:'الورق كامل. أرجو السرعة.',
+   secret:'بتشوف ملفات ناس في الشغل ومبتقولش.',
+   flavor:[{t:'job',a:'موظفة أرشيف من ٢٠ سنة، كل الورق بيعدي على إيدي.'},
+           {t:'opinion',a:'التدقيق مش بيغلط. الناس هي اللي بتغلط.'}] },
+
+ { id:'k7', shift:2, name:'مجدي الشامي', age:29, dob:13, district:'الضفة الشرقية', permitZone:'الضفة الشرقية',
+   permitName:'مجدي الشامي', permitFrom:13, permitTo:21, receiptAmount:40, receiptStamp:'٣',
+   job:'سائق توك توك', employer:'نفسه', reason:'الشغل بالتوك توك', dest:'الضفة الشرقية',
+   persona:'متفلسف', intro:'الحكاية كلها إن الختم اتغير الشهر ده، صح؟',
+   secret:'الإيصال مختوم بختم مكتب تاني.',
+   lies:{money:'الختم ده ختم المكتب، أنا واقف عليه.'},
+   flavor:[{t:'money',a:'التوك توك بيجيب بالعافية حق البنزين.'},
+           {t:'prior',a:'اتقبض عليّ مرة في مشاجرة، بس مفيش حكم.'}] },
+
+ { id:'k8', shift:2, name:'سلمى رفعت', age:17, dob:09, district:'حي الرماد', permitZone:'حي الرماد',
+   permitName:'سلمى رفعت', permitFrom:12, permitTo:20, receiptAmount:40, receiptStamp:'٧',
+   job:'صبية قهوة', employer:'قهوة الرماد', reason:'الشغل في القهوة', dest:'حي الرماد',
+   persona:'خائفة', intro:'أنا… عندي ورق. كل حاجة مكتوبة.',
+   secret:'عندها ١٧ سنة وبتحاول تعدي.',
+   lies:{age:'عندي ١٩ سنة. أهو البطاقة.'},
+   flavor:[{t:'family',a:'أبويا مريض وأنا اللي بشتغل.'},
+           {t:'fear',a:'لو رجعت من غير تصريح مش هرجع البيت.'}] },
+
+ { id:'k9', shift:2, name:'حاتم العدل', age:38, dob:04, district:'حي المصابيح', permitZone:'حي المصابيح',
+   permitName:'حاتم العدل', permitFrom:13, permitTo:23, receiptAmount:40, receiptStamp:'٧',
+   job:'كهربائي', employer:'ورشة العدل', reason:'شغل برة', dest:'حي المصابيح',
+   persona:'ودود', intro:'تحياتي. الدنيا ماشية؟',
+   secret:'مفيش. الراجل سليم فعلاً.',
+   flavor:[{t:'work',a:'كهربائي من ١٥ سنة، والناس بتطلبه بالاسم.'},
+           {t:'opinion',a:'أنا عارف إن الشغل ده صعب، بس إنت بتعمله صح.'}] },
+
+ { id:'k10', shift:3, name:'جلال الطوخي', age:41, dob:01, district:'مستودعات الشمال', permitZone:'مستودعات الشمال',
+   permitName:'جلال الطوخي', permitFrom:13, permitTo:22, receiptAmount:40, receiptStamp:'٧',
+   workCert:false, job:'حارس مخزن', employer:'مستودعات الشمال', reason:'استلام وردية حراسة', dest:'مستودعات الشمال',
+   persona:'متوتر', intro:'أنا حارس هناك من ٦ سنين. الورق اتأخر.',
+   secret:'شهادة العمل موجودة بس مرمية في مكتب تاني.',
+   flavor:[{t:'work',a:'حارس مخزن. الوردية بتبدأ ١٢ بالليل.'},
+           {t:'letter',a:'مفيش شهادة معايا، هي في الإدارة.'}] },
+
+ { id:'k11', shift:3, name:'نبيلة قاسم', age:33, dob:89, district:'الضفة الشرقية', permitZone:'الضفة الشرقية',
+   permitName:'نبيلة قاسم', permitFrom:2, permitTo:16, receiptAmount:45, receiptStamp:'٧',
+   job:'ممرضة', employer:'مستشفى الضفة', reason:'الرواح للشغل', dest:'الضفة الشرقية',
+   persona:'متعبة', intro:'أنا صاحية من ١٤ ساعة. لو سمحت.',
+   secret:'التصريح صادر من ١٢ يوم، وهي بتحاول تعدي بيه.',
+   lies:{permit:'التصريح ده جديد، لسه طالع من يومين.'},
+   flavor:[{t:'family',a:'بني وبنته مع أمهم، أنا بشوفهم كل جمعة.'},
+           {t:'health',a:'ضغطي واطي من كتر السهر.'}] },
+
+ { id:'k12', shift:3, name:'رأفت الصياد', age:56, dob:67, district:'خط السكة القديم', permitZone:'خط السكة القديم',
+   permitName:'رأفت الصياد', permitFrom:12, permitTo:20, receiptAmount:40, receiptStamp:'٧',
+   redStamp:true, job:'صياد', employer:'نفسه', reason:'بيع صيد النهاردة', dest:'سوق الحديد',
+   persona:'بارد', intro:'كل حاجة سليمة. متطولش.',
+   secret:'على بطاقته ختم أحمر من ٣ سنين.',
+   lies:{prior:'مفيش أي حاجة. عمري ما دخلت قسم.'},
+   flavor:[{t:'work',a:'صياد على المركب من وأنا صغير.'},
+           {t:'opinion',a:'القانون بيتغير كل شهور، والناس بتتعلق في النص.'}] },
+
+ { id:'k13', shift:3, name:'سناء حجازي', age:24, dob:18, district:'مستودعات الشمال', permitZone:'مستودعات الشمال',
+   permitName:'سناء حجازي', permitFrom:13, permitTo:21, receiptAmount:40, receiptStamp:'٧',
+   workCert:true, job:'عاملة تعبئة', employer:'مستودعات الشمال', reason:'الوردية', dest:'مستودعات الشمال',
+   persona:'مباشرة', intro:'شهادة العمل معايا. الباقي زي ما هو.',
+   secret:'شهادة العمل مختومة بس باسم قديم.',
+   flavor:[{t:'work',a:'بعبي كراتين من ٣ سنين.'},
+           {t:'money',a:'الوردية بـ٣٥ جنيه، وده اللي بيقوم البيت.'}] },
+
+ { id:'k14', shift:4, name:'طارق العناني', age:30, dob:12, district:'حي الرماد', permitZone:'حي الرماد',
+   permitName:'طارق العناني', permitFrom:13, permitTo:23, receiptAmount:40, receiptStamp:'٧',
+   job:'بائع', employer:'نفسه', reason:'نقل بضاعة', dest:'حي الرماد',
+   persona:'لبق', intro:'أهلاً بيك. أنا راجل بتاع ورق مظبوط.',
+   secret:'التصريح مش للضفة الشرقية.',
+   flavor:[{t:'work',a:'ببيع في السوق، بضاعة بسيطة.'},
+           {t:'opinion',a:'المنشورات دي بتتكتب في مكاتب مش شايفة الشارع.'}] },
+
+ { id:'k15', shift:4, name:'منى عبد الله', age:27, dob:15, district:'الضفة الشرقية', permitZone:'الضفة الشرقية',
+   permitName:'منى عبد الله', permitFrom:14, permitTo:24, receiptAmount:50, receiptStamp:'٧',
+   job:'محاسبة', employer:'شركة النقل', reason:'الرواح للشغل', dest:'الضفة الشرقية',
+   persona:'متحفظة', intro:'الورق جاهز. لو فيه سؤال اسأل.',
+   secret:'شغلها في شركة بتشتغل مع المكتب.',
+   flavor:[{t:'job',a:'محاسبة في شركة نقل.'},
+           {t:'family',a:'ساكنة لوحدي، أهلي في الصعيد.'}] },
+
+ { id:'k16', shift:4, name:'هشام بدر', age:22, dob:01, district:'الضفة الشرقية', permitZone:'الضفة الشرقية',
+   permitName:'هشام بدر', permitFrom:9, permitTo:19, receiptAmount:40, receiptStamp:'٧',
+   job:'عامل', employer:'مقاولات النيل', reason:'شغل في موقع', dest:'الضفة الشرقية',
+   persona:'عصبي', intro:'أنا مش فاضي للكلام. ختم وخلصني.',
+   secret:'التصريح صادر قبل ٥ أيام.',
+   lies:{permit:'التصريح طالع امبارح، اسأل أي حد.'},
+   flavor:[{t:'work',a:'بشتغل في المواقع بالأجر اليومي.'},
+           {t:'opinion',a:'كل شوية منشور جديد. إحنا مش فاضيين.'}] },
+
+ { id:'k17', shift:5, name:'يوسف البربري', age:45, dob:77, district:'مستودعات الشمال', permitZone:'الضفة الشرقية',
+   permitName:'يوسف البربري', permitFrom:13, permitTo:23, receiptAmount:40, receiptStamp:'٧',
+   workCert:true, redStamp:false, job:'أمين مخزن', employer:'مستودعات الشمال', reason:'استلام بضاعة', dest:'الضفة الشرقية',
+   persona:'حكيم', intro:'أنا في المكتب ده من ٢٠ سنة. اعمل شغلك.',
+   secret:'معاه سابقة قديمة اتشالت من البطاقة.',
+   flavor:[{t:'work',a:'أمين مخزن، مسؤول عن ٣ مستودعات.'},
+           {t:'prior',a:'كان فيه موضوع قديم، اتقفل من سنين.'}] },
+
+ { id:'k18', shift:5, name:'وفاء سعيد', age:36, dob:88, district:'الضفة الشرقية', permitZone:'الضفة الشرقية',
+   permitName:'وفاء سعيد', permitFrom:14, permitTo:24, receiptAmount:40, receiptStamp:'٧',
+   job:'مدرّسة', employer:'مدرسة الضفة', reason:'الرواح للمدرسة', dest:'الضفة الشرقية',
+   persona:'متعقلة', intro:'صباح الخير. معايا كل المستندات.',
+   secret:'مفيش. ملفها نظيف.',
+   flavor:[{t:'job',a:'مدرّسة لغة عربية، الصف الرابع.'},
+           {t:'family',a:'جوزي و٣ ولاد.'}] }
+ ,{ id:'k19', shift:1, name:'حسن أبو زيد', age:58, dob:68, district:'خط السكة القديم', permitZone:'خط السكة القديم',
+   permitName:'حسن أبو زيد', permitFrom:13, permitTo:21, receiptAmount:40, receiptStamp:'٧',
+   job:'بواب', employer:'عمارة السكة', reason:'تسليم طلب معاش', dest:'خط السكة القديم',
+   persona:'حكيم', intro:'أنا عارف إنكم مشغولين. خد وقتك، أنا مش مستعجل.',
+   secret:'مفيش. الراجل عنده ورق سليم وبس.',
+   flavor:[{t:'job',a:'بواب العمارة من ٣٠ سنة، عارف كل ساكن فيها.'},
+           {t:'family',a:'مراتي اتوفت، وعايش لوحدي فوق السطح.'},
+           {t:'small',a:'الطابور ده بيطول كل يوم أكتر من اللي قبله.'}] },
+
+ { id:'k20', shift:2, name:'هشام رزق', age:23, dob:99, district:'القطاع الرابع', permitZone:'القطاع الرابع',
+   permitName:'هشام رزق', permitFrom:12, permitTo:20, receiptAmount:40, receiptStamp:'٧',
+   job:'مساعد كهربائي', employer:'ورشة الحديد', reason:'شغل في القطاع', dest:'القطاع الرابع',
+   persona:'عصبي', intro:'أنا واقف من الصبح. في إيه تاني؟',
+   hasLetter:true, letterSigned:false, letterFrom:'ورشة الحديد',
+   secret:'الخطاب مش موقّع، وهو عارف.',
+   lies:{letter:'الخطاب موقّع، بص على التوقيع اللي تحت.'},
+   flavor:[{t:'job',a:'مساعد كهربائي، لسه مبتدئ في الورشة.'},
+           {t:'fear',a:'خايف أرفض وأرجع من غير شغل تاني.'}] },
+
+ { id:'k21', shift:3, name:'منى عبد الهادي', age:34, dob:90, district:'سوق الحديد', permitZone:'سوق الحديد',
+   permitName:'منى عبد الهادي', permitFrom:13, permitTo:22, receiptAmount:25, receiptStamp:'٧',
+   job:'خياطة', employer:'نفسه', reason:'شراء مستلزمات الورشة', dest:'سوق الحديد',
+   persona:'متفلسف', intro:'الحكاية كلها إن الورق ده ماشي بالبركة.',
+   secret:'دفعت ٢٥ بس، وبتقول إنها دفعت الأربعين.',
+   lies:{receipt:'دفعت الأربعين كاملة، الإيصال قدامك.'},
+   flavor:[{t:'job',a:'خياطة في ورشة صغيرة لوحدي.'},
+           {t:'money',a:'الدخل على قد الشغل، وأيام مفيش شغل خالص.'}] },
+
+ { id:'k22', shift:4, name:'عاطف الشرقاوي', age:41, dob:83, district:'الضفة الشرقية', permitZone:'سوق الحديد',
+   permitName:'عاطف الشرقاوي', permitFrom:14, permitTo:23, receiptAmount:40, receiptStamp:'٧',
+   job:'سائق نقل', employer:'شركة النقل', reason:'نقل بضاعة', dest:'الضفة الشرقية',
+   persona:'مباشرة', intro:'معايا ورق من الإدارة. عايز أمشي.',
+   secret:'التصريح مكتوب لمنطقة تانية غير اللي هو رايحها.',
+   flavor:[{t:'job',a:'سواق نقل على خط الضفة من ١٠ سنين.'},
+           {t:'dest',a:'أنا رايح الضفة الشرقية، والتصريح فيه كلام تاني.'}] }
+
+];
+
+/* ================= محلّل السؤال ================= */
+function ar(x){ return String(x).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]); }
+function unar(s){ return String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); }
+
+function norm(s){
+  return unar(s||'')
+    .replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g,'')
+    .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ة/g,'ه')
+    .replace(/[^\p{L}\p{N}\s]/gu,' ')
+    .replace(/\s+/g,' ').trim();
+}
+function toks(s){ return norm(s).split(' ').filter(Boolean); }
+const STOP = new Set(['من','في','على','عن','الي','هو','هي','انت','انتي','انا','ايه','اي','اللي','التي','الذي','يا','لو','و','او','ثم','قد','كان','كانت','يكون','بقي','كمان','برضه','بس','مش','لا','اه','ايوه','طب','طيب','يعني','دلوقتي','بعد','قبل','كل','حد','حاجه','حاجات','عشان','علشان','علي','عليه','عليها','فيه','فيها','مع','معاك','معاكي','لي','لك','لنا','بين','عند','عندك','قولي','قول','تقولي','تقول','ممكن','حضرتك','لو','سمحت','باشا','استاذ','مدام','افندم']);
+
+function hasWord(ts, kw){
+  const parts = kw.split(' ').filter(Boolean);
+  const variants = t => {
+    const out = [t];
+    if(t.length > 3 && t.startsWith('ال')) out.push(t.slice(2));
+    if(/^(و|ف|ب|ل|ك)/.test(t) && t.length > 3) out.push(t.slice(1));
+    if(t.length > 3 && /(ه|ة)$/.test(t)) out.push(t.slice(0, -1));
+    if(t.length > 4 && /(ين|ون)$/.test(t)) out.push(t.slice(0, -2));
+    if(t.length > 4 && /^ال/.test(t) && /(ه|ة)$/.test(t)) out.push(t.slice(2, -1));
+    return out;
+  };
+  if(parts.length > 1){
+    const joined = ts.join(' ');
+    return joined.includes(parts.join(' '));
+  }
+  const k = parts[0];
+  for(const t of ts){
+    const vs = variants(t);
+    for(const v of vs){
+      if(v === k) return true;
+      if(k.length >= 4 && v.startsWith(k)) return true;
+      if(v.length >= 4 && k.startsWith(v)) return true;
+    }
+  }
+  return false;
+}
+
+const TOPICS = [
+  { id:'greet',    tags:['greet'],    kw:['سلام عليكم','السلام','صباح الخير','مساء الخير','ازيك','ازيكم','اهلا'] },
+  { id:'thanks',   tags:['thanks'],   kw:['شكرا','متشكر','تسلم'] },
+  { id:'name',     tags:['name'],     kw:['اسم','اسمك','تسمي','تتسمي','بتتسمي','تتسمى','بتتسمى','اسمك ايه','مين حضرتك','حضرتك مين','انت مين','عرف نفسك','بتنادي','بتناديه'] },
+  { id:'age',      tags:['age'],      kw:['سن','سنك','عمر','عمرك','كبرك','كام سنه','عندك كام سنه','سنه كام','قد ايه'] },
+  { id:'dob',      tags:['dob'],      kw:['مولود','مواليد','ميلاد','ميلادك','اتولدت امتي','سنه الميلاد','سنه مواليدك'] },
+  { id:'address',  tags:['address','district'], kw:['ساكن','سكن','سكنك','عنوان','عنوانك','عنوانكم','بتسكن','عايش','تقيم','اقامه','منطقه','حي','شارع','فين بيتك','بيتك','بيتكم','ساكن فين','منين','مكان سكنك','محلك','ناحيتك'] },
+  { id:'employer', tags:['employer'], kw:['بتشتغل فين','مكان الشغل','جهه العمل','صاحب الشغل','صاحب العمل','مديرك','الشركه','المصنع','المستودع','جهه','مع مين','شغال عند مين'] },
+  { id:'job',      tags:['job'],      kw:['شغل','شغلك','بتشتغل ايه','وظيفه','مهنه','بتعمل ايه','صنعتك','صنعتك ايه','بتشتغل'] },
+  { id:'income',   tags:['money','income'], kw:['راتب','مرتب','مرتبك','دخل','دخلك','بتقبض','قبضك','فلوس','مبلغ','اجر','يوميه','بتكسب'] },
+  { id:'family',   tags:['family','spouse','kids','parents'], kw:['مرات','مراتك','جوز','جوزك','ولاد','ولادك','ابنك','بنتك','عيله','عايله','ابوك','امك','اخوك','اختك','متجوز','عندك عيله'] },
+  { id:'docs',     tags:['docs','permit','receipt','letter','workcert'], kw:['ورق','مستند','مستندات','ملف','بطاقه','تصريح','ايصال','شهاده','خطاب','جواب','مكتوب'] },
+  { id:'permit',   tags:['permit','dates'], kw:['تصريح','مرور','منطقه التصريح','صلاحيه','ساري','منتهي','صادر','تاريخ التصريح','التصريح ده','ينتهي','لحد امتي','اخر يوم'] },
+  { id:'receipt',  tags:['receipt','money'], kw:['ايصال','رسوم','دفعت','خزنه','ختم','مختوم','الفلوس','اتدفع'] },
+  { id:'letter',   tags:['letter'],   kw:['خطاب','توصيه','جواب','توقيع','موقعه','موقع'] },
+  { id:'workcert', tags:['workcert'], kw:['شهاده عمل','شهاده','ورقه العمل'] },
+  { id:'reason',   tags:['reason'],   kw:['ليه جاي','عايز ايه','غرض','سبب','بتقدم','جاي ليه','جيت هنا','جيت ليه','هدفك','مطلوب منك','بتقدم علي ايه','سبب مجيئك'] },
+  { id:'dest',     tags:['dest'],     kw:['رايح فين','مسافر','وجهه','وجهتك','هتروح','رايح','بتنقل','هتوصل فين','هتروح لمين'] },
+  { id:'prior',    tags:['prior'],    kw:['سوابق','مخالفه','مخالفات','سجن','حكم','قبض عليك','اتقبضت','توقيف','سجل','سجلك','ختم احمر','احمر','اتقبض'] },
+  { id:'health',   tags:['health'],   kw:['صحه','مريض','مرض','علاج','دكتور','دوا','بتتعب'] },
+  { id:'opinion',  tags:['opinion'],  kw:['رايك','بتفتكر','شايف','بتشوف','ظنك','ايه رايك'] },
+  { id:'fear',     tags:['fear'],     kw:['خايف','خايفه','بتخاف','قلقان','متوتر'] },
+  { id:'secret',   tags:['secret'],   kw:['بتخبي','سر','حاجه مخبيه','مش بتقول','بتخبي ايه'] },
+  { id:'accuse',   tags:['accuse'],   kw:['كدب','بتكدب','كذاب','مش مظبوط','فيه حاجه غلط','غش','مزور','مزوره','بتحاول تغش','تناقض','مش صحيح','كلامك غلط'] },
+  { id:'threat',   tags:['threat'],   kw:['لو رفضت','لو مرفض','هيحصل ايه','هتعمل ايه','العقاب','هروح فين','لو رجعت'] },
+  { id:'help',     tags:['help'],     kw:['ساعدني','ارحم','محتاج','ظروف','لو سمحت ساعد','محتاج مساعده'] },
+  { id:'office',   tags:['office'],   kw:['المنشور','القانون','اللجنه','القواعد','النظام','المكتب','ليه القواعد','المنشورات','فوق'] },
+  { id:'meta',     tags:['meta'],     kw:['لعبه','بوت','حقيقي','انت مين اصلا','انت كاميرا','انت شغال'] },
+  { id:'insult',   tags:['insult'],   kw:['غبي','حقير','كلب','قذر','حرامي','وسخ','اهبل'] },
+  { id:'smalltalk',tags:['small'],    kw:['الدنيا','الجو','الاكل','الطقس','حلو النهارده','تعبان','الطريق'] },
+  { id:'companion',tags:['companion'],kw:['معاك مين','مين معاك','لوحدك','محدش معاك','معاك حد','ابنك معاك','مراتك معاك','فيه حد معاك'] },
+  { id:'ret',      tags:['ret'],      kw:['هرجع امتي','هترجع امتي','هتنام فين','هتقعد فين','هتطول','ترجع امتي','هتتبات فين','هتبات فين'] },
+  { id:'when',     tags:['when'],     kw:['النهارده ايه','تاريخ النهارده','الساعه كام','كام الساعه','الوقت دلوقتي','دلوقتي امتي','انهارده كام'] }
+];
+
+const PERSONA = {
+  'متعجل':   { open:['بسرعة الله يخليك، ','خلينا نخلص، ','عندي شغل، '], short:true },
+  'هادية':   { open:['','بهدوء… ',''], short:false },
+  'وقح':     { open:['أيوه؟ ','مالك؟ ',''], short:true },
+  'خجولة':   { open:['أنا… ','لو سمحت… ',''], short:false },
+  'مرتبك':   { open:['أنا… ','هو… ',''], short:false },
+  'رسمية':   { open:['','حسب الورق، ',''], short:false },
+  'متفلسف':  { open:['بص، ','الحكاية إن ',''], short:false },
+  'خائفة':   { open:['أنا… ','لو سمحت… ',''], short:false },
+  'ودود':    { open:['','أهلاً، ',''], short:false },
+  'متوتر':   { open:['أنا… ','والله… ',''], short:false },
+  'متعبة':   { open:['بص، ','أنا تعبانة… ',''], short:true },
+  'بارد':    { open:['',''], short:true },
+  'مباشرة':  { open:['',''], short:true },
+  'لبق':     { open:['يا سيدي، ','بكل أمانة، ',''], short:false },
+  'متحفظة':  { open:['','حسب الورق، ',''], short:false },
+  'عصبي':    { open:['بص، ','أنا مش فاضي، ',''], short:true },
+  'حكيم':    { open:['','شوف يا ابني، ',''], short:false },
+  'متعقلة':  { open:['','طبعاً، ',''], short:false }
+};
+
+const REPEAT = [
+  'سألتني السؤال ده قبل كده.',
+  'قلت لك. نفس السؤال تاني؟',
+  'لسه قايل لك اللي أعرفه.',
+  'إنت بتحقق معايا ولا بتعدّ الأسئلة؟'
+];
+const FALLBACKS = [
+  'مش فاهم قصدك بالظبط. اسألني عن الورق أو عني.',
+  'أنا راجل بسيط، واللي أعرفه قلت لك عليه.',
+  'السؤال ده مش في حاجة الورق اللي معايا.',
+  'معرفش أرد على ده. اسأل عن التصريح أو عن شغلي.',
+  'كلامك واسع. حدد لي عايز تعرف إيه بالظبط.',
+  'أنا مش متعلم أوي. قول السؤال بطريقة تانية.',
+  'اسألني حاجة ليها علاقة بالورق أو بالشغل. ده اللي أعرفه.',
+  'مش هقدر أفيدك في ده. جرب تسأل عن التصريح.',
+  'الكلام ده كبير عليّا. أنا راجل شغل وبس.',
+  'لو تقصد حاجة في الملف، قولها باسمها.',
+  'معرفش. اسأل عن البطاقة أو الإيصال أو شغلي.'
+];
+const FALLBACK_TIRED = [
+  'قلت لك اللي أعرفه. مفيش عندي زيادة.',
+  'بص، أنا واقف هنا من ساعتين. خلينا نخلص.',
+  'كل مرة نفس الأسئلة. أنا مش مخبي حاجة.',
+  'لو عايز تعرف حاجة معينة قولها على طول.'
+];
+
+/* ---------- بناء قاعدة معرفة الشخص ---------- */
+function buildFacts(a){
+  const L = a.lies || {};
+  const f = [];
+  const add = (t, txt, extra) => f.push(Object.assign({ t, a: txt }, extra || {}));
+  const p = a.permitFrom <= W.today.d && a.permitTo >= W.today.d;
+  const sd = L.address || a.district;
+
+  add('name', L.name || ('اسمي ' + a.name + '.'), { doc:'name' });
+  add('name', L.name || ('الاسم اللي في الورق: ' + a.name + '.'), { doc:'name' });
+  add('name', L.name || ('اكتب ' + a.name + '، زي ما هو في البطاقة بالحرف.'), { doc:'name' });
+  add('age', L.age || ('عندي ' + ar(a.age) + ' سنة.'), { doc:'age' });
+  add('age', L.age || ('السن ' + ar(a.age) + '، مكتوب في البطاقة.'), { doc:'age' });
+  add('age', L.age || ('أنا عندي ' + ar(a.age) + ' سنة، ومكتوب في البطاقة نفس الكلام.'), { doc:'age' });
+  add('dob', L.dob || ('اتولدت سنة ' + ar(1900 + a.dob) + '.'));
+  add('birthplace', a.birthplace || ('اتولدت في ' + a.district + ' وقعدت فيها طول عمري.'));
+
+  add('address', 'ساكن في ' + sd + '، ' + (a.street || 'شارع المدرسة، بيت قديم') + '.', { doc:'district' });
+  add('address', 'عنواني: ' + sd + '، ' + (a.street || 'شارع المدرسة') + '.', { doc:'district' });
+  add('address', 'البيت في ' + sd + '، وداخل من ' + (a.street || 'شارع المدرسة') + '.', { doc:'district' });
+  add('district', 'منطقتي ' + sd + '.', { doc:'district' });
+
+  add('job', 'بشتغل ' + a.job + '.');
+  add('job', 'شغلي ' + a.job + '، من سنين.');
+  add('job', 'أنا ' + a.job + '. ده اللي بعيش منه.');
+  add('employer', a.employer === 'نفسه' ? 'شغال لنفسي، مفيش جهة.' : ('بشتغل في ' + a.employer + '.'));
+  add('employer', a.employer === 'نفسه' ? 'مفيش صاحب عمل. أنا اللي بشتغل لنفسي.' : ('صاحب الشغل هو ' + a.employer + '.'));
+  add('employer', a.employer === 'نفسه' ? 'أنا شغال لحسابي، مفيش حد فوقي.' : ('بشتغل تحت ' + a.employer + ' من كام سنة.'));
+  add('income', a.incomeLine || 'الدخل بالعافية، بيكفي الأكل وبس.');
+  add('income', a.incomeLine || 'المبلغ قليل، ومش ثابت من شهر لشهر.');
+  add('family', a.familyLine || 'عندي عيلة صغيرة، ومسؤوليتهم عليّا.');
+  add('family', a.familyLine || 'عندي بيت وأسرة، وكل همّي أصرف عليهم.');
+
+  add('docs', 'الورق اللي معايا: ' + (a.docsList || 'بطاقة وتصريح وإيصال') + '.');
+  add('docs', 'كله في الملف: ' + (a.docsList || 'بطاقة وتصريح وإيصال') + '.');
+
+  add('permit', L.permit || (p ? ('التصريح صادر يوم ' + ar(a.permitFrom) + ' وساري لحد ' + ar(a.permitTo) + '، للمنطقة: ' + a.permitZone + '.')
+                             : ('التصريح صادر يوم ' + ar(a.permitFrom) + '، ومنتهي يوم ' + ar(a.permitTo) + '.')), { doc:'permit' });
+  add('permit', L.permit || (p ? ('مكتوب في التصريح: من ' + ar(a.permitFrom) + ' لـ ' + ar(a.permitTo) + '، ' + a.permitZone + '.')
+                              : ('التصريح ده قديم. صادر يوم ' + ar(a.permitFrom) + '.')), { doc:'permit' });
+  add('receipt', L.receipt || ('دفعت ' + ar(a.receiptAmount) + ' جنيه في الخزنة، والإيصال مختوم.'), { doc:'receipt' });
+  add('receipt', L.receipt || ('الرسوم ' + ar(a.receiptAmount) + ' جنيه، ومعايا الإيصال.'), { doc:'receipt' });
+  add('receipt', L.receipt || ('الإيصال مختوم بختم المكتب ' + W.stampNo + '.'), { doc:'receipt' });
+  add('letter', a.hasLetter
+      ? (L.letter || (a.letterSigned ? 'معايا خطاب توصية موقّع من ' + (a.letterFrom || a.employer) + '.' : 'معايا خطاب توصية، والتوقيع عليه.'))
+      : 'مفيش خطاب معايا. محدش قالي إني محتاجه.', { doc:'letter' });
+  if(a.workCert) add('workcert', 'شهادة العمل معايا، مختومة من ' + a.employer + '.');
+  else if(a.district === 'مستودعات الشمال') add('workcert', 'شهادة العمل مش معايا. هي في الإدارة.');
+  else add('workcert', 'شهادة العمل مش من الورق اللي مطلوب مني.');
+
+  add('prior', L.prior || (a.redStamp ? 'مفيش أي حاجة في سجلي.' : 'عمري ما دخلت قسم. سجلي نضيف.'), { doc:'prior' });
+  add('prior', L.prior || (a.redStamp ? 'سجلي زي أي حد تاني.' : 'مفيش سوابق ولا مخالفات.'), { doc:'prior' });
+  add('reason', 'جاي عشان ' + a.reason + '.');
+  add('reason', a.reason + '. ده اللي جابني هنا.');
+  add('reason', 'جاي عشان ' + a.reason + '. مش عايز حاجة تانية.');
+  add('dest', 'رايح ' + a.dest + '.');
+  add('dest', 'الوجهة ' + a.dest + '.');
+  add('dest', 'أنا رايح ' + a.dest + ' وبس.');
+  add('opinion', a.opinionLine || 'القواعد مشكلتها إنها بتتكتب بعيد عن الناس.');
+  add('fear', a.fearLine || 'خايف أرجع من غير ورق وأضيع الشغل.');
+  add('help', a.helpLine || 'أنا محتاج التصريح ده. من غيره مفيش شغل.');
+  add('threat', 'لو رفضت، هرجع البيت وأقعد. مش هيحصل أكتر من كده.');
+  add('companion', a.kids ? 'معايا ابني الصغير. مش قادر أسيبه لوحده في البيت.' : 'لوحدي. محدش معايا هنا.');
+  add('companion', a.kids ? 'ابني معايا، وده اللي مخليني مستعجل.' : 'محدش معايا. أنا جاي لوحدي.');
+  add('ret', 'هرجع بعد الشغل على طول. مش ناوي أبات هنا.');
+  add('ret', 'أول ما أخلص هرجع البيت. مفيش ليلة هنا.');
+  add('when', 'النهاردة ' + ar(W.today.d) + '، ولسه بدري على آخر اليوم.');
+  add('when', 'التاريخ ' + ar(W.today.d) + '. أنا حاسب الوقت بالساعة.');
+  add('secret', 'مفيش حاجة مخبية. اللي في الورق هو اللي في الواقع.');
+  (a.flavor || []).forEach(x => add(x.t, x.a));
+  return f;
+}
+
+/* ================= محرّك الإجابة ================= */
+const TELLS = [
+  'بيبلع ريقه قبل ما يرد.',
+  'بص على الباب قبل ما يتكلم.',
+  'صوته وطي شوية وهو بيقولها.',
+  'مسح إيده في بنطلونه.',
+  'اتأخر ثانية قبل الرد.',
+  'بص في الورق مش في عينك.',
+  'عدّل قعدته.',
+  'قالها بسرعة زيادة.'
+];
+
+function lieDocsOf(a){
+  const L = a.lies || {}; const m = {};
+  if(L.age) m.age = 1;
+  if(L.dob) m.dob = 1;
+  if(L.name) m.name = 1;
+  if(L.address) m.district = 1;
+  if(L.permit) m.permit = 1;
+  if(L.receipt) m.receipt = 1;
+  if(L.letter) m.letter = 1;
+  if(L.prior) m.prior = 1;
+  return m;
+}
+
+function analyze(text){
+  const ts = toks(text).filter(t => !STOP.has(t));
+  const full = norm(text);
+  let best = null, bestScore = 0;
+  for(const tp of TOPICS){
+    let sc = 0;
+    for(const k of tp.kw){
+      if(hasWord(ts, k)) sc += 2 + Math.min(k.split(' ').length, 3);
+      else if(k.indexOf(' ') > 0 && full.indexOf(k) >= 0) sc += 3;
+    }
+    if(sc > bestScore){ bestScore = sc; best = tp; }
+  }
+  const ACCUSE_RE = /(بتكدب|كذاب|كذبه|مش مظبوط|مش صحيح|بتحاول تغش|مزور|مزوره|تناقض|كلامك غلط|بتهرب|بتلف|حاجه غلط في كلامك)/;
+  if(ACCUSE_RE.test(full)){ const acc = TOPICS.filter(t => t.id === 'accuse')[0]; if(acc) best = acc; }
+  const num = (norm(text).match(/\d+/) || [null])[0];
+  return { topic: best ? best.id : null, tags: best ? best.tags : [], score: bestScore, tokens: ts, num };
+}
+
+function pick(arr, seed){ return arr[Math.abs(seed) % arr.length]; }
+
+function answerFor(app, text, state){
+  const an = analyze(text);
+  const per = PERSONA[app.persona] || { open:[''] };
+  app.askedCount = (app.askedCount||0) + 1;
+  const seed = app.askedCount * 7 + text.length;
+  const pi = (app.prefIdx = ((app.prefIdx||0) + 1) % per.open.length);
+  const usePre = per.open[pi] && (app.askedCount % 3 === 1 || an.score === 0);
+  const pre = usePre ? per.open[pi] : '';
+  const facts = app.__facts || (app.__facts = buildFacts(app));
+  const nq = norm(text);
+  state.seenQ = state.seenQ || {};
+  const seen = (state.seenQ[nq] = (state.seenQ[nq] || 0) + 1);
+  const lieDocs = lieDocsOf(app);
+  const t = an.topic;
+
+  const wrap = (body, tell) => ({ text: pre + body, tell: tell || null, topic: t });
+
+  if(!t || an.score === 0){
+    const n = (state.misses = (state.misses||0) + 1);
+    const pool = n > 2 ? FALLBACK_TIRED : FALLBACKS;
+    return wrap(pick(pool, seed));
+  }
+
+  if(seen >= 3 && an.score > 0 && t !== 'accuse' && t !== 'secret'){
+    return wrap(pick(REPEAT, seed) + ' ' + pick(['الورق قدامك.','اقرا الملف وخلصني.','أنا مش هقول غير كده.'], seed));
+  }
+  if(t === 'greet') return wrap(pick(['وعليكم السلام.','أهلاً بيك.','مساء الخير.'], seed));
+  if(t === 'thanks') return wrap(pick(['العفو.','مفيش شكر على واجب.'], seed));
+  if(t === 'insult') return wrap(pick(['ما تتكلمش معايا كده. أنا واقف محترم.','لو سمحت، أنا مش جاي أتساب.','خلينا في الورق أحسن.'], seed));
+  if(t === 'meta') return wrap(pick(['أنا واحد واقف قدامك وعايز يمشي.','أنا مش فاهم السؤال ده. أنا صاحب الملف.','ركز معايا: أنا جاي بملف.'], seed));
+  if(t === 'smalltalk') return wrap(pick(['الدنيا ماشية. أنا بس عايز أخلص وأمشي.','زي امبارح. مفيش جديد غير الورق.','أنا مش في حال كلام. الجو مش هيفرق معايا.'], seed));
+  if(t === 'office') return wrap(pick(['القواعد بتيجي من فوق. أنا معرفش عنها حاجة.','المنشورات دي بتتغير وأنا ماليش دعوة بيها.','أنا مش من المكتب. أنا جاي أخلص ورقي.'], seed));
+  if(t === 'secret'){
+    const suspicious = Object.keys(app.lies || {}).length > 0;
+    return wrap(pick(suspicious ? ['مفيش حاجة مخبية.','كل اللي في الورق صح.'] : ['مفيش حاجة مخبية. اسأل اللي انت عايزه.','أنا ماليش حاجة أخبيها.'], seed),
+                suspicious && seed % 2 === 0 ? pick(TELLS, seed) : null);
+  }
+
+  if(t === 'accuse'){
+    const known = (state.contradicted || []).length > 0;
+    if(known){
+      app.confessed = true;
+      return { text: pre + (app.confession || 'خلاص… أيوه. الورق مش مظبوط، وأنا عارف.'), tell:'بان عليه إنه استسلم.', topic:t, confession:true };
+    }
+    return wrap(pick(['أنا قلت لك الحقيقة. ورّيني فين الغلط.','اتهمني بإيه؟ أنا واقف بهدوء.','مفيش كدب. الورق قدامك.'], seed));
+  }
+
+  const tags = an.tags;
+  let bestSc = 0; const cands = [];
+  for(const f of facts){
+    let sc = 0;
+    const idx = tags.indexOf(f.t);
+    if(idx === 0) sc += 5;
+    else if(idx > 0) sc += 3;
+    if(sc > bestSc){ bestSc = sc; cands.length = 0; cands.push(f); }
+    else if(sc === bestSc && sc > 0){ cands.push(f); }
+  }
+  if(!cands.length) return wrap(pick(FALLBACKS, seed));
+
+  const best = cands[Math.abs(seed) % cands.length];
+  const isLie = !!(best.doc && lieDocs[best.doc]);
+  if(isLie){
+    if(!state.contradicted) state.contradicted = [];
+    if(state.contradicted.indexOf(best.doc) === -1) state.contradicted.push(best.doc);
+    return { text: pre + best.a, tell: pick(TELLS, seed), topic:t, lie:true, doc:best.doc };
+  }
+  return wrap(best.a);
+}
+
+/* ================= الورق ================= */
+function buildDocs(a){
+  const docs = [];
+  const hh = hash(a.name);
+  if(!a.idNum) a.idNum = ar(4000 + hh % 5900) + '-' + ar(1000 + (hh >> 3) % 8900);
+  if(!a.permitNo) a.permitNo = ar(4400 + hh % 500);
+  if(!a.receiptNo) a.receiptNo = ar(2200 + (hh >> 4) % 700);
+  if(!a.certNo) a.certNo = ar(900 + (hh >> 6) % 90);
+  if(!a.letterNo) a.letterNo = ar(500 + (hh >> 7) % 400);
+  if(!a.letterFrom) a.letterFrom = a.employer;
+  const idRows = [
+    { k:'الاسم', v:a.name, ar:true },
+    { k:'الرقم', v:String(a.idNum).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)) },
+    { k:'مواليد', v:String(1900 + a.dob) },
+    { k:'المنطقة', v:a.district, ar:true }
+  ];
+  docs.push({ id:'id', title:'بطاقة هوية', num:a.idNum, rows:idRows,
+    stamp:a.redStamp ? 'red' : null, stampText: a.redStamp ? 'سابقة' : '',
+    note: a.redStamp ? 'على ظهر البطاقة ختم أحمر باهت.' : 'البطاقة سارية.' });
+
+  docs.push({ id:'permit', title:'تصريح مرور', num:'ت-' + (a.permitNo||'٤٤١٩'),
+    rows:[ { k:'الاسم', v:a.permitName, ar:true },
+           { k:'المنطقة', v:a.permitZone, ar:true },
+           { k:'صادر', v:String(a.permitFrom) + '/03/42' },
+           { k:'ينتهي', v:String(a.permitTo) + '/03/42' } ],
+    note:'التصريح ساري لو تاريخ النهاردة بين التاريخين.' });
+
+  docs.push({ id:'receipt', title:'إيصال رسوم', num:'ر-' + (a.receiptNo||'٢٢٨'),
+    rows:[ { k:'الاسم', v:(a.receiptName || a.name), ar:true },
+           { k:'المبلغ', v:String(a.receiptAmount) + ' ج.م' },
+           { k:'التاريخ', v:String(a.receiptFrom||13) + '/03/42' },
+           { k:'الختم', v:(a.receiptStamp === W.stampNo ? 'ختم المكتب ٧' : ('ختم رقم ' + a.receiptStamp)), ar:true } ],
+    note: a.receiptStamp === W.stampNo ? 'الختم مطابق.' : 'الختم مش ختم المكتب.' });
+
+  if(a.hasLetter){
+    docs.push({ id:'letter', title:'خطاب توصية', num:'خ-' + (a.letterNo||'٥٥'),
+      rows:[ { k:'من', v:a.letterFrom || a.employer, ar:true },
+             { k:'بخصوص', v:a.name, ar:true },
+             { k:'التوقيع', v:a.letterSigned ? 'موقّع' : 'غير موقّع', ar:true } ],
+      note: a.letterSigned ? 'الخطاب موقّع ومختوم.' : 'مفيش توقيع على الخطاب.' });
+  }
+  if(a.workCert){
+    docs.push({ id:'workcert', title:'شهادة عمل', num:'ش-' + (a.certNo||'٩١'),
+      rows:[ { k:'الجهة', v:a.employer, ar:true },
+             { k:'الوظيفة', v:a.job, ar:true },
+             { k:'الختم', v:'مختوم', ar:true } ],
+      note:'شهادة مختومة من جهة العمل.' });
+  }
+  a.docsList = docs.map(d => d.title).join('، ');
+  return docs;
+}
+
+/* ================= الشكل ================= */
+function hash(s){ let h = 0; for(let i=0;i<s.length;i++) h = (h*31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
+
+function makeFig(a){
+  const h = hash(a.name);
+  const hair = h % 5;
+  const glasses = (h >> 3) % 6 === 0;
+  const hat = (h >> 5) % 8 === 0;
+  const scarf = (h >> 9) % 4 === 0;
+  const lean = (((h >> 11) % 5) - 2) * 0.5;
+  const hairPaths = [
+    'M66,104 C66,66 80,52 100,52 C120,52 134,66 134,104 C132,84 122,74 100,74 C78,74 68,84 66,104 Z',
+    'M60,110 C60,64 78,46 100,46 C122,46 140,64 140,110 C140,94 126,84 100,84 C74,84 60,94 60,110 Z',
+    'M68,100 C68,72 82,58 100,58 C118,58 132,72 132,100 L132,90 C118,80 82,80 68,90 Z',
+    'M62,106 C62,60 80,50 100,50 C120,50 138,60 138,106 C138,86 124,76 100,76 C76,76 62,86 62,106 Z',
+    'M70,98 C70,74 84,62 100,62 C116,62 130,74 130,98 L130,86 C116,78 84,78 70,86 Z'
+  ][hair];
+  return '' +
+  '<svg viewBox="0 0 200 270" preserveAspectRatio="xMidYMax meet">' +
+    '<defs>' +
+      '<linearGradient id="rimg" x1="0" y1="0" x2="1" y2="0.2">' +
+        '<stop offset="0%" stop-color="#ffcf94" stop-opacity=".85"/>' +
+        '<stop offset="22%" stop-color="#b8792f" stop-opacity=".16"/>' +
+        '<stop offset="62%" stop-color="#000" stop-opacity="0"/>' +
+        '<stop offset="100%" stop-color="#ffb15c" stop-opacity=".38"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="bodyg" x1="0" y1="0" x2="0.3" y2="1">' +
+        '<stop offset="0%" stop-color="#1a1f25"/><stop offset="55%" stop-color="#0d1013"/><stop offset="100%" stop-color="#070809"/>' +
+      '</linearGradient>' +
+      '<radialGradient id="faceg" cx="0.42" cy="0.35" r="0.75">' +
+        '<stop offset="0%" stop-color="#262c34"/><stop offset="70%" stop-color="#13171c"/><stop offset="100%" stop-color="#080a0c"/>' +
+      '</radialGradient>' +
+    '</defs>' +
+    '<g class="breathe" transform="rotate(' + lean.toFixed(2) + ' 100 240)">' +
+      '<path d="M14,270 C16,224 40,202 76,192 C84,189 92,188 100,188 C108,188 116,189 124,192 C160,202 184,224 186,270 Z" fill="url(#bodyg)"/>' +
+      '<path d="M14,270 C16,224 40,202 76,192 C84,189 92,188 100,188" fill="none" stroke="url(#rimg)" stroke-width="2.2" opacity=".9"/>' +
+      '<path d="M86,190 L100,212 L114,190" fill="none" stroke="#2b333c" stroke-width="1.6" opacity=".9"/>' +
+      '<path d="M76,192 L86,206 M124,192 L114,206" stroke="#232a31" stroke-width="1.2" opacity=".8"/>' +
+      '<path d="M88,164 L112,164 L112,192 C112,196 88,196 88,192 Z" fill="#0c0f12"/>' +
+      '<path d="M100,70 C81,70 69,84 69,105 C69,129 82,150 100,150 C118,150 131,129 131,105 C131,84 119,70 100,70 Z" fill="url(#faceg)"/>' +
+      '<path d="M100,70 C81,70 69,84 69,105 C69,129 82,150 100,150" fill="none" stroke="url(#rimg)" stroke-width="1.9"/>' +
+      '<ellipse cx="68" cy="110" rx="4" ry="7" fill="#0b0e11"/><ellipse cx="132" cy="110" rx="4" ry="7" fill="#0b0e11"/>' +
+      (scarf
+        ? '<path d="M64,110 C62,70 78,52 100,52 C122,52 138,70 136,110 C136,132 132,146 126,152 C130,132 128,110 124,96 C112,86 88,86 76,96 C72,110 70,132 74,152 C68,146 64,132 64,110 Z" fill="#0a0c0f"/>'
+        : '<path d="' + hairPaths + '" fill="#08090b"/>') +
+      (hat ? '<path d="M58,74 L142,74 L134,58 L66,58 Z" fill="#0a0c0f"/><path d="M56,75 L144,75" stroke="url(#rimg)" stroke-width="1.4"/>' : '') +
+      (glasses ? '<g stroke="#8a6a3a" stroke-width="1.3" fill="none" opacity=".75"><rect x="76" y="106" width="20" height="13" rx="4"/><rect x="104" y="106" width="20" height="13" rx="4"/><path d="M96,112 h8"/></g>' : '') +
+      '<ellipse cx="88" cy="112" rx="4.2" ry="1.5" fill="#f0c088" opacity=".40"/>' +
+      '<ellipse cx="112" cy="112" rx="4.2" ry="1.5" fill="#f0c088" opacity=".40"/>' +
+      '<path d="M80,103 q8,-4 16,-1" stroke="#05070a" stroke-width="2.4" fill="none" opacity=".85"/>' +
+      '<path d="M104,102 q8,-3 16,1" stroke="#05070a" stroke-width="2.4" fill="none" opacity=".85"/>' +
+      '<path d="M100,118 l-4,14 q4,3 8,0" stroke="#05070a" stroke-width="1.4" fill="none" opacity=".5"/>' +
+    '</g>' +
+  '</svg>';
+}
+
+/* ================= الواجهة واللعب ================= */
+const $ = id => document.getElementById(id);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if(cls) e.className = cls; if(html!=null) e.innerHTML = html; return e; };
+
+function toast(text, kind){
+  const w = $('toastwrap'); const t = el('div','toast ' + (kind||''), text);
+  w.appendChild(t);
+  setTimeout(()=>{ t.style.transition='opacity .3s'; t.style.opacity='0'; setTimeout(()=>t.remove(), 320); }, 2600);
+}
+function flash(kind){ const f = $('flash'); f.className = 'flash ' + kind; void f.offsetWidth; f.className = 'flash ' + kind; }
+
+function renderRules(highlight){
+  const list = $('rulelist'); list.innerHTML = '';
+  S.activeRules.forEach((r,i)=>{
+    const d = el('div','rule' + (highlight && highlight.indexOf(r.id)>=0 ? ' new' : ''));
+    d.innerHTML = '<span class="rn">' + r.no + '</span><span><b>' + r.title + '</b><br>' + r.text + '</span>';
+    list.appendChild(d);
+  });
+}
+
+function showMemo(newRules, line){
+  const body = $('memoBody');
+  body.innerHTML = '<div class="mh">منشور إداري — المكتب ٧</div>' +
+    '<div class="mb">' + line + '</div>' +
+    (newRules && newRules.length ? '<div class="mb" style="margin-top:10px;color:#c9b48a">' +
+      newRules.map(r => '• ' + r.title + ': ' + r.text).join('<br>') + '</div>' : '');
+  $('mMemo').classList.add('show');
+}
+
+function logMsg(kind, text, tell){
+  const log = $('log');
+  const m = el('div','msg ' + kind, text);
+  if(tell) m.appendChild(el('span','tell', tell));
+  log.appendChild(m);
+  log.scrollTop = log.scrollHeight;
+  return m;
+}
+
+function renderApplicant(a){
+  $('fig').innerHTML = makeFig(a);
+  $('appname').textContent = a.name;
+  const ap = $('applicant');
+  ap.style.animation = 'none'; void ap.offsetWidth; ap.style.animation = '';
+  const st = $('stage');
+  if(st){ st.classList.remove('swap'); void st.offsetWidth; st.classList.add('swap'); }
+}
+
+function renderDocs(a){
+  const wrap = $('papers'); wrap.innerHTML = '';
+  requestAnimationFrame(()=>{ const ap=$('app'); if(ap) ap.style.setProperty('--extra', Math.max(0, wrap.offsetHeight - 124) + 'px'); });
+  const docs = a.__docs || (a.__docs = buildDocs(a));
+  docs.forEach((d, i) => {
+    const p = el('div','paper p' + (i+1));
+    const rows = d.rows.slice(0, 3).map(r => '<div class="row"><span class="k">' + r.k + '</span><span class="v' + (r.ar?' ar':'') + '">' + r.v + '</span></div>').join('');
+    p.innerHTML = '<div class="ph"><span class="pt">' + d.title + '</span><span class="pn">' + (d.num||'') + '</span></div>' + rows +
+      (d.stamp ? '<div class="stamp">' + (d.stampText||'') + '</div>' : '');
+    p.onclick = () => { try{ if(typeof sPaper === 'function') sPaper(); }catch(e){} openDoc(d); };
+    wrap.appendChild(p);
+  });
+}
+
+function openDoc(d){
+  const z = $('zbody');
+  z.innerHTML = '<div class="zh"><span>' + d.title + '</span><span>' + (d.num||'') + '</span></div>' +
+    d.rows.map(r => '<div class="zrow"><span class="zk">' + r.k + '</span><span class="zv' + (r.ar?' ar':'') + '">' + r.v + '</span></div>').join('') +
+    (d.note ? '<div class="znote">' + d.note + '</div>' : '') +
+    (d.stamp ? '<div style="margin-top:12px;display:inline-block;transform:rotate(-6deg);border:2px solid #7d1d16;color:#7d1d16;padding:4px 10px;border-radius:4px;font-weight:800;letter-spacing:2px;font-size:12px">' + (d.stampText||'') + '</div>' : '');
+  $('mZoom').classList.add('show');
+}
+
+function verdictOf(a, rules){
+  const v = rules.filter(r => { try { return r.test(a); } catch(e){ return false; } });
+  if(v.some(r => r.verdict === 'hold')) return { v:'hold', rules:v };
+  if(v.length) return { v:'reject', rules:v };
+  return { v:'approve', rules:[] };
+}
+
+function updateHud(){
+  const sw = $('strikes');
+  if(sw){ sw.innerHTML = [0,1,2].map(i => '<i class="' + (i < S.strikes ? 'on' : '') + '"></i>').join(''); }
+  const sc = $('strikes-count');
+  if(sc) sc.textContent = ar(S.strikes) + '/٣';
+  $('quota').textContent = ar(S.done) + '/' + ar(S.quota);
+  $('shiftpill').innerHTML = 'الوردية <b>' + ar(S.shift) + '</b>';
+  const pct = Math.max(0, S.clock / S.clockMax) * 100;
+  $('clockbar').style.width = pct + '%';
+  const m = Math.floor(Math.max(0,S.clock) / 60), s = Math.max(0,S.clock) % 60;
+  $('clocknum').textContent = ar(m) + ':' + ar(String(s).padStart(2,'0'));
+}
+
+function tick(){
+  if(!S.running) return;
+  S.clock--;
+  updateHud();
+  if(S.clock <= 0){ stopClock(); endShift(true); }
+}
+function startClock(){ stopClock(); S.running = true; S.timer = setInterval(tick, 1000); }
+function stopClock(){ S.running = false; if(S.timer) clearInterval(S.timer); S.timer = null; }
+
+/* ---------- دورة اللعب ---------- */
+function startShift(n){
+  S.shift = n;
+  const sh = SHIFTS[Math.min(n, SHIFTS.length) - 1];
+  S.activeRules = sh.rules.map(id => RULES.find(r => r.id === id)).filter(Boolean);
+  S.queue = CAST.filter(a => a.shift === n);
+  if(S.queue.length < sh.people) S.queue = S.queue.concat(makeProcedural(n, sh.people - S.queue.length));
+  S.quota = S.queue.length; S.done = 0;
+  S.clock = sh.time; S.clockMax = sh.time;
+  S.correct = S.correct || 0; S.wrong = S.wrong || 0;
+  updateHud();
+  const newRules = S.activeRules.filter(r => r.from === n);
+  const intro = sh.line;
+  if(n === 1){ showMemo(S.activeRules, intro); }
+  else if(newRules.length){ showMemo(newRules, intro); }
+  else { logMsg('narr', intro); }
+  startClock();
+  nextApplicant();
+}
+
+function nextApplicant(){
+  const a = S.queue.shift();
+  if(!a){ endShift(false); return; }
+  S.cur = a;
+  S.contradicted = [];
+  S.misses = 0;
+  a.__facts = null; a.askedCount = 0; a.confessed = false; a.__docs = null;
+  renderApplicant(a);
+  renderDocs(a);
+  $('log').innerHTML = '';
+  logMsg('narr', 'الملف التالي…');
+  logMsg('them', a.intro || '…');
+  $('qin').disabled = false; $('qsend').disabled = false;
+  $('stampbar').classList.remove('hidden');
+  S.busy = false;
+}
+
+function ask(text){
+  const q = (text||'').trim();
+  if(!q || S.busy || !S.cur) return;
+  logMsg('me', q);
+  S.clock = Math.max(0, S.clock - 4); updateHud();
+  const before = (S.contradicted || []).length;
+  const res = answerFor(S.cur, q, S);
+  S.busy = true;
+  let typing = null;
+  try{
+    typing = el('div','msg them typing');
+    typing.innerHTML = '<span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>';
+    $('log').appendChild(typing);
+    $('log').scrollTop = $('log').scrollHeight;
+  }catch(e){}
+  setTimeout(()=>{
+    try{ typing && typing.remove(); }catch(e){}
+    logMsg('them', res.text, res.tell);
+    if((S.contradicted||[]).length > before){
+      toast('كلامه مش مطابق للورق', 'bad');
+      const chip = el('button','chip','واجهه بالتناقض');
+      chip.type = 'button';
+      chip.style.borderColor = '#5c2620';
+      chip.onclick = () => ask('الورق بيقول حاجة تانية. إنت بتكدب عليّا؟');
+      $('quick').prepend(chip);
+    }
+    if(res.confession){ toast('اعترف', 'good'); }
+    S.busy = false;
+    if(S.clock <= 0){ stopClock(); endShift(true); }
+  }, 240 + Math.min(600, res.text.length * 7));
+}
+
+function slamStamp(txt, ok){
+  try{
+    if(typeof sStamp === 'function') sStamp(ok);
+    const d = document.createElement('div');
+    d.className = 'slamb ' + (ok ? 'good' : 'bad');
+    d.textContent = txt;
+    $('app').appendChild(d);
+    setTimeout(()=>{ try{ d.remove(); }catch(e){} }, 900);
+  }catch(e){}
+}
+function decide(kind){
+  if(S.busy || !S.cur) return;
+  const a = S.cur;
+  const truth = verdictOf(a, S.activeRules);
+  const label = { approve:'قبول', reject:'رفض', hold:'احتجاز' };
+  const ok = kind === truth.v;
+  S.done++;
+  if(ok){
+    S.correct++;
+    flash('good');
+    toast('قرار صح — ' + label[kind], 'good');
+    logMsg('sys', 'ختمت: ' + label[kind] + '. القرار مطابق للمنشورات.');
+  } else {
+    S.wrong++;
+    S.strikes++;
+    flash('bad');
+    const why = truth.rules.length ? truth.rules.map(r => '• ' + r.title).join(' ') : 'الملف كان سليم.';
+    toast('قرار غلط — الصح: ' + label[truth.v], 'bad');
+    logMsg('sys', 'القرار غلط. الصح كان: ' + label[truth.v] + '. ' + why);
+  }
+  updateHud();
+  slamStamp(label[kind], ok);
+  S.busy = true;
+  $('stampbar').classList.add('hidden');
+  $('qin').disabled = true; $('qsend').disabled = true;
+  setTimeout(()=>{
+    S.busy = false;
+    if(S.strikes >= 3){ stopClock(); gameOver('fired'); return; }
+    if(S.done >= S.quota){ stopClock(); endShift(false); return; }
+    nextApplicant();
+  }, 1500);
+}
+
+function endShift(byTime){
+  S.cur = null;
+  stopClock();
+  $('stampbar').classList.add('hidden');
+  const sh = SHIFTS[Math.min(S.shift, SHIFTS.length) - 1];
+  $('shiftTitle').textContent = 'نهاية ' + sh.title;
+  $('shiftBody').innerHTML =
+    '<p>' + (byTime ? 'الوقت خلص والطابور لسه واقف.' : 'الطابور خلص.') + '</p>' +
+    '<div class="rulelist">' +
+      '<div class="rule"><span class="rn">✓</span><span>قرارات صح: <b>' + ar(S.correct) + '</b></span></div>' +
+      '<div class="rule"><span class="rn">✕</span><span>قرارات غلط: <b>' + ar(S.wrong) + '</b></span></div>' +
+      '<div class="rule"><span class="rn">!</span><span>مخالفاتك: <b>' + ar(S.strikes) + ' / ٣</b></span></div>' +
+    '</div>' +
+    '<p style="color:#8a7f6d">' + (S.wrong === 0 ? 'اللجنة مش لاحظت حاجة. لحد دلوقتي.' : 'اللجنة سجلت اسمك.') + '</p>';
+  const btn = $('shiftNext');
+  if(S.shift >= SHIFTS.length){
+    btn.textContent = 'نهاية اليوم';
+    btn.onclick = () => { $('mShift').classList.remove('show'); ending(); };
+  } else {
+    btn.textContent = 'الوردية اللي بعدها';
+    btn.onclick = () => { $('mShift').classList.remove('show'); startShift(S.shift + 1); };
+  }
+  $('mShift').classList.add('show');
+}
+
+function ending(){
+  const total = S.correct + S.wrong;
+  const acc = total ? Math.round(S.correct / total * 100) : 0;
+  $('overTitle').textContent = acc >= 90 ? 'المكتب ٧ — قرار التثبيت' : 'المكتب ٧ — نهاية اليوم';
+  $('overBody').innerHTML =
+    '<p>خلص اليوم. ' + ar(total) + ' ملف، ' + ar(S.correct) + ' صح، ' + ar(S.wrong) + ' غلط.</p>' +
+    '<div class="memo"><div class="mh">من إدارة المكتب</div><div class="mb">' +
+      (acc >= 90 ? 'دقتك مقبولة. المكتب محتاج ناس زيك. بكرة منشورات جديدة.' :
+       acc >= 70 ? 'شغلك بيعدي، بس فيه ملفات اتخدت بالشكل. راجع نفسك.' :
+       'فيه ملفات كتير غلط. اللجنة بتبص على الأسماء.') +
+    '</div></div>' +
+    '<p style="color:#8a7f6d">تقدر تعيد اليوم من الأول، أو تكمل بمنشورات أصعب.</p>';
+  $('overAgain').textContent = 'من الأول';
+  $('overAgain').onclick = () => { $('mOver').classList.remove('show'); resetGame(); };
+  $('mOver').classList.add('show');
+}
+
+function gameOver(reason){
+  S.cur = null;
+  $('overTitle').textContent = 'تم إنهاء خدمتك';
+  $('overBody').innerHTML = '<p>تلات مخالفات. الملف اتحوّل للجنة، والكرسي فضى.</p>' +
+    '<div class="memo"><div class="mh">قرار إداري</div><div class="mb">يُنهى عمل المُدقِّق من المكتب السابع. يُسلّم الختم والدفتر قبل الانصراف.</div></div>';
+  $('overAgain').textContent = 'من الأول';
+  $('overAgain').onclick = () => { $('mOver').classList.remove('show'); resetGame(); };
+  $('mOver').classList.add('show');
+}
+
+function resetGame(){
+  S.shift = 1; S.strikes = 0; S.correct = 0; S.wrong = 0; S.done = 0;
+  startShift(1);
+}
+
+/* ================= توليد ملفات إضافية ================= */
+const FIRST = ['سعيد','منال','عصام','رشا','أمين','دلال','فؤاد','عبير','كمال','ناهد','شريف','ليلى','زكي','سهام','عادل','رانيا','مراد','هند','صلاح','نيفين'];
+const LAST  = ['الجندي','الفولي','شعبان','المرسي','الطحاوي','الشرقاوي','عبد الهادي','السقا','حمدان','بدران','العشري','الشيخ','قنديل','منصور','الديب','رزق'];
+const JOBS  = ['عامل','سائق','بائع','خياط','حداد','نجار','ممرض','محاسب','حارس','سباك','كهربائي','موظف'];
+const EMP   = ['مقاولات النيل','ورشة الحديد','مستشفى الضمة','إدارة السجلات','مصنع المصابيح','نفسه','شركة النقل','مستودعات الشمال'];
+const REAS  = ['الرواح للشغل','نقل بضاعة','الرواح للمستشفى','إنهاء الورق','شراء مستلزمات','وردية'];
+const PERS  = ['متعجل','هادية','وقح','خجولة','مرتبك','رسمية','متفلسف','خائفة','ودود','متوتر','بارد','مباشرة'];
+
+function makeProcedural(shift, count){
+  const out = [];
+  for(let i=0;i<count;i++){
+    const name = FIRST[(i*7 + shift*3) % FIRST.length] + ' ' + LAST[(i*5 + shift) % LAST.length];
+    const district = W.districts[(i*3 + shift*2) % W.districts.length];
+    const age = 19 + ((i*11 + shift*7) % 40);
+    const a = {
+      id:'p' + shift + '_' + i, shift, name, age, dob:(age > 40 ? 70 + (i%20) : 88 + (i%12)),
+      district, permitZone: shift >= 4 ? 'الضفة الشرقية' : district,
+      permitName: name, permitFrom: 11 + (i%4), permitTo: 19 + (i%5),
+      receiptAmount: 40, receiptStamp: '٧', job: JOBS[(i+shift) % JOBS.length],
+      employer: EMP[(i*2+shift) % EMP.length], reason: REAS[(i+shift) % REAS.length],
+      dest: district, persona: PERS[(i*3+shift) % PERS.length],
+      intro: 'أهلاً. أنا ' + name + '، جاي بخصوص التصريح.',
+      idNum: ar(1000 + i*37 + shift*11) + '-' + ar(2000 + i*13),
+      permitNo: ar(4400 + i*7), receiptNo: ar(2200 + i*5), certNo: ar(900 + i*3),
+      letterNo: ar(500 + i*4), letterFrom: EMP[(i*2+shift) % EMP.length]
+    };
+    const fault = (i + shift) % 5;
+    if(fault === 1){ a.receiptAmount = 25; a.lies = { receipt:'دفعت الأربعين كاملة، الإيصال قدامك.' }; if(shift >= 3) a.lies.age = 'عندي ' + ar(age - 6) + ' سنة، وده مكتوب في البطاقة.'; }
+    if(fault === 2){ a.permitTo = 12; a.lies = { permit:'التصريح ساري، لسه طالع.' }; }
+    if(fault === 3 && shift >= 2){ a.hasLetter = true; a.letterSigned = false; a.lies = Object.assign(a.lies||{}, { letter:'الخطاب موقّع، بص على التوقيع اللي تحت.' }); }
+    if(fault === 4 && shift >= 3){ a.permitFrom = 8; }
+    if(shift >= 4 && i % 4 === 3){ a.receiptName = FIRST[(i*5 + shift) % FIRST.length] + ' ' + LAST[(i*3 + shift*2) % LAST.length]; a.lies = Object.assign(a.lies||{}, { receipt:'الإيصال باسمي، أنا اللي دفعت الفلوس بإيدي.' }); }
+    if(fault === 0 && shift >= 5 && i % 2 === 0){ a.redStamp = true; a.lies = { prior:'سجلي نضيف، عمري ما اتقبضت.' }; }
+    a.docsList = 'بطاقة هوية، تصريح مرور، إيصال رسوم';
+    const STREETS = ['شارع المدرسة','شارع الجامع','زقاق الحدادين','شارع السوق','حارة المصابيح','طريق السكة','شارع المستشفى'];
+    const MEMOS = ['أنا واقف في الطابور من الصبح، والشمس كانت في عيني.',
+                   'جيت بدري عشان ألحق قبل ما الزحمة تكتر.',
+                   'كل يوم نفس الحكاية: ورق وختم وطابور.',
+                   'مش عارف النظام ده هيفضل كده لحد امتي.'];
+    const FEARS = ['خايف يرجعوني من غير ختم وأخسر يوم شغل.',
+                   'خايف أقعد هنا لآخر النهار ومحدش يشوف ورقي.',
+                   'أخاف أرفض وأنا محتاج الشغل ده.',
+                   'قلقان من الختم الأحمر أكتر من أي حاجة.'];
+    a.street = STREETS[(i*3 + shift) % STREETS.length];
+    a.flavor = [
+      { t:'small', a: MEMOS[(i + shift) % MEMOS.length] },
+      { t:'fear',  a: FEARS[(i*2 + shift) % FEARS.length] },
+      { t:'job',   a: 'شغل ' + a.job + ' ده اللي عايش منه أنا وبيتي، ومفيش غيره.' },
+      { t:'opinion', a: 'الورق مضيعة وقت. أنا عارف نفسي ومحتاج أمشي.' }
+    ];
+    out.push(a);
+  }
+  return out;
+}
+
+/* ================= صوت ================= */
+let AC = null, AUDIO_OK = false;
+document.addEventListener('pointerdown', function(){ AUDIO_OK = true; }, {once:true, capture:true});
+document.addEventListener('keydown', function(){ AUDIO_OK = true; }, {once:true, capture:true});
+function ac(){ if(!AUDIO_OK) return null; if(!AC){ try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ AC = null; } } return AC; }
+function beep(freq, dur, type, vol, slide){
+  if(!S.sound) return;
+  const c = ac(); if(!c) return;
+  if(c.state === 'suspended') c.resume();
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type || 'sine'; o.frequency.value = freq;
+  if(slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, freq + slide), c.currentTime + dur);
+  g.gain.value = vol || 0.05;
+  g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + dur);
+  o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + dur + 0.02);
+}
+function sPaper(){ if(!S.sound) return; const c = ac(); if(!c) return; if(c.state==='suspended') c.resume();
+  const b = c.createBuffer(1, 4000, c.sampleRate), d = b.getChannelData(0);
+  for(let i=0;i<d.length;i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/d.length, 3) * 0.18;
+  const s = c.createBufferSource(), f = c.createBiquadFilter();
+  f.type='bandpass'; f.frequency.value = 2600; f.Q.value = .8;
+  s.buffer = b; s.connect(f); f.connect(c.destination); s.start();
+}
+function sStamp(ok){ beep(ok ? 180 : 90, .18, 'square', .07, ok ? 40 : -30); setTimeout(()=>sPaper(), 40); }
+
+/* ================= الإقلاع ================= */
+function boot(){
+  document.documentElement.style.setProperty('--grain', 'url(' + GRAIN + ')');
+
+  const dust = $('dust');
+  for(let i=0;i<16;i++){
+    const m = el('div','mote');
+    m.style.left = (6 + Math.random()*88) + '%';
+    m.style.bottom = (10 + Math.random()*40) + '%';
+    m.style.animationDuration = (9 + Math.random()*11) + 's';
+    m.style.animationDelay = (-Math.random()*14) + 's';
+    m.style.opacity = 0.2 + Math.random()*0.4;
+    dust.appendChild(m);
+  }
+
+  if(window.parent !== window){ const bb = $('btn-back'); bb.style.display = 'flex'; bb.onclick = () => { try{ window.parent.postMessage({ b7:'close' }, '*'); }catch(e){} }; }
+  $('btn-rules').onclick = () => { renderRules(); $('mRules').classList.add('show'); };
+  $('btn-sound').onclick = () => { S.sound = !S.sound; $('btn-sound').style.opacity = S.sound ? 1 : .45; toast(S.sound ? 'الصوت مفتوح' : 'الصوت مقفول'); };
+  $('memoOk').onclick = () => { $('mMemo').classList.remove('show'); logMsg('narr', 'استلمت المنشور.'); };
+
+  document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('.modal').classList.remove('show'));
+  document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if(e.target === m) m.classList.remove('show'); }));
+
+  const qin = $('qin');
+  const send = () => { const v = qin.value; qin.value = ''; qin.style.height = 'auto'; ask(v); };
+  $('qsend').onclick = send;
+  qin.addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); send(); } });
+  qin.addEventListener('input', () => { qin.style.height = 'auto'; qin.style.height = Math.min(96, qin.scrollHeight) + 'px'; });
+
+  const QUICK = ['اسمك إيه؟','ساكن فين؟','بتشتغل فين؟','التصريح صادر امتى؟','دفعت كام؟','عندك سوابق؟','معاك خطاب؟','ليه جاي؟','إنت مين؟'];
+  const qw = $('quick');
+  QUICK.forEach(q => { const c = el('button','chip', q); c.type='button'; c.onclick = () => ask(q); qw.appendChild(c); });
+
+  $('grip').onclick = () => { const c = $('panel').classList.toggle('collapsed'); $('app').classList.toggle('pcollapsed', c); };
+
+  $('st-ok').onclick = () => decide('approve');
+  $('st-no').onclick = () => decide('reject');
+  $('st-hold').onclick = () => decide('hold');
+
+  $('startBtn').onclick = () => {
+    $('intro').classList.add('hidden');
+    try { ac(); } catch(e){}
+    sPaper();
+    startShift(1);
+  };
+
+  S.sound = true;
+  updateHud();
+}
+
+window.__b7 = { S, answerFor, buildFacts, CAST, verdictOf, RULES, SHIFTS, analyze, norm };
+window.__render = function(a){ renderApplicant(a); renderDocs(a); };
+window.addEventListener('message', function(e){
+  var d = e.data || {};
+  try{
+    if(d.b7 === 'pause'){ stopClock(); }
+    else if(d.b7 === 'resume'){ if(S.cur && !S.running) startClock(); }
+  }catch(err){}
+});
+window.__b7pause = function(){ try{ stopClock(); }catch(e){} };
+window.__b7resume = function(){ try{ if(S.cur && !S.running) startClock(); }catch(e){} };
+document.addEventListener('DOMContentLoaded', boot);
+if(document.readyState !== 'loading') boot();
+
+</script>
+</body>
+</html>
